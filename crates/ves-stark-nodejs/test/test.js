@@ -29,7 +29,10 @@ const publicInputsBase = {
 
 const amount = 5_000n
 
-const proof = ves.prove(amount, publicInputsBase, policyType, policyLimit)
+assert.throws(() => ves.prove(amount, publicInputsBase, policyType, policyLimit), /confidential proofs are unavailable/)
+assert.throws(() => ves.verify(Buffer.alloc(0), publicInputsBase, ['0','0','0','0']), /confidential proofs are unavailable/)
+
+const proof = ves.proveDisclosed(amount, publicInputsBase, policyType, policyLimit)
 
 assert.ok(Buffer.isBuffer(proof.proofBytes), 'expected proofBytes to be a Buffer')
 assert.strictEqual(typeof proof.proofHash, 'string')
@@ -46,12 +49,12 @@ const publicInputsBound = {
   witnessCommitment: proof.witnessCommitmentHex,
 }
 
-const okWithNumbers = ves.verify(proof.proofBytes, publicInputsBound, proof.witnessCommitment)
+const okWithNumbers = ves.verifyDisclosed(proof.proofBytes, publicInputsBound, proof.witnessCommitment)
 assert.strictEqual(okWithNumbers.valid, true, okWithNumbers.error || 'verification failed')
 assert.strictEqual(typeof okWithNumbers.policyLimit, 'bigint')
 assert.strictEqual(okWithNumbers.policyLimit, policyLimit)
 
-const ok = ves.verifyHex(proof.proofBytes, publicInputsBound, proof.witnessCommitmentHex)
+const ok = ves.verifyHexDisclosed(proof.proofBytes, publicInputsBound, proof.witnessCommitmentHex)
 assert.strictEqual(ok.valid, true, ok.error || 'verification failed')
 assert.strictEqual(typeof ok.policyLimit, 'bigint')
 assert.strictEqual(ok.policyLimit, policyLimit)
@@ -60,7 +63,7 @@ const amountBinding = ves.createPayloadAmountBinding(publicInputsBase, amount)
 assert.strictEqual(typeof amountBinding.bindingHash, 'string')
 assert.strictEqual(amountBinding.bindingHash.length, 64)
 
-const okWithBinding = ves.verifyWithAmountBinding(
+const okWithBinding = ves.verifyWithAmountBindingDisclosed(
   proof.proofBytes,
   publicInputsBase,
   amountBinding
@@ -74,7 +77,7 @@ const tamperedBinding = {
 }
 
 assert.throws(
-  () => ves.verifyWithAmountBinding(proof.proofBytes, publicInputsBase, tamperedBinding),
+  () => ves.verifyWithAmountBindingDisclosed(proof.proofBytes, publicInputsBase, tamperedBinding),
   /payload amount binding/i
 )
 
@@ -88,7 +91,7 @@ const publicInputsWrong = {
 }
 
 assert.throws(
-  () => ves.verifyHex(proof.proofBytes, publicInputsWrong, proof.witnessCommitmentHex),
+  () => ves.verifyHexDisclosed(proof.proofBytes, publicInputsWrong, proof.witnessCommitmentHex),
   /Failed to bind witness commitment to public inputs/
 )
 
@@ -104,12 +107,12 @@ const capInputsBase = {
   policyHash: capPolicyHash,
 }
 
-const capProof = ves.prove(capPolicyLimit, capInputsBase, capPolicyType, capPolicyLimit)
+const capProof = ves.proveDisclosed(capPolicyLimit, capInputsBase, capPolicyType, capPolicyLimit)
 const capInputsBound = {
   ...capInputsBase,
   witnessCommitment: capProof.witnessCommitmentHex,
 }
-const capOk = ves.verifyHex(capProof.proofBytes, capInputsBound, capProof.witnessCommitmentHex)
+const capOk = ves.verifyHexDisclosed(capProof.proofBytes, capInputsBound, capProof.witnessCommitmentHex)
 assert.strictEqual(capOk.valid, true, capOk.error || 'cap verification failed')
 assert.strictEqual(capOk.policyLimit, capPolicyLimit)
 
@@ -126,12 +129,12 @@ const authInputsBase = {
   policyHash: authPolicyHash,
 }
 
-const authProof = ves.prove(12_500n, authInputsBase, authPolicyType, authPolicyLimit)
+const authProof = ves.proveDisclosed(12_500n, authInputsBase, authPolicyType, authPolicyLimit)
 const authInputsBound = {
   ...authInputsBase,
   witnessCommitment: authProof.witnessCommitmentHex,
 }
-const authOk = ves.verifyHex(
+const authOk = ves.verifyHexDisclosed(
   authProof.proofBytes,
   authInputsBound,
   authProof.witnessCommitmentHex

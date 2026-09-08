@@ -116,3 +116,16 @@ Generate coverage reports:
 ```bash
 cargo +nightly fuzz coverage fuzz_rescue_hash
 ```
+
+`fuzz_valid_proof_mutations` generates fixed valid single-event and batch proofs
+once, then mutates their complete headers and bodies. It complements the raw-byte
+fuzzers (bounded to 1 MiB), which rarely reach verification internals. Each edit
+uses a four-byte little-endian offset and one replacement byte; the leading byte
+selects single/batch and optional trailing-data injection. CI and nightly include
+this target. The same seeds drive `tests/verifier_robustness_test.rs`.
+
+`fuzz_commerce_transport` exercises both raw JSON and mutations of a syntactically
+valid compact envelope, checking lossless re-encoding after successful decoding.
+The small byte-pattern fixture is an encoding vector, **not a valid STARK**.
+Actual cryptographic proof mutations remain covered by `fuzz_valid_proof_mutations`.
+Run with `cargo +nightly fuzz run fuzz_commerce_transport`.

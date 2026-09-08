@@ -142,6 +142,10 @@ Proof security/size/performance are parameterized by `ProofOptions`:
 - `secure`: `num_queries=40`, `blowup_factor=16`, `grinding_factor=20`,
   `field_extension=Cubic`, `fri_folding_factor=8`
 
+Overall security is the minimum of the query bound, algebraic bound, and the
+128-bit collision-resistance bound of Blake3-256. The secure preset therefore
+reports 128 bits, even when its algebraic component is higher.
+
 The helper `ProofOptions::conjectured_security_level(trace_length)` provides an internal rough estimate; it is not a
 formal security proof.
 

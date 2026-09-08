@@ -16,6 +16,8 @@ pub mod approval;
 #[cfg(feature = "ledger")]
 pub mod ledger;
 pub mod refund;
+pub mod transport;
+pub mod wire;
 
 pub use ves_stark_primitives::privacy::ProofPrivacy;
 
@@ -61,6 +63,7 @@ pub struct CommerceRequest {
     /// Store that owns the event.
     pub store_id: Uuid,
     /// Sequence supplied by the application's authoritative event stream.
+    #[serde(with = "crate::wire::u64_string")]
     pub sequence_number: u64,
     /// Business operation being authorized.
     pub operation: CommerceOperation,
@@ -71,6 +74,7 @@ pub struct CommerceRequest {
     /// Explicit monetary scale, e.g. 2 for cents; maximum 18.
     pub decimal_places: u8,
     /// Inclusive amount limit in the same integer units as the witness.
+    #[serde(with = "crate::wire::u64_string")]
     pub cap: u64,
 }
 
@@ -110,7 +114,7 @@ impl CommerceRequest {
         self.validate()?;
         let bytes = serde_jcs::to_vec(self).map_err(|e| CommerceError::Encoding(e.to_string()))?;
         Ok(Hash256::sha256_with_domain(
-            b"STATESET_COMMERCE_CAP_V1",
+            b"STATESET_COMMERCE_CAP_V2",
             &bytes,
         ))
     }
@@ -222,7 +226,8 @@ impl CommerceApproval {
     }
 }
 
-/// Public proof bundle. Contains neither the amount nor its blinding salt.
+/// Public proof bundle. Amount and salt are not separate fields, but can be
+/// recovered from its integrity-only proof transcript.
 ///
 /// Apply transport size limits before deserializing untrusted JSON.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -231,6 +236,7 @@ pub struct CommerceProof {
     /// Winterfell proof bytes.
     pub proof_bytes: Vec<u8>,
     /// Inputs bound by the proof, including the V2 payload commitment.
+    #[serde(with = "crate::wire::cap_public_inputs")]
     pub public_inputs: CompliancePublicInputs,
 }
 
@@ -306,8 +312,9 @@ pub fn verify_cap_proof_disclosed(
         ComplianceVerification::new(&proof.proof_bytes, &proof.public_inputs)
             .policy(&Policy::order_total_cap(expected_request.cap))
             .witness_only()
-            .strict()
-            .run()?,
+            .verify()?
+            .details()
+            .clone(),
     )
 }
 

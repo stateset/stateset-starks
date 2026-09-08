@@ -1,6 +1,6 @@
 # ves-stark-cli
 
-> **Integrity only:** proof bytes can disclose witness amounts. This documentation describes the 0.8.0 checkout, not a guarantee of registry availability. See [the security advisory](../../docs/SECURITY_ADVISORY_AMOUNT_DISCLOSURE.md).
+> **Integrity only:** proof bytes can disclose witness amounts. This documentation describes the 0.9.0 checkout, not a guarantee of registry availability. See [the security advisory](../../docs/SECURITY_ADVISORY_AMOUNT_DISCLOSURE.md).
 
 [![crates.io](https://img.shields.io/crates/v/ves-stark-cli.svg)](https://crates.io/crates/ves-stark-cli)
 [![license](https://img.shields.io/crates/l/ves-stark-cli.svg)](../LICENSE)

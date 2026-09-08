@@ -1,30 +1,6 @@
-///! Batch proof generation and verification for zkRollup-style proofs.
-///!
-///! Batch proofs aggregate multiple compliance events into a single STARK proof
-///! with Merkle state root transitions, providing O(1) verification for N events.
-///!
-///! Example:
-///! ```zig
-///! const batch = @import("batch");
-///!
-///! // Build witness
-///! var witness = try batch.BatchWitness.init(
-///!     "batch-uuid", "tenant-uuid", "store-uuid",
-///!     10000, .aml_threshold,
-///! );
-///! defer witness.deinit();
-///!
-///! try witness.addEvent(1, 5000, hash, hash, hash);
-///! try witness.addEvent(2, 3000, hash, hash, hash);
-///!
-///! // Prove
-///! var proof = try batch.batchProve(&witness);
-///! defer proof.deinit();
-///!
-///! // Verify from serialized JSON
-///! var result = try batch.batchVerifyJson(proof.json());
-///! defer result.deinit();
-///! ```
+//! Aggregate integrity proofs with explicit amount disclosure.
+//! Use batchProveJsonDisclosed with the C API's event-array JSON format.
+//! Aggregate verification does not certify payload-to-amount binding.
 const std = @import("std");
 const ves = @import("ves_stark");
 
@@ -66,56 +42,6 @@ pub const BatchPolicyKind = enum {
             .aml_threshold => "aml.threshold",
             .order_total_cap => "order_total.cap",
         };
-    }
-};
-
-// ---------------------------------------------------------------------------
-// BatchWitness – builder for batch proof inputs
-// ---------------------------------------------------------------------------
-
-pub const BatchWitness = struct {
-    handle: *c.VesBatchWitness,
-
-    pub fn init(
-        batch_id: [*:0]const u8,
-        tenant_id: [*:0]const u8,
-        store_id: [*:0]const u8,
-        policy_limit: u64,
-        policy_kind: BatchPolicyKind,
-    ) BatchError!BatchWitness {
-        const ptr = c.ves_batch_witness_new(
-            batch_id,
-            tenant_id,
-            store_id,
-            policy_limit,
-            policy_kind.toString(),
-        );
-        if (ptr == null) return BatchError.InvalidArg;
-        return BatchWitness{ .handle = ptr.? };
-    }
-
-    /// Add a compliance event to the batch.
-    pub fn addEvent(
-        self: *const BatchWitness,
-        sequence_number: u64,
-        amount: u64,
-        payload_plain_hash: [*:0]const u8,
-        payload_cipher_hash: [*:0]const u8,
-        event_signing_hash: [*:0]const u8,
-    ) BatchError!void {
-        try mapResult(c.ves_batch_witness_add_event(
-            self.handle,
-            sequence_number,
-            amount,
-            payload_plain_hash,
-            payload_cipher_hash,
-            event_signing_hash,
-        ));
-    }
-
-    pub fn deinit(self: *BatchWitness) void {
-        c.ves_batch_witness_free(self.handle);
-        self.handle = undefined;
     }
 };
 
@@ -167,7 +93,8 @@ pub const BatchProof = struct {
     pub fn stateRoots(self: *const BatchProof) BatchError!struct { prev: [4]u64, new: [4]u64 } {
         var prev: [4]u64 = undefined;
         var new_root: [4]u64 = undefined;
-        try mapResult(c.ves_batch_proof_state_roots(self.handle, &prev, &new_root));
+        try mapResult(c.ves_batch_proof_prev_state_root(self.handle, &prev));
+        try mapResult(c.ves_batch_proof_new_state_root(self.handle, &new_root));
         return .{ .prev = prev, .new = new_root };
     }
 
@@ -210,16 +137,21 @@ pub const BatchVerificationResult = struct {
 // Top-level API
 // ---------------------------------------------------------------------------
 
-/// Generate a batch proof from a witness.
-pub fn batchProve(witness: *const BatchWitness) BatchError!BatchProof {
+/// Generate an integrity-only aggregate from [{"amount": ..., "publicInputs": ...}].
+/// Events must use contiguous sequence numbers starting at zero.
+pub fn batchProveJsonDisclosed(events_json: [*:0]const u8, policy: BatchPolicyKind, limit: u64) BatchError!BatchProof {
     var proof_ptr: ?*c.VesBatchProof = null;
-    try mapResult(c.ves_batch_prove(witness.handle, &proof_ptr));
+    try mapResult(c.ves_batch_prove_json_disclosed(events_json, policy.toString(), limit, &proof_ptr));
     return BatchProof{ .handle = proof_ptr.? };
 }
 
 /// Verify a batch proof from its serialized JSON representation.
-pub fn batchVerifyJson(proof_json: [*:0]const u8) BatchError!BatchVerificationResult {
+pub fn batchVerifyJsonDisclosed(proof_json: [*:0]const u8) BatchError!BatchVerificationResult {
     var result_ptr: ?*c.VesBatchVerificationResult = null;
-    try mapResult(c.ves_batch_verify_json(proof_json, &result_ptr));
+    try mapResult(c.ves_batch_verify_json_disclosed(proof_json, &result_ptr));
     return BatchVerificationResult{ .handle = result_ptr.? };
+}
+
+test "empty batch input is rejected through the actual JSON ABI" {
+    try std.testing.expectError(BatchError.InvalidArg, batchProveJsonDisclosed("[]", .order_total_cap, 100));
 }

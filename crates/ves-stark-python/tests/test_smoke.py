@@ -41,36 +41,36 @@ def test_prove_verify_bound_smoke() -> None:
     policy = ves_stark.Policy.aml_threshold(10_000)
     inputs = _mk_public_inputs()
 
-    proof = ves_stark.prove(5_000, inputs, policy)
+    proof = ves_stark.prove_disclosed(5_000, inputs, policy)
     assert len(proof.witness_commitment) == 4
     assert isinstance(proof.witness_commitment_hex, str)
     assert len(proof.witness_commitment_hex) == 64
 
     # Bound verification: canonical public inputs carry the witness commitment.
     inputs_bound = _mk_public_inputs(witness_commitment=proof.witness_commitment_hex)
-    ok = ves_stark.verify(proof.proof_bytes, inputs_bound, proof.witness_commitment)
+    ok = ves_stark.verify_disclosed(proof.proof_bytes, inputs_bound, proof.witness_commitment)
     assert ok.valid, ok.error
 
     # Negative test: mismatch between public_inputs.witnessCommitment and provided witness commitment must fail.
     wrong = proof.witness_commitment_hex[:-1] + ("1" if proof.witness_commitment_hex.endswith("0") else "0")
     inputs_wrong = _mk_public_inputs(witness_commitment=wrong)
     with pytest.raises(ValueError, match="Failed to bind witness commitment"):
-        ves_stark.verify(proof.proof_bytes, inputs_wrong, proof.witness_commitment)
+        ves_stark.verify_disclosed(proof.proof_bytes, inputs_wrong, proof.witness_commitment)
 
 
 def test_verify_with_amount_binding_smoke() -> None:
     policy = ves_stark.Policy.aml_threshold(10_000)
     inputs = _mk_public_inputs()
-    proof = ves_stark.prove(5_000, inputs, policy)
+    proof = ves_stark.prove_disclosed(5_000, inputs, policy)
 
     amount_binding = ves_stark.create_payload_amount_binding(inputs, 5_000)
-    ok = ves_stark.verify_with_amount_binding(proof.proof_bytes, inputs, amount_binding)
+    ok = ves_stark.verify_with_amount_binding_disclosed(proof.proof_bytes, inputs, amount_binding)
     assert ok.valid, ok.error
 
     tampered_binding = dict(amount_binding)
     tampered_binding["amount"] = 5_001
     with pytest.raises(ValueError, match="payload amount binding"):
-        ves_stark.verify_with_amount_binding(proof.proof_bytes, inputs, tampered_binding)
+        ves_stark.verify_with_amount_binding_disclosed(proof.proof_bytes, inputs, tampered_binding)
 
 
 def test_prove_verify_order_total_cap_smoke() -> None:
@@ -93,7 +93,7 @@ def test_prove_verify_order_total_cap_smoke() -> None:
     )
 
     policy = ves_stark.Policy.order_total_cap(10_000)
-    proof = ves_stark.prove(10_000, inputs, policy)
+    proof = ves_stark.prove_disclosed(10_000, inputs, policy)
 
     bound_inputs = ves_stark.CompliancePublicInputs(
         event_id=inputs.event_id,
@@ -110,7 +110,7 @@ def test_prove_verify_order_total_cap_smoke() -> None:
         witness_commitment=proof.witness_commitment_hex,
     )
 
-    ok = ves_stark.verify(proof.proof_bytes, bound_inputs, proof.witness_commitment)
+    ok = ves_stark.verify_disclosed(proof.proof_bytes, bound_inputs, proof.witness_commitment)
     assert ok.valid, ok.error
 
 
@@ -137,7 +137,7 @@ def test_prove_verify_agent_authorization_smoke() -> None:
     )
 
     policy = ves_stark.Policy.agent_authorization(20_000, "11" * 32)
-    proof = ves_stark.prove(12_500, inputs, policy)
+    proof = ves_stark.prove_disclosed(12_500, inputs, policy)
 
     bound_inputs = ves_stark.CompliancePublicInputs(
         event_id=inputs.event_id,
@@ -154,5 +154,14 @@ def test_prove_verify_agent_authorization_smoke() -> None:
         witness_commitment=proof.witness_commitment_hex,
     )
 
-    ok = ves_stark.verify(proof.proof_bytes, bound_inputs, proof.witness_commitment)
+    ok = ves_stark.verify_disclosed(proof.proof_bytes, bound_inputs, proof.witness_commitment)
     assert ok.valid, ok.error
+
+
+def test_confidential_defaults_reject_before_proving_or_verification() -> None:
+    inputs = _mk_public_inputs()
+    policy = ves_stark.Policy.aml_threshold(10_000)
+    with pytest.raises(ValueError, match="confidential proofs are unavailable"):
+        ves_stark.prove(5_000, inputs, policy)
+    with pytest.raises(ValueError, match="confidential proofs are unavailable"):
+        ves_stark.verify(b"", inputs, [0, 0, 0, 0])

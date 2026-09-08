@@ -223,7 +223,7 @@ fn convert_public_inputs(js: &JsCompliancePublicInputs) -> Result<CompliancePubl
 /// witness back to encrypted payload contents is the responsibility of the
 /// surrounding pipeline, not this library.
 #[napi]
-pub fn prove(
+pub fn prove_disclosed(
     amount: BigInt,
     public_inputs: JsCompliancePublicInputs,
     policy_type: String,
@@ -324,7 +324,7 @@ pub fn prove(
 /// Malformed public inputs, malformed proof encodings, or witness-commitment binding
 /// mismatches are reported as thrown errors rather than `valid = false`.
 #[napi]
-pub fn verify(
+pub fn verify_disclosed(
     proof_bytes: Buffer,
     public_inputs: JsCompliancePublicInputs,
     witness_commitment: Vec<String>,
@@ -356,7 +356,7 @@ pub fn verify(
 /// Malformed public inputs, malformed proof encodings, or witness-commitment binding
 /// mismatches are reported as thrown errors rather than `valid = false`.
 #[napi]
-pub fn verify_hex(
+pub fn verify_hex_disclosed(
     proof_bytes: Buffer,
     public_inputs: JsCompliancePublicInputs,
     witness_commitment_hex: String,
@@ -389,7 +389,7 @@ pub fn verify_hex(
 
 /// Verify a STARK compliance proof against a canonical payload amount binding.
 #[napi]
-pub fn verify_with_amount_binding(
+pub fn verify_with_amount_binding_disclosed(
     proof_bytes: Buffer,
     public_inputs: JsCompliancePublicInputs,
     amount_binding: serde_json::Value,
@@ -414,7 +414,7 @@ pub fn verify_with_amount_binding(
 
 /// Verify an `agent.authorization.v1` proof against a canonical authorization receipt.
 #[napi]
-pub fn verify_agent_authorization(
+pub fn verify_agent_authorization_disclosed(
     proof_bytes: Buffer,
     public_inputs: JsCompliancePublicInputs,
     witness_commitment: Vec<String>,
@@ -449,7 +449,7 @@ pub fn verify_agent_authorization(
 
 /// Verify an `agent.authorization.v1` proof using the witness commitment hex string.
 #[napi]
-pub fn verify_agent_authorization_hex(
+pub fn verify_agent_authorization_hex_disclosed(
     proof_bytes: Buffer,
     public_inputs: JsCompliancePublicInputs,
     witness_commitment_hex: String,
@@ -490,7 +490,7 @@ pub fn verify_agent_authorization_hex(
 /// Verify an `agent.authorization.v1` proof against both a canonical payload amount binding and a
 /// canonical authorization receipt.
 #[napi]
-pub fn verify_agent_authorization_with_amount_binding(
+pub fn verify_agent_authorization_with_amount_binding_disclosed(
     proof_bytes: Buffer,
     public_inputs: JsCompliancePublicInputs,
     amount_binding: serde_json::Value,
@@ -598,4 +598,106 @@ pub fn create_payload_amount_binding(
             format!("Failed to serialize payload amount binding: {}", e),
         )
     })
+}
+
+/// Confidential default: rejects this backend. Use the explicitly disclosed counterpart.
+#[napi]
+pub fn prove(
+    amount: BigInt,
+    public_inputs: JsCompliancePublicInputs,
+    policy_type: String,
+    policy_limit: BigInt,
+) -> Result<JsComplianceProof> {
+    let _ = (amount, public_inputs, policy_type, policy_limit);
+    Err(Error::new(
+        Status::InvalidArg,
+        ves_stark_primitives::privacy::ConfidentialityUnavailable.to_string(),
+    ))
+}
+
+/// Confidential default: rejects this backend. Use the explicitly disclosed counterpart.
+#[napi]
+pub fn verify(
+    proof_bytes: Buffer,
+    public_inputs: JsCompliancePublicInputs,
+    witness_commitment: Vec<String>,
+) -> Result<JsVerificationResult> {
+    let _ = (proof_bytes, public_inputs, witness_commitment);
+    Err(Error::new(
+        Status::InvalidArg,
+        ves_stark_primitives::privacy::ConfidentialityUnavailable.to_string(),
+    ))
+}
+
+/// Confidential default: rejects this backend. Use the explicitly disclosed counterpart.
+#[napi]
+pub fn verify_hex(
+    proof_bytes: Buffer,
+    public_inputs: JsCompliancePublicInputs,
+    witness_commitment_hex: String,
+) -> Result<JsVerificationResult> {
+    let _ = (proof_bytes, public_inputs, witness_commitment_hex);
+    Err(Error::new(
+        Status::InvalidArg,
+        ves_stark_primitives::privacy::ConfidentialityUnavailable.to_string(),
+    ))
+}
+
+/// Confidential default: rejects this backend. Use the explicitly disclosed counterpart.
+#[napi]
+pub fn verify_with_amount_binding(
+    proof_bytes: Buffer,
+    public_inputs: JsCompliancePublicInputs,
+    amount_binding: serde_json::Value,
+) -> Result<JsVerificationResult> {
+    let _ = (proof_bytes, public_inputs, amount_binding);
+    Err(Error::new(
+        Status::InvalidArg,
+        ves_stark_primitives::privacy::ConfidentialityUnavailable.to_string(),
+    ))
+}
+
+/// Confidential default: rejects this backend. Use the explicitly disclosed counterpart.
+#[napi]
+pub fn verify_agent_authorization(
+    proof_bytes: Buffer,
+    public_inputs: JsCompliancePublicInputs,
+    witness_commitment: Vec<String>,
+    receipt: serde_json::Value,
+) -> Result<JsVerificationResult> {
+    let _ = (proof_bytes, public_inputs, witness_commitment, receipt);
+    Err(Error::new(
+        Status::InvalidArg,
+        ves_stark_primitives::privacy::ConfidentialityUnavailable.to_string(),
+    ))
+}
+
+/// Confidential default: rejects this backend. Use the explicitly disclosed counterpart.
+#[napi]
+pub fn verify_agent_authorization_hex(
+    proof_bytes: Buffer,
+    public_inputs: JsCompliancePublicInputs,
+    witness_commitment_hex: String,
+    receipt: serde_json::Value,
+) -> Result<JsVerificationResult> {
+    let _ = (proof_bytes, public_inputs, witness_commitment_hex, receipt);
+    Err(Error::new(
+        Status::InvalidArg,
+        ves_stark_primitives::privacy::ConfidentialityUnavailable.to_string(),
+    ))
+}
+
+/// Confidential default: rejects this backend. Use the explicitly disclosed counterpart.
+#[napi]
+pub fn verify_agent_authorization_with_amount_binding(
+    proof_bytes: Buffer,
+    public_inputs: JsCompliancePublicInputs,
+    amount_binding: serde_json::Value,
+    receipt: serde_json::Value,
+) -> Result<JsVerificationResult> {
+    let _ = (proof_bytes, public_inputs, amount_binding, receipt);
+    Err(Error::new(
+        Status::InvalidArg,
+        ves_stark_primitives::privacy::ConfidentialityUnavailable.to_string(),
+    ))
 }

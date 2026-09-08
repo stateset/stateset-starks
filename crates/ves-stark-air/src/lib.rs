@@ -29,6 +29,7 @@ pub mod compliance;
 pub mod options;
 pub mod policies;
 pub mod policy;
+pub mod proof_validation;
 pub mod range_check;
 pub mod rescue_air;
 pub mod trace;

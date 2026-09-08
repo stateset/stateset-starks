@@ -207,8 +207,8 @@ witness without breaking any primitive.
 
 Mitigation: the salted commitment scheme. `C = Rescue([amount_lo, amount_hi, salt0..salt3, 0, 0])`
 with a fresh random 128-bit salt (`ComplianceWitness::new_salted` / the `proveSalted` WASM
-export). The salt is private witness data — zeroized after proving, never serialized, never
-needed by verifiers. Salting also makes two commitments to the same amount unlinkable. The
+export). The salt is zeroized in the witness after proving but can be recovered from the
+public proof transcript; it is not confidential. Salting also makes two commitments to the same amount unlinkable. The
 legacy zero-salt form remains verifiable but should not be published; see
 `tests/salted_commitment_test.rs` for the dictionary-attack regression.
 
@@ -281,6 +281,20 @@ prev.new_state_root`). A mismatch on any of these is rejected (`InvalidStateChai
 `InvalidPublicInputs`), preventing unrelated batches from being stitched together by coincidental
 sequence numbers.
 
+`verify_payload_bound_chain` additionally starts from a trusted root/sequence/scope
+checkpoint, fixes the authorized policy across the submitted chain, and requires
+independently authenticated V2 event proofs. It preflights whole-chain proof-byte
+and event budgets and returns an immutable successor only after complete success.
+Persist the successor with compare-and-swap and event consumption; the verifier
+does not maintain a database or an all-history event-ID registry. See
+[the checkpoint contract](BATCH_CHAINS.md).
+
+Batch application integers must be below the Goldilocks modulus before field
+conversion. `BatchPublicInputs::try_new` and batch witness/prover checks reject
+sequence, timestamp and policy-limit aliases; policy hashes and UUIDs use canonical
+u32 limbs. The legacy field-level `new` constructor remains modular and should not
+be used for unchecked application integers.
+
 ### 8. Oversized-Proof Resource Exhaustion
 
 Attack: submit an enormous proof blob to exhaust verifier or submission resources.
@@ -295,12 +309,16 @@ compile-time assertion).
 Proof soundness and performance are determined by `ves_stark_air::options::ProofOptions`. As of
 this repository version:
 
-- `default`: `num_queries=28`, `blowup_factor=16`, `grinding_factor=16`, `field_extension=None`,
-  `fri_folding_factor=8`
-- `fast`: `num_queries=20`, `blowup_factor=16`, `grinding_factor=8`, `field_extension=None`,
+- `default`: `num_queries=24`, `blowup_factor=16`, `grinding_factor=16`, `field_extension=Quadratic`,
+  `fri_folding_factor=16`
+- `fast`: `num_queries=18`, `blowup_factor=16`, `grinding_factor=8`, `field_extension=Quadratic`,
   `fri_folding_factor=8`
 - `secure`: `num_queries=40`, `blowup_factor=16`, `grinding_factor=20`,
-  `field_extension=Quadratic`, `fri_folding_factor=8`
+  `field_extension=Cubic`, `fri_folding_factor=8`
+
+Overall estimates include the 128-bit collision-resistance ceiling of Blake3-256:
+104 bits default, 80 bits fast (development only), 128 bits secure. The cubic
+algebraic component alone is approximately 168 bits at the assumed maximum trace.
 
 Default verifier helpers in this repository accept `default` and `secure` profiles only.
 Verifiers that want to admit `fast` proofs must opt into that profile explicitly with custom
@@ -315,3 +333,21 @@ formal security proof.
   (STARKs)
 - Grassi et al., "Rescue-Prime"
 - Winterfell library documentation
+
+## Verification header and encoding hardening (v0.9.0)
+
+Both verifiers validate width, auxiliary-segment absence and trace-length bounds
+before parsing the Winterfell 0.10 header. Single-event traces are limited to
+16..=2^20 rows; batches must use the exact trace length for their validated event
+count. Complete-operation panic recovery contains AIR initialization and verifier
+panics. Deserialization rejects trailing bytes, and valid-proof mutation tests
+exercise every trace-header byte for both AIRs. These are availability and
+encoding checks; they do not establish formal AIR soundness.
+
+## Commerce V2 and execution recovery (v0.9.0)
+
+See [COMMERCE_V2.md](COMMERCE_V2.md) for the incompatible decimal-string wire
+encoding, archived V1 ledger migration, fenced worker leases, retry scheduling,
+and signed compensation. Definitive provider failure is established externally;
+timeouts retain reservations. Compensation consumes a fresh event/nonce and
+compares the current predecessor inside the same transaction as balance release.

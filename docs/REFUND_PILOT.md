@@ -31,9 +31,9 @@ AIR would add cost without hiding any data in this workflow.
 Ed25519 approvals are classical signatures, not post-quantum signatures. The
 end-to-end approval protocol therefore does not claim post-quantum security.
 
-All u64 JSON values must be handled with exact integer arithmetic. JavaScript
-integrations must use a lossless JSON parser for values above 2^53-1; ordinary
-JSON.parse/Number cannot preserve them. This pilot is implemented in Rust.
+Commerce V2 uses canonical decimal JSON strings for all protocol u64 values.
+JavaScript integrations can parse JSON normally and use BigInt for arithmetic.
+See [the V2 migration and recovery guide](COMMERCE_V2.md) before upgrading.
 
 Trusted assumptions: capture ingestion authenticity and completeness, local database
 integrity, key distribution and revocation freshness, current time, and a payment
@@ -48,10 +48,13 @@ sequence continuity. Registering a capture never overwrites an existing record.
 cargo run -p ves-stark-commerce --features ledger --example refund_pilot -- /tmp/new-refund-pilot.db
 ```
 
-Use a new database path. The pilot performs ten synthetic $5 refunds against a
-$100 capture, rejects replay, reopens the database, and simulates provider
+Use a new database path. By default the pilot performs 100 synthetic $5 refunds
+against a $1,000 capture, rejects replay, reopens the database, and simulates provider
 completion. It prints per-event proof size and timings, plus p95 values and build
 mode. Debug timings are diagnostic, not production performance claims.
+An optional second argument selects 1–1,000 refunds; captured funds scale with it.
+For current measurements with separate lock, transaction, and commit timings,
+see [performance measurements](PERFORMANCE.md).
 
 The signed-record baseline measures signature plus disclosed transition checking.
 It excludes STARK verification and is not a second payment/ledger implementation.
@@ -120,11 +123,12 @@ contains a 32-byte Ed25519 seed in hex; use protected storage and never commit i
 This seed is not a transaction amount. Never accept the authority file from the
 same untrusted channel as the proof. The CLI uses the system clock.
 
-Pending requests are delivered at least once. Multiple workers may observe the
-same request; the payment provider must deduplicate by the stable key. Marking
-completion locally does not execute a payment. A permanently failed refund stays
-reserved until an explicit, audited compensating workflow is implemented; do not
-release funds merely because a provider call timed out.
+The inspection and legacy completion commands above suit a single worker.
+Concurrent workers use `refund-claim` and pass its lease token to completion,
+retry, or definitive-failure commands. The provider must deduplicate by the
+stable key. Marking completion locally does not execute a payment. A permanently
+failed refund stays reserved until a fresh signed compensation is applied. Follow
+the [recovery workflow](COMMERCE_V2.md); a timeout cannot authorize releasing funds.
 
 ## Acceptance and remaining release gates
 

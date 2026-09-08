@@ -67,7 +67,7 @@ fn runLocalMode(allocator: std.mem.Allocator) !void {
 
     const amount: u64 = 5000;
 
-    var proof = ves.prove(amount, &inputs, .aml_threshold, 10000) catch |e| {
+    var proof = ves.proveDisclosed(amount, &inputs, .aml_threshold, 10000) catch |e| {
         std.debug.print("[err] Proof generation failed: {}\n", .{e});
         if (ves.lastError()) |msg| std.debug.print("      {s}\n", .{msg});
         return e;
@@ -91,7 +91,7 @@ fn runLocalMode(allocator: std.mem.Allocator) !void {
     const wc_hex = proof.witnessCommitmentHex() orelse return error.InvalidArg;
     const wc_hex_z: [*:0]const u8 = @ptrCast(wc_hex.ptr);
 
-    var result = ves.verifyHex(proof.proofBytes(), &inputs, wc_hex_z) catch |e| {
+    var result = ves.verifyHexDisclosed(proof.proofBytes(), &inputs, wc_hex_z) catch |e| {
         std.debug.print("[err] Verification failed: {}\n", .{e});
         if (ves.lastError()) |msg| std.debug.print("      {s}\n", .{msg});
         return e;
@@ -115,7 +115,7 @@ fn runLocalMode(allocator: std.mem.Allocator) !void {
 
     const commitment = try proof.witnessCommitment();
 
-    var result2 = ves.verify(proof.proofBytes(), &inputs, &commitment) catch |e| {
+    var result2 = ves.verifyDisclosed(proof.proofBytes(), &inputs, &commitment) catch |e| {
         std.debug.print("[err] u64 verification failed: {}\n", .{e});
         return e;
     };
@@ -127,7 +127,7 @@ fn runLocalMode(allocator: std.mem.Allocator) !void {
 
     std.debug.print("\n--- Bundle Demo ---\n\n", .{});
 
-    var bundle = bun.proveComplianceBundle(allocator, 7500, &inputs, .aml_threshold, 10000) catch |e| {
+    var bundle = bun.proveComplianceBundleDisclosed(allocator, 7500, &inputs, .aml_threshold, 10000) catch |e| {
         std.debug.print("[err] Bundle creation failed: {}\n", .{e});
         return e;
     };
@@ -160,7 +160,7 @@ fn runLocalMode(allocator: std.mem.Allocator) !void {
     std.debug.print("     hashes match: {}\n", .{std.mem.eql(u8, bundle.bundle_hash, bundle2.bundle_hash)});
 
     // Local verification from deserialized bundle
-    var vresult = bundle2.verify(allocator) catch |e| {
+    var vresult = bundle2.verifyDisclosed(allocator) catch |e| {
         std.debug.print("[err] Bundle verification failed: {}\n", .{e});
         if (ves.lastError()) |msg| std.debug.print("      {s}\n", .{msg});
         return e;
@@ -217,7 +217,7 @@ fn runSequencerMode(allocator: std.mem.Allocator, url: []const u8) !void {
     var inputs = try ves.PublicInputs.fromJsonSlice(allocator, pi_resp.public_inputs_json);
     defer inputs.deinit();
 
-    var proof = ves.prove(5000, &inputs, .aml_threshold, 10000) catch |e| {
+    var proof = ves.proveDisclosed(5000, &inputs, .aml_threshold, 10000) catch |e| {
         std.debug.print("[err] Proof generation failed: {}\n", .{e});
         if (ves.lastError()) |msg| std.debug.print("      {s}\n", .{msg});
         return e;

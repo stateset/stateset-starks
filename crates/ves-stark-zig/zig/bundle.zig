@@ -9,7 +9,7 @@
 ///! const bundle = @import("bundle");
 ///! const ves = @import("ves_stark");
 ///!
-///! var b = try bundle.proveComplianceBundle(allocator, 5000, &inputs, .aml_threshold, 10000);
+///! var b = try bundle.proveComplianceBundleDisclosed(allocator, 5000, &inputs, .aml_threshold, 10000);
 ///! defer b.deinit(allocator);
 ///!
 ///! const json = try b.toJson(allocator);
@@ -276,7 +276,7 @@ pub const ComplianceProofBundle = struct {
     }
 
     /// Run local STARK verification. Requires public inputs to be populated.
-    pub fn verify(self: *const ComplianceProofBundle, allocator: std.mem.Allocator) (BundleError || ves.Error)!ves.VerificationResult {
+    pub fn verifyDisclosed(self: *const ComplianceProofBundle, allocator: std.mem.Allocator) (BundleError || ves.Error)!ves.VerificationResult {
         try self.validate(allocator);
 
         if (!self.hasPublicInputs()) return BundleError.MissingPublicInputs;
@@ -293,7 +293,7 @@ pub const ComplianceProofBundle = struct {
         var inputs = ves.PublicInputs.fromJson(pi_z) catch return BundleError.InvalidBundle;
         defer inputs.deinit();
 
-        return ves.verifyWithAmountBinding(proof_bytes, &inputs, binding_z);
+        return ves.verifyWithAmountBindingDisclosed(proof_bytes, &inputs, binding_z);
     }
 
     /// Decode proof bytes from base64.
@@ -354,14 +354,14 @@ pub const ComplianceProofBundle = struct {
 ///
 /// Public inputs are automatically serialized from the handle. The bundle
 /// can be verified locally, serialized to JSON, and submitted to the sequencer.
-pub fn proveComplianceBundle(
+pub fn proveComplianceBundleDisclosed(
     allocator: std.mem.Allocator,
     amount: u64,
     inputs: *const ves.PublicInputs,
     policy_type: ves.PolicyType,
     policy_limit: u64,
 ) (BundleError || ves.Error)!ComplianceProofBundle {
-    var proof = try ves.prove(amount, inputs, policy_type, policy_limit);
+    var proof = try ves.proveDisclosed(amount, inputs, policy_type, policy_limit);
     defer proof.deinit();
 
     return ComplianceProofBundle.create(allocator, &proof, inputs, amount, null);
@@ -489,7 +489,7 @@ test "proveComplianceBundle creates valid bundle" {
     var inputs = try testInputs(allocator);
     defer inputs.deinit();
 
-    var bundle = try proveComplianceBundle(allocator, 5000, &inputs, .aml_threshold, 10000);
+    var bundle = try proveComplianceBundleDisclosed(allocator, 5000, &inputs, .aml_threshold, 10000);
     defer bundle.deinit(allocator);
 
     try std.testing.expectEqual(BUNDLE_VERSION, bundle.version);
@@ -506,7 +506,7 @@ test "bundle toJson + fromJson roundtrip preserves all fields" {
     var inputs = try testInputs(allocator);
     defer inputs.deinit();
 
-    var bundle = try proveComplianceBundle(allocator, 5000, &inputs, .aml_threshold, 10000);
+    var bundle = try proveComplianceBundleDisclosed(allocator, 5000, &inputs, .aml_threshold, 10000);
     defer bundle.deinit(allocator);
 
     const json = try bundle.toJson(allocator);
@@ -530,7 +530,7 @@ test "bundle validate detects tampering" {
     var inputs = try testInputs(allocator);
     defer inputs.deinit();
 
-    var bundle = try proveComplianceBundle(allocator, 5000, &inputs, .aml_threshold, 10000);
+    var bundle = try proveComplianceBundleDisclosed(allocator, 5000, &inputs, .aml_threshold, 10000);
     defer bundle.deinit(allocator);
 
     bundle.proof_hash[0] = if (bundle.proof_hash[0] == 'a') 'b' else 'a';
@@ -542,7 +542,7 @@ test "bundle validateStrict verifies proof hash from bytes" {
     var inputs = try testInputs(allocator);
     defer inputs.deinit();
 
-    var bundle = try proveComplianceBundle(allocator, 5000, &inputs, .aml_threshold, 10000);
+    var bundle = try proveComplianceBundleDisclosed(allocator, 5000, &inputs, .aml_threshold, 10000);
     defer bundle.deinit(allocator);
 
     // validateStrict should pass on a freshly created bundle
@@ -554,7 +554,7 @@ test "bundle validateStrict survives JSON roundtrip" {
     var inputs = try testInputs(allocator);
     defer inputs.deinit();
 
-    var bundle = try proveComplianceBundle(allocator, 5000, &inputs, .aml_threshold, 10000);
+    var bundle = try proveComplianceBundleDisclosed(allocator, 5000, &inputs, .aml_threshold, 10000);
     defer bundle.deinit(allocator);
 
     const json = try bundle.toJson(allocator);
@@ -579,12 +579,12 @@ test "bundle verify succeeds with auto-serialized public inputs" {
     var inputs = try testInputs(allocator);
     defer inputs.deinit();
 
-    var bundle = try proveComplianceBundle(allocator, 5000, &inputs, .aml_threshold, 10000);
+    var bundle = try proveComplianceBundleDisclosed(allocator, 5000, &inputs, .aml_threshold, 10000);
     defer bundle.deinit(allocator);
 
     try std.testing.expect(bundle.hasPublicInputs());
 
-    var result = try bundle.verify(allocator);
+    var result = try bundle.verifyDisclosed(allocator);
     defer result.deinit();
 
     try std.testing.expect(result.valid());
@@ -596,7 +596,7 @@ test "bundle verify survives JSON roundtrip" {
     var inputs = try testInputs(allocator);
     defer inputs.deinit();
 
-    var bundle = try proveComplianceBundle(allocator, 5000, &inputs, .aml_threshold, 10000);
+    var bundle = try proveComplianceBundleDisclosed(allocator, 5000, &inputs, .aml_threshold, 10000);
     defer bundle.deinit(allocator);
 
     // Serialize → deserialize → verify
@@ -607,7 +607,7 @@ test "bundle verify survives JSON roundtrip" {
     defer bundle2.deinit(allocator);
 
     try std.testing.expect(bundle2.hasPublicInputs());
-    var result = try bundle2.verify(allocator);
+    var result = try bundle2.verifyDisclosed(allocator);
     defer result.deinit();
 
     try std.testing.expect(result.valid());
@@ -618,7 +618,7 @@ test "bundle setPublicInputs replaces existing" {
     var inputs = try testInputs(allocator);
     defer inputs.deinit();
 
-    var bundle = try proveComplianceBundle(allocator, 5000, &inputs, .aml_threshold, 10000);
+    var bundle = try proveComplianceBundleDisclosed(allocator, 5000, &inputs, .aml_threshold, 10000);
     defer bundle.deinit(allocator);
 
     const old_hash = try allocator.dupe(u8, bundle.public_inputs_hash);
@@ -636,7 +636,7 @@ test "bundle decodeProofBytes roundtrips correctly" {
     defer inputs.deinit();
 
     // Get raw proof bytes
-    var proof = try ves.prove(5000, &inputs, .aml_threshold, 10000);
+    var proof = try ves.proveDisclosed(5000, &inputs, .aml_threshold, 10000);
     defer proof.deinit();
     const original_bytes = proof.proofBytes();
 

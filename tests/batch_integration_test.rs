@@ -671,7 +671,7 @@ fn test_batch_with_zero_amounts() {
 }
 
 #[test]
-fn test_batch_with_max_u64_threshold() {
+fn test_batch_rejects_max_u64_threshold_before_field_conversion() {
     let threshold = u64::MAX;
     let batch_id = Uuid::new_v4();
     let tenant_id = Uuid::new_v4();
@@ -690,7 +690,10 @@ fn test_batch_with_max_u64_threshold() {
         .unwrap()
         .build();
 
-    assert!(result.is_ok());
-    let witness = result.unwrap();
-    assert!(witness.events[0].is_compliant);
+    // This used to test witness construction only. The batch AIR cannot store
+    // this limit in one field element without changing the policy by reduction.
+    assert!(result
+        .unwrap_err()
+        .to_string()
+        .contains("modular reduction"));
 }

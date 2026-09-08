@@ -420,10 +420,10 @@ impl VerificationResult {
 ///
 /// Example:
 ///     >>> policy = Policy.aml_threshold(10000)
-///     >>> proof = prove(5000, public_inputs, policy)
+///     >>> proof = prove_disclosed(5000, public_inputs, policy)
 ///     >>> print(f"Proof generated in {proof.proving_time_ms}ms")
 #[pyfunction]
-pub fn prove(
+pub fn prove_disclosed(
     amount: u64,
     public_inputs: &CompliancePublicInputs,
     policy: &Policy,
@@ -467,11 +467,11 @@ pub fn prove(
 ///     ValueError: If public inputs, proof bytes, or witness commitment are malformed
 ///
 /// Example:
-///     >>> result = verify(proof.proof_bytes, public_inputs, proof.witness_commitment)
+///     >>> result = verify_disclosed(proof.proof_bytes, public_inputs, proof.witness_commitment)
 ///     >>> if result.valid:
 ///     ...     print("Proof is valid!")
 #[pyfunction]
-pub fn verify(
+pub fn verify_disclosed(
     proof_bytes: &[u8],
     public_inputs: &CompliancePublicInputs,
     witness_commitment: Vec<u64>,
@@ -508,7 +508,7 @@ pub fn verify(
 
 /// Verify a STARK compliance proof against a canonical payload amount binding.
 #[pyfunction]
-pub fn verify_with_amount_binding(
+pub fn verify_with_amount_binding_disclosed(
     proof_bytes: &[u8],
     public_inputs: &CompliancePublicInputs,
     amount_binding: &Bound<'_, PyDict>,
@@ -533,7 +533,7 @@ pub fn verify_with_amount_binding(
 
 /// Verify an `agent.authorization.v1` proof against a canonical authorization receipt.
 #[pyfunction]
-pub fn verify_agent_authorization(
+pub fn verify_agent_authorization_disclosed(
     proof_bytes: &[u8],
     public_inputs: &CompliancePublicInputs,
     witness_commitment: Vec<u64>,
@@ -579,7 +579,7 @@ pub fn verify_agent_authorization(
 /// Verify an `agent.authorization.v1` proof against both a canonical payload amount binding and a
 /// canonical authorization receipt.
 #[pyfunction]
-pub fn verify_agent_authorization_with_amount_binding(
+pub fn verify_agent_authorization_with_amount_binding_disclosed(
     proof_bytes: &[u8],
     public_inputs: &CompliancePublicInputs,
     amount_binding: &Bound<'_, PyDict>,
@@ -665,12 +665,20 @@ pub fn create_payload_amount_binding(
 /// Example:
 ///     >>> import ves_stark
 ///     >>> policy = ves_stark.Policy.aml_threshold(10000)
-///     >>> proof = ves_stark.prove(5000, public_inputs, policy)
-///     >>> result = ves_stark.verify(proof.proof_bytes, public_inputs, proof.witness_commitment)
+///     >>> proof = ves_stark.prove_disclosed(5000, public_inputs, policy)
+///     >>> result = ves_stark.verify_disclosed(proof.proof_bytes, public_inputs, proof.witness_commitment)
 ///     >>> print(f"Valid: {result.valid}")
 #[pymodule]
 fn ves_stark(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<Policy>()?;
+    m.add_function(wrap_pyfunction!(
+        verify_agent_authorization_with_amount_binding_disclosed,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(verify_agent_authorization_disclosed, m)?)?;
+    m.add_function(wrap_pyfunction!(verify_with_amount_binding_disclosed, m)?)?;
+    m.add_function(wrap_pyfunction!(verify_disclosed, m)?)?;
+    m.add_function(wrap_pyfunction!(prove_disclosed, m)?)?;
     m.add_class::<CompliancePublicInputs>()?;
     m.add_class::<ComplianceProof>()?;
     m.add_class::<VerificationResult>()?;
@@ -685,4 +693,71 @@ fn ves_stark(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(compute_policy_hash, m)?)?;
     m.add_function(wrap_pyfunction!(create_payload_amount_binding, m)?)?;
     Ok(())
+}
+
+/// Confidential default: rejects this backend. Use the explicitly disclosed counterpart.
+#[pyfunction]
+pub fn prove(
+    amount: u64,
+    public_inputs: &CompliancePublicInputs,
+    policy: &Policy,
+) -> PyResult<ComplianceProof> {
+    let _ = (amount, public_inputs, policy);
+    Err((PyValueError::new_err)(
+        ves_stark_primitives::privacy::ConfidentialityUnavailable.to_string(),
+    ))
+}
+
+/// Confidential default: rejects this backend. Use the explicitly disclosed counterpart.
+#[pyfunction]
+pub fn verify(
+    proof_bytes: &[u8],
+    public_inputs: &CompliancePublicInputs,
+    witness_commitment: Vec<u64>,
+) -> PyResult<VerificationResult> {
+    let _ = (proof_bytes, public_inputs, witness_commitment);
+    Err((PyValueError::new_err)(
+        ves_stark_primitives::privacy::ConfidentialityUnavailable.to_string(),
+    ))
+}
+
+/// Confidential default: rejects this backend. Use the explicitly disclosed counterpart.
+#[pyfunction]
+pub fn verify_with_amount_binding(
+    proof_bytes: &[u8],
+    public_inputs: &CompliancePublicInputs,
+    amount_binding: &Bound<'_, PyDict>,
+) -> PyResult<VerificationResult> {
+    let _ = (proof_bytes, public_inputs, amount_binding);
+    Err((PyValueError::new_err)(
+        ves_stark_primitives::privacy::ConfidentialityUnavailable.to_string(),
+    ))
+}
+
+/// Confidential default: rejects this backend. Use the explicitly disclosed counterpart.
+#[pyfunction]
+pub fn verify_agent_authorization(
+    proof_bytes: &[u8],
+    public_inputs: &CompliancePublicInputs,
+    witness_commitment: Vec<u64>,
+    receipt: &Bound<'_, PyDict>,
+) -> PyResult<VerificationResult> {
+    let _ = (proof_bytes, public_inputs, witness_commitment, receipt);
+    Err((PyValueError::new_err)(
+        ves_stark_primitives::privacy::ConfidentialityUnavailable.to_string(),
+    ))
+}
+
+/// Confidential default: rejects this backend. Use the explicitly disclosed counterpart.
+#[pyfunction]
+pub fn verify_agent_authorization_with_amount_binding(
+    proof_bytes: &[u8],
+    public_inputs: &CompliancePublicInputs,
+    amount_binding: &Bound<'_, PyDict>,
+    receipt: &Bound<'_, PyDict>,
+) -> PyResult<VerificationResult> {
+    let _ = (proof_bytes, public_inputs, amount_binding, receipt);
+    Err((PyValueError::new_err)(
+        ves_stark_primitives::privacy::ConfidentialityUnavailable.to_string(),
+    ))
 }

@@ -12,6 +12,9 @@ request binds operation, reference, currency/scale, event/tenant/store, sequence
 and inclusive cap. An optional `stateTransitionHash` binds disclosed accounting.
 Amounts use exact u64 integer units. Validate supported currency codes and scales
 against application policy; the crate validates syntax, not a currency registry.
+Commerce V2 encodes these integers as canonical decimal JSON strings. Existing
+ledger databases and approvals require the explicit
+[V2 migration](../../docs/COMMERCE_V2.md).
 
 ## Signed approvals and refund accounting
 
@@ -24,9 +27,18 @@ against application policy; the crate validates syntax, not a currency registry.
 - `ledger::RefundLedger` (feature `ledger`): durable SQLite reservation with
   expected-state comparison, atomic event/nonce consumption, and a transactional
   execution queue. Provider execution requires stable-key idempotency.
+  Workers can claim leases, schedule retries, record definitive failures, and
+  release failed reservations through a separately signed compensation.
 
 See [the refund pilot contract](../../docs/REFUND_PILOT.md) for guarantees,
 assumptions, CLI examples, restart behavior, and production acceptance gates.
+
+Optional compact JSON transport uses base64 for proof bytes. Call
+`proof.to_compact_json()` and `CommerceProof::from_json(&bytes)` (or the matching
+`RefundProof` methods), or pass `--proof-format compact` to either prove command.
+Decoding accepts both transports with explicit size bounds; verification still
+requires independent approval and ledger context. See the
+[transport contract](../../docs/COMMERCE_V2.md#optional-compact-proof-transport).
 
 ```sh
 cargo run -p ves-stark-commerce --example refund_cap

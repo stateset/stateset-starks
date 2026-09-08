@@ -85,7 +85,7 @@ mod builder;
 mod error;
 mod verify;
 
-pub use builder::ComplianceVerification;
+pub use builder::{ComplianceVerification, VerifiedCompliance};
 pub use error::{validate_hex_string, VerifierError, MAX_PROOF_SIZE, PROOF_VERSION};
 pub use verify::{
     verify_agent_authorization_proof, verify_agent_authorization_proof_auto,

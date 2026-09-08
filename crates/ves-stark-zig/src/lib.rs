@@ -450,7 +450,7 @@ mod tests {
             assert!(!inputs.is_null());
             let policy = CString::new("aml.threshold").unwrap();
             let mut proof: *mut VesProof = std::ptr::null_mut();
-            let rc = ves_prove(5_000, inputs, policy.as_ptr(), 10_000, &mut proof);
+            let rc = ves_prove_disclosed(5_000, inputs, policy.as_ptr(), 10_000, &mut proof);
             assert_eq!(
                 rc,
                 VES_OK,
@@ -469,7 +469,7 @@ mod tests {
             );
 
             let mut result: *mut VesVerificationResult = std::ptr::null_mut();
-            let rc = ves_verify(bytes, len, inputs, commitment.as_ptr(), &mut result);
+            let rc = ves_verify_disclosed(bytes, len, inputs, commitment.as_ptr(), &mut result);
             assert_eq!(
                 rc,
                 VES_OK,

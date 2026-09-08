@@ -1,0 +1,2313 @@
+{
+  "build": "optimized",
+  "finalRefunded": "50000",
+  "pendingExecutions": 0,
+  "proveP95Us": 114229,
+  "sampleCount": 100,
+  "samples": [
+    {
+      "proofBytes": 59014,
+      "proofJsonBytes": 184342,
+      "proveUs": 17710,
+      "reservation": {
+        "commitUs": 2370,
+        "lockWaitUs": 29,
+        "totalUs": 12387,
+        "transactionUs": 428,
+        "verificationUs": 8864
+      },
+      "reserveUs": 12390,
+      "signedBaselineVerifyUs": 168,
+      "transport": {
+        "compactDecodeUs": 172,
+        "compactEncodeUs": 229,
+        "compactJsonBytes": 80020,
+        "legacyDecodeUs": 2501,
+        "legacyEncodeUs": 644,
+        "legacyJsonBytes": 184342
+      },
+      "verifyUs": 1180
+    },
+    {
+      "proofBytes": 61256,
+      "proofJsonBytes": 191032,
+      "proveUs": 5856,
+      "reservation": {
+        "commitUs": 1339,
+        "lockWaitUs": 27,
+        "totalUs": 3539,
+        "transactionUs": 325,
+        "verificationUs": 1231
+      },
+      "reserveUs": 3541,
+      "signedBaselineVerifyUs": 177,
+      "transport": {
+        "compactDecodeUs": 152,
+        "compactEncodeUs": 160,
+        "compactJsonBytes": 83010,
+        "legacyDecodeUs": 2745,
+        "legacyEncodeUs": 588,
+        "legacyJsonBytes": 191032
+      },
+      "verifyUs": 1160
+    },
+    {
+      "proofBytes": 63050,
+      "proofJsonBytes": 196952,
+      "proveUs": 14698,
+      "reservation": {
+        "commitUs": 1754,
+        "lockWaitUs": 38,
+        "totalUs": 4426,
+        "transactionUs": 271,
+        "verificationUs": 1535
+      },
+      "reserveUs": 4437,
+      "signedBaselineVerifyUs": 253,
+      "transport": {
+        "compactDecodeUs": 208,
+        "compactEncodeUs": 177,
+        "compactJsonBytes": 85403,
+        "legacyDecodeUs": 7013,
+        "legacyEncodeUs": 665,
+        "legacyJsonBytes": 196952
+      },
+      "verifyUs": 1614
+    },
+    {
+      "proofBytes": 63626,
+      "proofJsonBytes": 198364,
+      "proveUs": 35857,
+      "reservation": {
+        "commitUs": 9547,
+        "lockWaitUs": 34,
+        "totalUs": 11694,
+        "transactionUs": 276,
+        "verificationUs": 1135
+      },
+      "reserveUs": 11698,
+      "signedBaselineVerifyUs": 184,
+      "transport": {
+        "compactDecodeUs": 152,
+        "compactEncodeUs": 183,
+        "compactJsonBytes": 86171,
+        "legacyDecodeUs": 9815,
+        "legacyEncodeUs": 637,
+        "legacyJsonBytes": 198364
+      },
+      "verifyUs": 1145
+    },
+    {
+      "proofBytes": 54400,
+      "proofJsonBytes": 167623,
+      "proveUs": 35844,
+      "reservation": {
+        "commitUs": 8636,
+        "lockWaitUs": 33,
+        "totalUs": 10652,
+        "transactionUs": 276,
+        "verificationUs": 1088
+      },
+      "reserveUs": 10657,
+      "signedBaselineVerifyUs": 196,
+      "transport": {
+        "compactDecodeUs": 150,
+        "compactEncodeUs": 176,
+        "compactJsonBytes": 73871,
+        "legacyDecodeUs": 2437,
+        "legacyEncodeUs": 622,
+        "legacyJsonBytes": 167623
+      },
+      "verifyUs": 1212
+    },
+    {
+      "proofBytes": 59014,
+      "proofJsonBytes": 183408,
+      "proveUs": 19799,
+      "reservation": {
+        "commitUs": 6311,
+        "lockWaitUs": 30,
+        "totalUs": 8367,
+        "transactionUs": 258,
+        "verificationUs": 1120
+      },
+      "reserveUs": 8370,
+      "signedBaselineVerifyUs": 171,
+      "transport": {
+        "compactDecodeUs": 164,
+        "compactEncodeUs": 160,
+        "compactJsonBytes": 80023,
+        "legacyDecodeUs": 2349,
+        "legacyEncodeUs": 665,
+        "legacyJsonBytes": 183408
+      },
+      "verifyUs": 1156
+    },
+    {
+      "proofBytes": 63368,
+      "proofJsonBytes": 197575,
+      "proveUs": 25661,
+      "reservation": {
+        "commitUs": 14493,
+        "lockWaitUs": 36,
+        "totalUs": 25585,
+        "transactionUs": 330,
+        "verificationUs": 10007
+      },
+      "reserveUs": 25588,
+      "signedBaselineVerifyUs": 28295,
+      "transport": {
+        "compactDecodeUs": 180,
+        "compactEncodeUs": 173,
+        "compactJsonBytes": 85827,
+        "legacyDecodeUs": 2770,
+        "legacyEncodeUs": 675,
+        "legacyJsonBytes": 197575
+      },
+      "verifyUs": 11036
+    },
+    {
+      "proofBytes": 59144,
+      "proofJsonBytes": 184057,
+      "proveUs": 20044,
+      "reservation": {
+        "commitUs": 18158,
+        "lockWaitUs": 29,
+        "totalUs": 20354,
+        "transactionUs": 268,
+        "verificationUs": 1230
+      },
+      "reserveUs": 20357,
+      "signedBaselineVerifyUs": 215,
+      "transport": {
+        "compactDecodeUs": 163,
+        "compactEncodeUs": 21727,
+        "compactJsonBytes": 80195,
+        "legacyDecodeUs": 6656,
+        "legacyEncodeUs": 647,
+        "legacyJsonBytes": 184057
+      },
+      "verifyUs": 1252
+    },
+    {
+      "proofBytes": 63498,
+      "proofJsonBytes": 196657,
+      "proveUs": 6306,
+      "reservation": {
+        "commitUs": 11301,
+        "lockWaitUs": 29,
+        "totalUs": 13588,
+        "transactionUs": 266,
+        "verificationUs": 1267
+      },
+      "reserveUs": 13591,
+      "signedBaselineVerifyUs": 206,
+      "transport": {
+        "compactDecodeUs": 172,
+        "compactEncodeUs": 189,
+        "compactJsonBytes": 85999,
+        "legacyDecodeUs": 19672,
+        "legacyEncodeUs": 672,
+        "legacyJsonBytes": 196657
+      },
+      "verifyUs": 1306
+    },
+    {
+      "proofBytes": 61322,
+      "proofJsonBytes": 191771,
+      "proveUs": 46337,
+      "reservation": {
+        "commitUs": 6594,
+        "lockWaitUs": 37,
+        "totalUs": 8867,
+        "transactionUs": 271,
+        "verificationUs": 1263
+      },
+      "reserveUs": 8870,
+      "signedBaselineVerifyUs": 209,
+      "transport": {
+        "compactDecodeUs": 178,
+        "compactEncodeUs": 175,
+        "compactJsonBytes": 83100,
+        "legacyDecodeUs": 8162,
+        "legacyEncodeUs": 621,
+        "legacyJsonBytes": 191771
+      },
+      "verifyUs": 4602
+    },
+    {
+      "proofBytes": 63756,
+      "proofJsonBytes": 196247,
+      "proveUs": 46624,
+      "reservation": {
+        "commitUs": 11109,
+        "lockWaitUs": 39,
+        "totalUs": 13397,
+        "transactionUs": 326,
+        "verificationUs": 1225
+      },
+      "reserveUs": 13401,
+      "signedBaselineVerifyUs": 193,
+      "transport": {
+        "compactDecodeUs": 172,
+        "compactEncodeUs": 4244,
+        "compactJsonBytes": 86346,
+        "legacyDecodeUs": 2848,
+        "legacyEncodeUs": 579,
+        "legacyJsonBytes": 196247
+      },
+      "verifyUs": 1229
+    },
+    {
+      "proofBytes": 58822,
+      "proofJsonBytes": 182521,
+      "proveUs": 45289,
+      "reservation": {
+        "commitUs": 4628,
+        "lockWaitUs": 30,
+        "totalUs": 34748,
+        "transactionUs": 398,
+        "verificationUs": 29042
+      },
+      "reserveUs": 34752,
+      "signedBaselineVerifyUs": 186,
+      "transport": {
+        "compactDecodeUs": 144,
+        "compactEncodeUs": 166,
+        "compactJsonBytes": 79770,
+        "legacyDecodeUs": 2407,
+        "legacyEncodeUs": 598,
+        "legacyJsonBytes": 182521
+      },
+      "verifyUs": 1116
+    },
+    {
+      "proofBytes": 61514,
+      "proofJsonBytes": 192466,
+      "proveUs": 43782,
+      "reservation": {
+        "commitUs": 8889,
+        "lockWaitUs": 38,
+        "totalUs": 11234,
+        "transactionUs": 363,
+        "verificationUs": 1241
+      },
+      "reserveUs": 11237,
+      "signedBaselineVerifyUs": 8763,
+      "transport": {
+        "compactDecodeUs": 190,
+        "compactEncodeUs": 7355,
+        "compactJsonBytes": 83358,
+        "legacyDecodeUs": 3218,
+        "legacyEncodeUs": 687,
+        "legacyJsonBytes": 192466
+      },
+      "verifyUs": 1294
+    },
+    {
+      "proofBytes": 61064,
+      "proofJsonBytes": 188551,
+      "proveUs": 13037,
+      "reservation": {
+        "commitUs": 4731,
+        "lockWaitUs": 31,
+        "totalUs": 6970,
+        "transactionUs": 265,
+        "verificationUs": 1244
+      },
+      "reserveUs": 6975,
+      "signedBaselineVerifyUs": 201,
+      "transport": {
+        "compactDecodeUs": 176,
+        "compactEncodeUs": 184,
+        "compactJsonBytes": 82758,
+        "legacyDecodeUs": 52825,
+        "legacyEncodeUs": 677,
+        "legacyJsonBytes": 188551
+      },
+      "verifyUs": 1278
+    },
+    {
+      "proofBytes": 63626,
+      "proofJsonBytes": 198704,
+      "proveUs": 30271,
+      "reservation": {
+        "commitUs": 1770,
+        "lockWaitUs": 30,
+        "totalUs": 5354,
+        "transactionUs": 392,
+        "verificationUs": 1242
+      },
+      "reserveUs": 5357,
+      "signedBaselineVerifyUs": 183,
+      "transport": {
+        "compactDecodeUs": 168,
+        "compactEncodeUs": 185,
+        "compactJsonBytes": 86174,
+        "legacyDecodeUs": 9834,
+        "legacyEncodeUs": 708,
+        "legacyJsonBytes": 198704
+      },
+      "verifyUs": 1312
+    },
+    {
+      "proofBytes": 61386,
+      "proofJsonBytes": 189935,
+      "proveUs": 51822,
+      "reservation": {
+        "commitUs": 8025,
+        "lockWaitUs": 33,
+        "totalUs": 29419,
+        "transactionUs": 2375,
+        "verificationUs": 18294
+      },
+      "reserveUs": 29422,
+      "signedBaselineVerifyUs": 6099,
+      "transport": {
+        "compactDecodeUs": 173,
+        "compactEncodeUs": 202,
+        "compactJsonBytes": 83186,
+        "legacyDecodeUs": 2700,
+        "legacyEncodeUs": 2589,
+        "legacyJsonBytes": 189935
+      },
+      "verifyUs": 1835
+    },
+    {
+      "proofBytes": 63626,
+      "proofJsonBytes": 197902,
+      "proveUs": 146303,
+      "reservation": {
+        "commitUs": 27259,
+        "lockWaitUs": 28,
+        "totalUs": 29534,
+        "transactionUs": 278,
+        "verificationUs": 1247
+      },
+      "reserveUs": 29538,
+      "signedBaselineVerifyUs": 256,
+      "transport": {
+        "compactDecodeUs": 3860,
+        "compactEncodeUs": 195,
+        "compactJsonBytes": 86174,
+        "legacyDecodeUs": 2792,
+        "legacyEncodeUs": 711,
+        "legacyJsonBytes": 197902
+      },
+      "verifyUs": 1300
+    },
+    {
+      "proofBytes": 61576,
+      "proofJsonBytes": 193229,
+      "proveUs": 71648,
+      "reservation": {
+        "commitUs": 3613,
+        "lockWaitUs": 30,
+        "totalUs": 35869,
+        "transactionUs": 30383,
+        "verificationUs": 1166
+      },
+      "reserveUs": 35873,
+      "signedBaselineVerifyUs": 184,
+      "transport": {
+        "compactDecodeUs": 158,
+        "compactEncodeUs": 213,
+        "compactJsonBytes": 83442,
+        "legacyDecodeUs": 40706,
+        "legacyEncodeUs": 5910,
+        "legacyJsonBytes": 193229
+      },
+      "verifyUs": 1185
+    },
+    {
+      "proofBytes": 60806,
+      "proofJsonBytes": 189096,
+      "proveUs": 41617,
+      "reservation": {
+        "commitUs": 9746,
+        "lockWaitUs": 29,
+        "totalUs": 11796,
+        "transactionUs": 259,
+        "verificationUs": 1135
+      },
+      "reserveUs": 11800,
+      "signedBaselineVerifyUs": 166,
+      "transport": {
+        "compactDecodeUs": 152,
+        "compactEncodeUs": 186,
+        "compactJsonBytes": 82414,
+        "legacyDecodeUs": 2580,
+        "legacyEncodeUs": 9668,
+        "legacyJsonBytes": 189096
+      },
+      "verifyUs": 8695
+    },
+    {
+      "proofBytes": 61448,
+      "proofJsonBytes": 189751,
+      "proveUs": 41186,
+      "reservation": {
+        "commitUs": 4801,
+        "lockWaitUs": 29,
+        "totalUs": 13017,
+        "transactionUs": 348,
+        "verificationUs": 1229
+      },
+      "reserveUs": 13020,
+      "signedBaselineVerifyUs": 193,
+      "transport": {
+        "compactDecodeUs": 171,
+        "compactEncodeUs": 181,
+        "compactJsonBytes": 83271,
+        "legacyDecodeUs": 6726,
+        "legacyEncodeUs": 646,
+        "legacyJsonBytes": 189751
+      },
+      "verifyUs": 1243
+    },
+    {
+      "proofBytes": 61642,
+      "proofJsonBytes": 192202,
+      "proveUs": 16484,
+      "reservation": {
+        "commitUs": 15121,
+        "lockWaitUs": 28,
+        "totalUs": 17334,
+        "transactionUs": 262,
+        "verificationUs": 1230
+      },
+      "reserveUs": 17338,
+      "signedBaselineVerifyUs": 193,
+      "transport": {
+        "compactDecodeUs": 165,
+        "compactEncodeUs": 179,
+        "compactJsonBytes": 83532,
+        "legacyDecodeUs": 2676,
+        "legacyEncodeUs": 639,
+        "legacyJsonBytes": 192202
+      },
+      "verifyUs": 25358
+    },
+    {
+      "proofBytes": 63370,
+      "proofJsonBytes": 196994,
+      "proveUs": 39986,
+      "reservation": {
+        "commitUs": 2696,
+        "lockWaitUs": 30,
+        "totalUs": 5007,
+        "transactionUs": 257,
+        "verificationUs": 1332
+      },
+      "reserveUs": 5011,
+      "signedBaselineVerifyUs": 194,
+      "transport": {
+        "compactDecodeUs": 171,
+        "compactEncodeUs": 173,
+        "compactJsonBytes": 85836,
+        "legacyDecodeUs": 5666,
+        "legacyEncodeUs": 634,
+        "legacyJsonBytes": 196994
+      },
+      "verifyUs": 5400
+    },
+    {
+      "proofBytes": 61064,
+      "proofJsonBytes": 191276,
+      "proveUs": 12579,
+      "reservation": {
+        "commitUs": 1242,
+        "lockWaitUs": 28,
+        "totalUs": 3293,
+        "transactionUs": 252,
+        "verificationUs": 1092
+      },
+      "reserveUs": 3297,
+      "signedBaselineVerifyUs": 190,
+      "transport": {
+        "compactDecodeUs": 160,
+        "compactEncodeUs": 181,
+        "compactJsonBytes": 82760,
+        "legacyDecodeUs": 10660,
+        "legacyEncodeUs": 658,
+        "legacyJsonBytes": 191276
+      },
+      "verifyUs": 1213
+    },
+    {
+      "proofBytes": 63562,
+      "proofJsonBytes": 198062,
+      "proveUs": 16789,
+      "reservation": {
+        "commitUs": 3061,
+        "lockWaitUs": 28,
+        "totalUs": 9818,
+        "transactionUs": 279,
+        "verificationUs": 5753
+      },
+      "reserveUs": 9821,
+      "signedBaselineVerifyUs": 196,
+      "transport": {
+        "compactDecodeUs": 172,
+        "compactEncodeUs": 161,
+        "compactJsonBytes": 86092,
+        "legacyDecodeUs": 7507,
+        "legacyEncodeUs": 656,
+        "legacyJsonBytes": 198062
+      },
+      "verifyUs": 1196
+    },
+    {
+      "proofBytes": 63048,
+      "proofJsonBytes": 196943,
+      "proveUs": 50054,
+      "reservation": {
+        "commitUs": 8332,
+        "lockWaitUs": 29,
+        "totalUs": 10610,
+        "transactionUs": 279,
+        "verificationUs": 1267
+      },
+      "reserveUs": 10614,
+      "signedBaselineVerifyUs": 202,
+      "transport": {
+        "compactDecodeUs": 169,
+        "compactEncodeUs": 186,
+        "compactJsonBytes": 85404,
+        "legacyDecodeUs": 6102,
+        "legacyEncodeUs": 720,
+        "legacyJsonBytes": 196943
+      },
+      "verifyUs": 6699
+    },
+    {
+      "proofBytes": 63628,
+      "proofJsonBytes": 198152,
+      "proveUs": 45779,
+      "reservation": {
+        "commitUs": 18150,
+        "lockWaitUs": 38,
+        "totalUs": 20341,
+        "transactionUs": 450,
+        "verificationUs": 1046
+      },
+      "reserveUs": 20345,
+      "signedBaselineVerifyUs": 204,
+      "transport": {
+        "compactDecodeUs": 162,
+        "compactEncodeUs": 177,
+        "compactJsonBytes": 86180,
+        "legacyDecodeUs": 2800,
+        "legacyEncodeUs": 689,
+        "legacyJsonBytes": 198152
+      },
+      "verifyUs": 1201
+    },
+    {
+      "proofBytes": 61256,
+      "proofJsonBytes": 189564,
+      "proveUs": 104861,
+      "reservation": {
+        "commitUs": 6529,
+        "lockWaitUs": 27,
+        "totalUs": 19088,
+        "transactionUs": 727,
+        "verificationUs": 11161
+      },
+      "reserveUs": 19091,
+      "signedBaselineVerifyUs": 196,
+      "transport": {
+        "compactDecodeUs": 169,
+        "compactEncodeUs": 190,
+        "compactJsonBytes": 83016,
+        "legacyDecodeUs": 2594,
+        "legacyEncodeUs": 8730,
+        "legacyJsonBytes": 189564
+      },
+      "verifyUs": 7866
+    },
+    {
+      "proofBytes": 63756,
+      "proofJsonBytes": 199700,
+      "proveUs": 5758,
+      "reservation": {
+        "commitUs": 3115,
+        "lockWaitUs": 29,
+        "totalUs": 5391,
+        "transactionUs": 451,
+        "verificationUs": 1106
+      },
+      "reserveUs": 5394,
+      "signedBaselineVerifyUs": 206,
+      "transport": {
+        "compactDecodeUs": 162,
+        "compactEncodeUs": 202,
+        "compactJsonBytes": 86348,
+        "legacyDecodeUs": 11484,
+        "legacyEncodeUs": 696,
+        "legacyJsonBytes": 199700
+      },
+      "verifyUs": 1194
+    },
+    {
+      "proofBytes": 61578,
+      "proofJsonBytes": 192628,
+      "proveUs": 95718,
+      "reservation": {
+        "commitUs": 8196,
+        "lockWaitUs": 26,
+        "totalUs": 20475,
+        "transactionUs": 452,
+        "verificationUs": 7277
+      },
+      "reserveUs": 20478,
+      "signedBaselineVerifyUs": 200,
+      "transport": {
+        "compactDecodeUs": 1211,
+        "compactEncodeUs": 191,
+        "compactJsonBytes": 83444,
+        "legacyDecodeUs": 4592,
+        "legacyEncodeUs": 4781,
+        "legacyJsonBytes": 192628
+      },
+      "verifyUs": 15277
+    },
+    {
+      "proofBytes": 63500,
+      "proofJsonBytes": 196718,
+      "proveUs": 163718,
+      "reservation": {
+        "commitUs": 26885,
+        "lockWaitUs": 28,
+        "totalUs": 29378,
+        "transactionUs": 461,
+        "verificationUs": 1277
+      },
+      "reserveUs": 29382,
+      "signedBaselineVerifyUs": 201,
+      "transport": {
+        "compactDecodeUs": 175,
+        "compactEncodeUs": 188,
+        "compactJsonBytes": 86008,
+        "legacyDecodeUs": 2774,
+        "legacyEncodeUs": 676,
+        "legacyJsonBytes": 196718
+      },
+      "verifyUs": 1319
+    },
+    {
+      "proofBytes": 58818,
+      "proofJsonBytes": 182433,
+      "proveUs": 11282,
+      "reservation": {
+        "commitUs": 1174,
+        "lockWaitUs": 27,
+        "totalUs": 3599,
+        "transactionUs": 449,
+        "verificationUs": 1278
+      },
+      "reserveUs": 3602,
+      "signedBaselineVerifyUs": 187,
+      "transport": {
+        "compactDecodeUs": 156,
+        "compactEncodeUs": 185,
+        "compactJsonBytes": 79764,
+        "legacyDecodeUs": 2634,
+        "legacyEncodeUs": 12008,
+        "legacyJsonBytes": 182433
+      },
+      "verifyUs": 4536
+    },
+    {
+      "proofBytes": 59206,
+      "proofJsonBytes": 184874,
+      "proveUs": 36519,
+      "reservation": {
+        "commitUs": 30507,
+        "lockWaitUs": 26,
+        "totalUs": 32880,
+        "transactionUs": 407,
+        "verificationUs": 1287
+      },
+      "reserveUs": 32883,
+      "signedBaselineVerifyUs": 209,
+      "transport": {
+        "compactDecodeUs": 185,
+        "compactEncodeUs": 193,
+        "compactJsonBytes": 80284,
+        "legacyDecodeUs": 2662,
+        "legacyEncodeUs": 652,
+        "legacyJsonBytes": 184874
+      },
+      "verifyUs": 17369
+    },
+    {
+      "proofBytes": 63242,
+      "proofJsonBytes": 195218,
+      "proveUs": 64550,
+      "reservation": {
+        "commitUs": 6502,
+        "lockWaitUs": 29,
+        "totalUs": 8811,
+        "transactionUs": 459,
+        "verificationUs": 1190
+      },
+      "reserveUs": 8815,
+      "signedBaselineVerifyUs": 187,
+      "transport": {
+        "compactDecodeUs": 151,
+        "compactEncodeUs": 9437,
+        "compactJsonBytes": 85664,
+        "legacyDecodeUs": 2572,
+        "legacyEncodeUs": 651,
+        "legacyJsonBytes": 195218
+      },
+      "verifyUs": 1220
+    },
+    {
+      "proofBytes": 60998,
+      "proofJsonBytes": 189686,
+      "proveUs": 59655,
+      "reservation": {
+        "commitUs": 1268,
+        "lockWaitUs": 29,
+        "totalUs": 11248,
+        "transactionUs": 8150,
+        "verificationUs": 1188
+      },
+      "reserveUs": 11252,
+      "signedBaselineVerifyUs": 166,
+      "transport": {
+        "compactDecodeUs": 143,
+        "compactEncodeUs": 183,
+        "compactJsonBytes": 82672,
+        "legacyDecodeUs": 10999,
+        "legacyEncodeUs": 683,
+        "legacyJsonBytes": 189686
+      },
+      "verifyUs": 1107
+    },
+    {
+      "proofBytes": 63756,
+      "proofJsonBytes": 197206,
+      "proveUs": 16521,
+      "reservation": {
+        "commitUs": 14566,
+        "lockWaitUs": 29,
+        "totalUs": 21337,
+        "transactionUs": 444,
+        "verificationUs": 5616
+      },
+      "reserveUs": 21340,
+      "signedBaselineVerifyUs": 182,
+      "transport": {
+        "compactDecodeUs": 158,
+        "compactEncodeUs": 194,
+        "compactJsonBytes": 86348,
+        "legacyDecodeUs": 19768,
+        "legacyEncodeUs": 639,
+        "legacyJsonBytes": 197206
+      },
+      "verifyUs": 1133
+    },
+    {
+      "proofBytes": 59336,
+      "proofJsonBytes": 184352,
+      "proveUs": 7931,
+      "reservation": {
+        "commitUs": 1329,
+        "lockWaitUs": 34,
+        "totalUs": 10361,
+        "transactionUs": 3274,
+        "verificationUs": 2957
+      },
+      "reserveUs": 10365,
+      "signedBaselineVerifyUs": 190,
+      "transport": {
+        "compactDecodeUs": 228,
+        "compactEncodeUs": 151,
+        "compactJsonBytes": 80456,
+        "legacyDecodeUs": 22547,
+        "legacyEncodeUs": 551,
+        "legacyJsonBytes": 184352
+      },
+      "verifyUs": 1744
+    },
+    {
+      "proofBytes": 60938,
+      "proofJsonBytes": 190092,
+      "proveUs": 34271,
+      "reservation": {
+        "commitUs": 2956,
+        "lockWaitUs": 28,
+        "totalUs": 8409,
+        "transactionUs": 443,
+        "verificationUs": 1887
+      },
+      "reserveUs": 8413,
+      "signedBaselineVerifyUs": 1992,
+      "transport": {
+        "compactDecodeUs": 171,
+        "compactEncodeUs": 188,
+        "compactJsonBytes": 82592,
+        "legacyDecodeUs": 23582,
+        "legacyEncodeUs": 657,
+        "legacyJsonBytes": 190092
+      },
+      "verifyUs": 1870
+    },
+    {
+      "proofBytes": 63306,
+      "proofJsonBytes": 195377,
+      "proveUs": 132933,
+      "reservation": {
+        "commitUs": 16987,
+        "lockWaitUs": 29,
+        "totalUs": 19212,
+        "transactionUs": 462,
+        "verificationUs": 1118
+      },
+      "reserveUs": 19218,
+      "signedBaselineVerifyUs": 204,
+      "transport": {
+        "compactDecodeUs": 173,
+        "compactEncodeUs": 183,
+        "compactJsonBytes": 85748,
+        "legacyDecodeUs": 4110,
+        "legacyEncodeUs": 584,
+        "legacyJsonBytes": 195377
+      },
+      "verifyUs": 5930
+    },
+    {
+      "proofBytes": 61062,
+      "proofJsonBytes": 187600,
+      "proveUs": 47159,
+      "reservation": {
+        "commitUs": 3087,
+        "lockWaitUs": 29,
+        "totalUs": 11223,
+        "transactionUs": 453,
+        "verificationUs": 7007
+      },
+      "reserveUs": 11226,
+      "signedBaselineVerifyUs": 165,
+      "transport": {
+        "compactDecodeUs": 142,
+        "compactEncodeUs": 184,
+        "compactJsonBytes": 82756,
+        "legacyDecodeUs": 4739,
+        "legacyEncodeUs": 634,
+        "legacyJsonBytes": 187600
+      },
+      "verifyUs": 1165
+    },
+    {
+      "proofBytes": 63370,
+      "proofJsonBytes": 197664,
+      "proveUs": 47497,
+      "reservation": {
+        "commitUs": 17928,
+        "lockWaitUs": 36,
+        "totalUs": 21939,
+        "transactionUs": 486,
+        "verificationUs": 2735
+      },
+      "reserveUs": 21943,
+      "signedBaselineVerifyUs": 186,
+      "transport": {
+        "compactDecodeUs": 158,
+        "compactEncodeUs": 204,
+        "compactJsonBytes": 85836,
+        "legacyDecodeUs": 9002,
+        "legacyEncodeUs": 687,
+        "legacyJsonBytes": 197664
+      },
+      "verifyUs": 2078
+    },
+    {
+      "proofBytes": 59078,
+      "proofJsonBytes": 183153,
+      "proveUs": 17828,
+      "reservation": {
+        "commitUs": 4152,
+        "lockWaitUs": 30,
+        "totalUs": 11386,
+        "transactionUs": 445,
+        "verificationUs": 6109
+      },
+      "reserveUs": 11390,
+      "signedBaselineVerifyUs": 180,
+      "transport": {
+        "compactDecodeUs": 148,
+        "compactEncodeUs": 185,
+        "compactJsonBytes": 80112,
+        "legacyDecodeUs": 16365,
+        "legacyEncodeUs": 601,
+        "legacyJsonBytes": 183153
+      },
+      "verifyUs": 1113
+    },
+    {
+      "proofBytes": 61256,
+      "proofJsonBytes": 190180,
+      "proveUs": 16346,
+      "reservation": {
+        "commitUs": 1690,
+        "lockWaitUs": 30,
+        "totalUs": 8868,
+        "transactionUs": 367,
+        "verificationUs": 1140
+      },
+      "reserveUs": 8871,
+      "signedBaselineVerifyUs": 191,
+      "transport": {
+        "compactDecodeUs": 166,
+        "compactEncodeUs": 171,
+        "compactJsonBytes": 83016,
+        "legacyDecodeUs": 8434,
+        "legacyEncodeUs": 658,
+        "legacyJsonBytes": 190180
+      },
+      "verifyUs": 4007
+    },
+    {
+      "proofBytes": 61386,
+      "proofJsonBytes": 190671,
+      "proveUs": 6549,
+      "reservation": {
+        "commitUs": 3421,
+        "lockWaitUs": 27,
+        "totalUs": 11063,
+        "transactionUs": 445,
+        "verificationUs": 6230
+      },
+      "reserveUs": 11067,
+      "signedBaselineVerifyUs": 188,
+      "transport": {
+        "compactDecodeUs": 169,
+        "compactEncodeUs": 171,
+        "compactJsonBytes": 83188,
+        "legacyDecodeUs": 8370,
+        "legacyEncodeUs": 9750,
+        "legacyJsonBytes": 190671
+      },
+      "verifyUs": 1188
+    },
+    {
+      "proofBytes": 61706,
+      "proofJsonBytes": 192734,
+      "proveUs": 15752,
+      "reservation": {
+        "commitUs": 5126,
+        "lockWaitUs": 29,
+        "totalUs": 7448,
+        "transactionUs": 448,
+        "verificationUs": 1112
+      },
+      "reserveUs": 7452,
+      "signedBaselineVerifyUs": 179,
+      "transport": {
+        "compactDecodeUs": 145,
+        "compactEncodeUs": 195,
+        "compactJsonBytes": 83616,
+        "legacyDecodeUs": 5427,
+        "legacyEncodeUs": 918,
+        "legacyJsonBytes": 192734
+      },
+      "verifyUs": 1179
+    },
+    {
+      "proofBytes": 61640,
+      "proofJsonBytes": 191879,
+      "proveUs": 5819,
+      "reservation": {
+        "commitUs": 2406,
+        "lockWaitUs": 29,
+        "totalUs": 4762,
+        "transactionUs": 425,
+        "verificationUs": 1186
+      },
+      "reserveUs": 4764,
+      "signedBaselineVerifyUs": 179,
+      "transport": {
+        "compactDecodeUs": 151,
+        "compactEncodeUs": 160,
+        "compactJsonBytes": 83528,
+        "legacyDecodeUs": 2565,
+        "legacyEncodeUs": 633,
+        "legacyJsonBytes": 191879
+      },
+      "verifyUs": 12787
+    },
+    {
+      "proofBytes": 61192,
+      "proofJsonBytes": 189285,
+      "proveUs": 31784,
+      "reservation": {
+        "commitUs": 6615,
+        "lockWaitUs": 28,
+        "totalUs": 33523,
+        "transactionUs": 9570,
+        "verificationUs": 16596
+      },
+      "reserveUs": 33527,
+      "signedBaselineVerifyUs": 2258,
+      "transport": {
+        "compactDecodeUs": 164,
+        "compactEncodeUs": 189,
+        "compactJsonBytes": 82932,
+        "legacyDecodeUs": 2600,
+        "legacyEncodeUs": 1699,
+        "legacyJsonBytes": 189285
+      },
+      "verifyUs": 1415
+    },
+    {
+      "proofBytes": 63562,
+      "proofJsonBytes": 198260,
+      "proveUs": 112590,
+      "reservation": {
+        "commitUs": 6282,
+        "lockWaitUs": 29,
+        "totalUs": 8804,
+        "transactionUs": 458,
+        "verificationUs": 1282
+      },
+      "reserveUs": 8807,
+      "signedBaselineVerifyUs": 192,
+      "transport": {
+        "compactDecodeUs": 172,
+        "compactEncodeUs": 197,
+        "compactJsonBytes": 86092,
+        "legacyDecodeUs": 2707,
+        "legacyEncodeUs": 673,
+        "legacyJsonBytes": 198260
+      },
+      "verifyUs": 10939
+    },
+    {
+      "proofBytes": 61258,
+      "proofJsonBytes": 189283,
+      "proveUs": 18457,
+      "reservation": {
+        "commitUs": 1189,
+        "lockWaitUs": 29,
+        "totalUs": 18358,
+        "transactionUs": 15187,
+        "verificationUs": 1255
+      },
+      "reserveUs": 18361,
+      "signedBaselineVerifyUs": 189,
+      "transport": {
+        "compactDecodeUs": 161,
+        "compactEncodeUs": 197,
+        "compactJsonBytes": 83020,
+        "legacyDecodeUs": 2766,
+        "legacyEncodeUs": 670,
+        "legacyJsonBytes": 189283
+      },
+      "verifyUs": 1196
+    },
+    {
+      "proofBytes": 63948,
+      "proofJsonBytes": 199079,
+      "proveUs": 19256,
+      "reservation": {
+        "commitUs": 3145,
+        "lockWaitUs": 29,
+        "totalUs": 5419,
+        "transactionUs": 443,
+        "verificationUs": 1100
+      },
+      "reserveUs": 5422,
+      "signedBaselineVerifyUs": 183,
+      "transport": {
+        "compactDecodeUs": 157,
+        "compactEncodeUs": 186,
+        "compactJsonBytes": 86604,
+        "legacyDecodeUs": 2593,
+        "legacyEncodeUs": 667,
+        "legacyJsonBytes": 199079
+      },
+      "verifyUs": 6264
+    },
+    {
+      "proofBytes": 59080,
+      "proofJsonBytes": 185811,
+      "proveUs": 12773,
+      "reservation": {
+        "commitUs": 2292,
+        "lockWaitUs": 30,
+        "totalUs": 11620,
+        "transactionUs": 434,
+        "verificationUs": 5753
+      },
+      "reserveUs": 11623,
+      "signedBaselineVerifyUs": 177,
+      "transport": {
+        "compactDecodeUs": 139,
+        "compactEncodeUs": 167,
+        "compactJsonBytes": 80116,
+        "legacyDecodeUs": 2322,
+        "legacyEncodeUs": 2966,
+        "legacyJsonBytes": 185811
+      },
+      "verifyUs": 1089
+    },
+    {
+      "proofBytes": 56902,
+      "proofJsonBytes": 178576,
+      "proveUs": 92264,
+      "reservation": {
+        "commitUs": 7742,
+        "lockWaitUs": 31,
+        "totalUs": 16736,
+        "transactionUs": 4737,
+        "verificationUs": 1080
+      },
+      "reserveUs": 16740,
+      "signedBaselineVerifyUs": 194,
+      "transport": {
+        "compactDecodeUs": 151,
+        "compactEncodeUs": 174,
+        "compactJsonBytes": 77212,
+        "legacyDecodeUs": 2599,
+        "legacyEncodeUs": 1310,
+        "legacyJsonBytes": 178576
+      },
+      "verifyUs": 1106
+    },
+    {
+      "proofBytes": 60678,
+      "proofJsonBytes": 189873,
+      "proveUs": 16394,
+      "reservation": {
+        "commitUs": 11521,
+        "lockWaitUs": 29,
+        "totalUs": 18861,
+        "transactionUs": 379,
+        "verificationUs": 6245
+      },
+      "reserveUs": 18866,
+      "signedBaselineVerifyUs": 193,
+      "transport": {
+        "compactDecodeUs": 171,
+        "compactEncodeUs": 192,
+        "compactJsonBytes": 82244,
+        "legacyDecodeUs": 6399,
+        "legacyEncodeUs": 650,
+        "legacyJsonBytes": 189873
+      },
+      "verifyUs": 1224
+    },
+    {
+      "proofBytes": 61576,
+      "proofJsonBytes": 190146,
+      "proveUs": 18153,
+      "reservation": {
+        "commitUs": 1438,
+        "lockWaitUs": 33,
+        "totalUs": 23911,
+        "transactionUs": 470,
+        "verificationUs": 1214
+      },
+      "reserveUs": 23914,
+      "signedBaselineVerifyUs": 197,
+      "transport": {
+        "compactDecodeUs": 176,
+        "compactEncodeUs": 189,
+        "compactJsonBytes": 83444,
+        "legacyDecodeUs": 7641,
+        "legacyEncodeUs": 670,
+        "legacyJsonBytes": 190146
+      },
+      "verifyUs": 1251
+    },
+    {
+      "proofBytes": 58824,
+      "proofJsonBytes": 182153,
+      "proveUs": 6493,
+      "reservation": {
+        "commitUs": 6753,
+        "lockWaitUs": 28,
+        "totalUs": 8895,
+        "transactionUs": 415,
+        "verificationUs": 1095
+      },
+      "reserveUs": 8900,
+      "signedBaselineVerifyUs": 165,
+      "transport": {
+        "compactDecodeUs": 130,
+        "compactEncodeUs": 174,
+        "compactJsonBytes": 79772,
+        "legacyDecodeUs": 9619,
+        "legacyEncodeUs": 591,
+        "legacyJsonBytes": 182153
+      },
+      "verifyUs": 1118
+    },
+    {
+      "proofBytes": 63176,
+      "proofJsonBytes": 196957,
+      "proveUs": 51124,
+      "reservation": {
+        "commitUs": 1244,
+        "lockWaitUs": 27,
+        "totalUs": 3632,
+        "transactionUs": 463,
+        "verificationUs": 1162
+      },
+      "reserveUs": 3634,
+      "signedBaselineVerifyUs": 188,
+      "transport": {
+        "compactDecodeUs": 155,
+        "compactEncodeUs": 173,
+        "compactJsonBytes": 85576,
+        "legacyDecodeUs": 19085,
+        "legacyEncodeUs": 611,
+        "legacyJsonBytes": 196957
+      },
+      "verifyUs": 1367
+    },
+    {
+      "proofBytes": 63690,
+      "proofJsonBytes": 198565,
+      "proveUs": 5988,
+      "reservation": {
+        "commitUs": 12508,
+        "lockWaitUs": 31,
+        "totalUs": 14965,
+        "transactionUs": 460,
+        "verificationUs": 1219
+      },
+      "reserveUs": 14968,
+      "signedBaselineVerifyUs": 185,
+      "transport": {
+        "compactDecodeUs": 183,
+        "compactEncodeUs": 186,
+        "compactJsonBytes": 86260,
+        "legacyDecodeUs": 2618,
+        "legacyEncodeUs": 664,
+        "legacyJsonBytes": 198565
+      },
+      "verifyUs": 1268
+    },
+    {
+      "proofBytes": 60936,
+      "proofJsonBytes": 189687,
+      "proveUs": 37105,
+      "reservation": {
+        "commitUs": 3641,
+        "lockWaitUs": 30,
+        "totalUs": 6686,
+        "transactionUs": 472,
+        "verificationUs": 1248
+      },
+      "reserveUs": 6689,
+      "signedBaselineVerifyUs": 211,
+      "transport": {
+        "compactDecodeUs": 166,
+        "compactEncodeUs": 192,
+        "compactJsonBytes": 82588,
+        "legacyDecodeUs": 2629,
+        "legacyEncodeUs": 648,
+        "legacyJsonBytes": 189687
+      },
+      "verifyUs": 1626
+    },
+    {
+      "proofBytes": 63500,
+      "proofJsonBytes": 198874,
+      "proveUs": 41113,
+      "reservation": {
+        "commitUs": 2126,
+        "lockWaitUs": 29,
+        "totalUs": 37665,
+        "transactionUs": 762,
+        "verificationUs": 1180
+      },
+      "reserveUs": 37668,
+      "signedBaselineVerifyUs": 196,
+      "transport": {
+        "compactDecodeUs": 161,
+        "compactEncodeUs": 187,
+        "compactJsonBytes": 86008,
+        "legacyDecodeUs": 2662,
+        "legacyEncodeUs": 680,
+        "legacyJsonBytes": 198874
+      },
+      "verifyUs": 1320
+    },
+    {
+      "proofBytes": 63690,
+      "proofJsonBytes": 197430,
+      "proveUs": 33684,
+      "reservation": {
+        "commitUs": 3216,
+        "lockWaitUs": 30,
+        "totalUs": 5855,
+        "transactionUs": 478,
+        "verificationUs": 1334
+      },
+      "reserveUs": 5858,
+      "signedBaselineVerifyUs": 195,
+      "transport": {
+        "compactDecodeUs": 212,
+        "compactEncodeUs": 272,
+        "compactJsonBytes": 86260,
+        "legacyDecodeUs": 24973,
+        "legacyEncodeUs": 726,
+        "legacyJsonBytes": 197430
+      },
+      "verifyUs": 17381
+    },
+    {
+      "proofBytes": 61512,
+      "proofJsonBytes": 191223,
+      "proveUs": 15371,
+      "reservation": {
+        "commitUs": 5171,
+        "lockWaitUs": 30,
+        "totalUs": 7391,
+        "transactionUs": 452,
+        "verificationUs": 1108
+      },
+      "reserveUs": 7395,
+      "signedBaselineVerifyUs": 190,
+      "transport": {
+        "compactDecodeUs": 159,
+        "compactEncodeUs": 199,
+        "compactJsonBytes": 83356,
+        "legacyDecodeUs": 17548,
+        "legacyEncodeUs": 1575,
+        "legacyJsonBytes": 191223
+      },
+      "verifyUs": 2711
+    },
+    {
+      "proofBytes": 61062,
+      "proofJsonBytes": 190160,
+      "proveUs": 12245,
+      "reservation": {
+        "commitUs": 16965,
+        "lockWaitUs": 30,
+        "totalUs": 19604,
+        "transactionUs": 449,
+        "verificationUs": 1490
+      },
+      "reserveUs": 19664,
+      "signedBaselineVerifyUs": 187,
+      "transport": {
+        "compactDecodeUs": 153,
+        "compactEncodeUs": 164,
+        "compactJsonBytes": 82756,
+        "legacyDecodeUs": 2543,
+        "legacyEncodeUs": 14801,
+        "legacyJsonBytes": 190160
+      },
+      "verifyUs": 11465
+    },
+    {
+      "proofBytes": 63434,
+      "proofJsonBytes": 197173,
+      "proveUs": 20939,
+      "reservation": {
+        "commitUs": 13235,
+        "lockWaitUs": 29,
+        "totalUs": 15640,
+        "transactionUs": 462,
+        "verificationUs": 1192
+      },
+      "reserveUs": 15645,
+      "signedBaselineVerifyUs": 187,
+      "transport": {
+        "compactDecodeUs": 160,
+        "compactEncodeUs": 157,
+        "compactJsonBytes": 85920,
+        "legacyDecodeUs": 13452,
+        "legacyEncodeUs": 648,
+        "legacyJsonBytes": 197173
+      },
+      "verifyUs": 1186
+    },
+    {
+      "proofBytes": 63820,
+      "proofJsonBytes": 199419,
+      "proveUs": 15336,
+      "reservation": {
+        "commitUs": 1196,
+        "lockWaitUs": 30,
+        "totalUs": 7718,
+        "transactionUs": 452,
+        "verificationUs": 1260
+      },
+      "reserveUs": 7721,
+      "signedBaselineVerifyUs": 185,
+      "transport": {
+        "compactDecodeUs": 175,
+        "compactEncodeUs": 167,
+        "compactJsonBytes": 86436,
+        "legacyDecodeUs": 3580,
+        "legacyEncodeUs": 790,
+        "legacyJsonBytes": 199419
+      },
+      "verifyUs": 1220
+    },
+    {
+      "proofBytes": 60934,
+      "proofJsonBytes": 190005,
+      "proveUs": 35050,
+      "reservation": {
+        "commitUs": 10343,
+        "lockWaitUs": 30,
+        "totalUs": 18817,
+        "transactionUs": 6636,
+        "verificationUs": 1165
+      },
+      "reserveUs": 18821,
+      "signedBaselineVerifyUs": 183,
+      "transport": {
+        "compactDecodeUs": 145,
+        "compactEncodeUs": 197,
+        "compactJsonBytes": 82588,
+        "legacyDecodeUs": 4235,
+        "legacyEncodeUs": 621,
+        "legacyJsonBytes": 190005
+      },
+      "verifyUs": 1136
+    },
+    {
+      "proofBytes": 61578,
+      "proofJsonBytes": 191732,
+      "proveUs": 19981,
+      "reservation": {
+        "commitUs": 1178,
+        "lockWaitUs": 28,
+        "totalUs": 3406,
+        "transactionUs": 455,
+        "verificationUs": 1093
+      },
+      "reserveUs": 3409,
+      "signedBaselineVerifyUs": 194,
+      "transport": {
+        "compactDecodeUs": 171,
+        "compactEncodeUs": 8235,
+        "compactJsonBytes": 83444,
+        "legacyDecodeUs": 3545,
+        "legacyEncodeUs": 616,
+        "legacyJsonBytes": 191732
+      },
+      "verifyUs": 1226
+    },
+    {
+      "proofBytes": 61064,
+      "proofJsonBytes": 190430,
+      "proveUs": 17154,
+      "reservation": {
+        "commitUs": 1191,
+        "lockWaitUs": 26,
+        "totalUs": 3485,
+        "transactionUs": 432,
+        "verificationUs": 1195
+      },
+      "reserveUs": 3487,
+      "signedBaselineVerifyUs": 208,
+      "transport": {
+        "compactDecodeUs": 160,
+        "compactEncodeUs": 624,
+        "compactJsonBytes": 82760,
+        "legacyDecodeUs": 2641,
+        "legacyEncodeUs": 644,
+        "legacyJsonBytes": 190430
+      },
+      "verifyUs": 1376
+    },
+    {
+      "proofBytes": 55108,
+      "proofJsonBytes": 173616,
+      "proveUs": 114229,
+      "reservation": {
+        "commitUs": 31200,
+        "lockWaitUs": 31,
+        "totalUs": 33307,
+        "transactionUs": 467,
+        "verificationUs": 996
+      },
+      "reserveUs": 33311,
+      "signedBaselineVerifyUs": 162,
+      "transport": {
+        "compactDecodeUs": 145,
+        "compactEncodeUs": 152,
+        "compactJsonBytes": 74820,
+        "legacyDecodeUs": 2164,
+        "legacyEncodeUs": 610,
+        "legacyJsonBytes": 173616
+      },
+      "verifyUs": 991
+    },
+    {
+      "proofBytes": 59464,
+      "proofJsonBytes": 184709,
+      "proveUs": 80568,
+      "reservation": {
+        "commitUs": 2261,
+        "lockWaitUs": 27,
+        "totalUs": 4723,
+        "transactionUs": 532,
+        "verificationUs": 1217
+      },
+      "reserveUs": 4726,
+      "signedBaselineVerifyUs": 193,
+      "transport": {
+        "compactDecodeUs": 158,
+        "compactEncodeUs": 175,
+        "compactJsonBytes": 80628,
+        "legacyDecodeUs": 2644,
+        "legacyEncodeUs": 670,
+        "legacyJsonBytes": 184709
+      },
+      "verifyUs": 1222
+    },
+    {
+      "proofBytes": 61128,
+      "proofJsonBytes": 188886,
+      "proveUs": 5899,
+      "reservation": {
+        "commitUs": 10845,
+        "lockWaitUs": 28,
+        "totalUs": 13200,
+        "transactionUs": 465,
+        "verificationUs": 1177
+      },
+      "reserveUs": 13203,
+      "signedBaselineVerifyUs": 215,
+      "transport": {
+        "compactDecodeUs": 171,
+        "compactEncodeUs": 181,
+        "compactJsonBytes": 82844,
+        "legacyDecodeUs": 16424,
+        "legacyEncodeUs": 684,
+        "legacyJsonBytes": 188886
+      },
+      "verifyUs": 1237
+    },
+    {
+      "proofBytes": 58368,
+      "proofJsonBytes": 181172,
+      "proveUs": 18784,
+      "reservation": {
+        "commitUs": 1741,
+        "lockWaitUs": 28,
+        "totalUs": 4117,
+        "transactionUs": 480,
+        "verificationUs": 1206
+      },
+      "reserveUs": 4120,
+      "signedBaselineVerifyUs": 204,
+      "transport": {
+        "compactDecodeUs": 167,
+        "compactEncodeUs": 177,
+        "compactJsonBytes": 79164,
+        "legacyDecodeUs": 7599,
+        "legacyEncodeUs": 662,
+        "legacyJsonBytes": 181172
+      },
+      "verifyUs": 1213
+    },
+    {
+      "proofBytes": 61448,
+      "proofJsonBytes": 191585,
+      "proveUs": 10611,
+      "reservation": {
+        "commitUs": 8059,
+        "lockWaitUs": 35,
+        "totalUs": 10629,
+        "transactionUs": 522,
+        "verificationUs": 1283
+      },
+      "reserveUs": 10632,
+      "signedBaselineVerifyUs": 197,
+      "transport": {
+        "compactDecodeUs": 155,
+        "compactEncodeUs": 184,
+        "compactJsonBytes": 83272,
+        "legacyDecodeUs": 2601,
+        "legacyEncodeUs": 5888,
+        "legacyJsonBytes": 191585
+      },
+      "verifyUs": 6483
+    },
+    {
+      "proofBytes": 63626,
+      "proofJsonBytes": 199356,
+      "proveUs": 23361,
+      "reservation": {
+        "commitUs": 6573,
+        "lockWaitUs": 28,
+        "totalUs": 9088,
+        "transactionUs": 468,
+        "verificationUs": 1255
+      },
+      "reserveUs": 9092,
+      "signedBaselineVerifyUs": 188,
+      "transport": {
+        "compactDecodeUs": 166,
+        "compactEncodeUs": 182,
+        "compactJsonBytes": 86176,
+        "legacyDecodeUs": 17226,
+        "legacyEncodeUs": 723,
+        "legacyJsonBytes": 199356
+      },
+      "verifyUs": 1221
+    },
+    {
+      "proofBytes": 62342,
+      "proofJsonBytes": 193305,
+      "proveUs": 6029,
+      "reservation": {
+        "commitUs": 6045,
+        "lockWaitUs": 31,
+        "totalUs": 13943,
+        "transactionUs": 478,
+        "verificationUs": 6648
+      },
+      "reserveUs": 13948,
+      "signedBaselineVerifyUs": 185,
+      "transport": {
+        "compactDecodeUs": 161,
+        "compactEncodeUs": 11278,
+        "compactJsonBytes": 84464,
+        "legacyDecodeUs": 2652,
+        "legacyEncodeUs": 685,
+        "legacyJsonBytes": 193305
+      },
+      "verifyUs": 1213
+    },
+    {
+      "proofBytes": 60874,
+      "proofJsonBytes": 190743,
+      "proveUs": 24690,
+      "reservation": {
+        "commitUs": 6734,
+        "lockWaitUs": 36,
+        "totalUs": 9231,
+        "transactionUs": 503,
+        "verificationUs": 1298
+      },
+      "reserveUs": 9236,
+      "signedBaselineVerifyUs": 191,
+      "transport": {
+        "compactDecodeUs": 165,
+        "compactEncodeUs": 205,
+        "compactJsonBytes": 82508,
+        "legacyDecodeUs": 4721,
+        "legacyEncodeUs": 683,
+        "legacyJsonBytes": 190743
+      },
+      "verifyUs": 1245
+    },
+    {
+      "proofBytes": 60996,
+      "proofJsonBytes": 188616,
+      "proveUs": 52727,
+      "reservation": {
+        "commitUs": 3286,
+        "lockWaitUs": 28,
+        "totalUs": 8436,
+        "transactionUs": 446,
+        "verificationUs": 3874
+      },
+      "reserveUs": 8439,
+      "signedBaselineVerifyUs": 181,
+      "transport": {
+        "compactDecodeUs": 150,
+        "compactEncodeUs": 174,
+        "compactJsonBytes": 82668,
+        "legacyDecodeUs": 19414,
+        "legacyEncodeUs": 633,
+        "legacyJsonBytes": 188616
+      },
+      "verifyUs": 11810
+    },
+    {
+      "proofBytes": 60938,
+      "proofJsonBytes": 189711,
+      "proveUs": 42815,
+      "reservation": {
+        "commitUs": 6332,
+        "lockWaitUs": 34,
+        "totalUs": 8643,
+        "transactionUs": 469,
+        "verificationUs": 1175
+      },
+      "reserveUs": 8647,
+      "signedBaselineVerifyUs": 185,
+      "transport": {
+        "compactDecodeUs": 162,
+        "compactEncodeUs": 190,
+        "compactJsonBytes": 82592,
+        "legacyDecodeUs": 9695,
+        "legacyEncodeUs": 689,
+        "legacyJsonBytes": 189711
+      },
+      "verifyUs": 3827
+    },
+    {
+      "proofBytes": 59272,
+      "proofJsonBytes": 183459,
+      "proveUs": 17638,
+      "reservation": {
+        "commitUs": 4471,
+        "lockWaitUs": 29,
+        "totalUs": 27227,
+        "transactionUs": 446,
+        "verificationUs": 21629
+      },
+      "reserveUs": 27231,
+      "signedBaselineVerifyUs": 182,
+      "transport": {
+        "compactDecodeUs": 145,
+        "compactEncodeUs": 155,
+        "compactJsonBytes": 80372,
+        "legacyDecodeUs": 7833,
+        "legacyEncodeUs": 621,
+        "legacyJsonBytes": 183459
+      },
+      "verifyUs": 1074
+    },
+    {
+      "proofBytes": 59270,
+      "proofJsonBytes": 182974,
+      "proveUs": 70976,
+      "reservation": {
+        "commitUs": 1812,
+        "lockWaitUs": 31,
+        "totalUs": 11905,
+        "transactionUs": 440,
+        "verificationUs": 1131
+      },
+      "reserveUs": 11908,
+      "signedBaselineVerifyUs": 190,
+      "transport": {
+        "compactDecodeUs": 145,
+        "compactEncodeUs": 180,
+        "compactJsonBytes": 80368,
+        "legacyDecodeUs": 6336,
+        "legacyEncodeUs": 601,
+        "legacyJsonBytes": 182974
+      },
+      "verifyUs": 1141
+    },
+    {
+      "proofBytes": 60742,
+      "proofJsonBytes": 187438,
+      "proveUs": 127445,
+      "reservation": {
+        "commitUs": 1842,
+        "lockWaitUs": 30,
+        "totalUs": 8235,
+        "transactionUs": 454,
+        "verificationUs": 5242
+      },
+      "reserveUs": 8238,
+      "signedBaselineVerifyUs": 806,
+      "transport": {
+        "compactDecodeUs": 984,
+        "compactEncodeUs": 2240,
+        "compactJsonBytes": 82332,
+        "legacyDecodeUs": 14016,
+        "legacyEncodeUs": 601,
+        "legacyJsonBytes": 187438
+      },
+      "verifyUs": 1211
+    },
+    {
+      "proofBytes": 61190,
+      "proofJsonBytes": 189438,
+      "proveUs": 121899,
+      "reservation": {
+        "commitUs": 13029,
+        "lockWaitUs": 28,
+        "totalUs": 15808,
+        "transactionUs": 438,
+        "verificationUs": 1215
+      },
+      "reserveUs": 15812,
+      "signedBaselineVerifyUs": 180,
+      "transport": {
+        "compactDecodeUs": 160,
+        "compactEncodeUs": 174,
+        "compactJsonBytes": 82928,
+        "legacyDecodeUs": 5424,
+        "legacyEncodeUs": 622,
+        "legacyJsonBytes": 189438
+      },
+      "verifyUs": 22234
+    },
+    {
+      "proofBytes": 61256,
+      "proofJsonBytes": 189566,
+      "proveUs": 42676,
+      "reservation": {
+        "commitUs": 14649,
+        "lockWaitUs": 31,
+        "totalUs": 18611,
+        "transactionUs": 455,
+        "verificationUs": 2811
+      },
+      "reserveUs": 18615,
+      "signedBaselineVerifyUs": 198,
+      "transport": {
+        "compactDecodeUs": 1096,
+        "compactEncodeUs": 194,
+        "compactJsonBytes": 83016,
+        "legacyDecodeUs": 6780,
+        "legacyEncodeUs": 12204,
+        "legacyJsonBytes": 189566
+      },
+      "verifyUs": 5330
+    },
+    {
+      "proofBytes": 61128,
+      "proofJsonBytes": 189054,
+      "proveUs": 74325,
+      "reservation": {
+        "commitUs": 1765,
+        "lockWaitUs": 30,
+        "totalUs": 10842,
+        "transactionUs": 3570,
+        "verificationUs": 2614
+      },
+      "reserveUs": 10846,
+      "signedBaselineVerifyUs": 15390,
+      "transport": {
+        "compactDecodeUs": 202,
+        "compactEncodeUs": 182,
+        "compactJsonBytes": 82844,
+        "legacyDecodeUs": 2501,
+        "legacyEncodeUs": 643,
+        "legacyJsonBytes": 189054
+      },
+      "verifyUs": 2202
+    },
+    {
+      "proofBytes": 63692,
+      "proofJsonBytes": 197973,
+      "proveUs": 20180,
+      "reservation": {
+        "commitUs": 1478,
+        "lockWaitUs": 30,
+        "totalUs": 4240,
+        "transactionUs": 508,
+        "verificationUs": 1405
+      },
+      "reserveUs": 4243,
+      "signedBaselineVerifyUs": 196,
+      "transport": {
+        "compactDecodeUs": 163,
+        "compactEncodeUs": 184,
+        "compactJsonBytes": 86264,
+        "legacyDecodeUs": 10463,
+        "legacyEncodeUs": 6468,
+        "legacyJsonBytes": 197973
+      },
+      "verifyUs": 11732
+    },
+    {
+      "proofBytes": 61256,
+      "proofJsonBytes": 188675,
+      "proveUs": 47741,
+      "reservation": {
+        "commitUs": 1724,
+        "lockWaitUs": 30,
+        "totalUs": 13271,
+        "transactionUs": 548,
+        "verificationUs": 10267
+      },
+      "reserveUs": 13274,
+      "signedBaselineVerifyUs": 192,
+      "transport": {
+        "compactDecodeUs": 166,
+        "compactEncodeUs": 192,
+        "compactJsonBytes": 83016,
+        "legacyDecodeUs": 4868,
+        "legacyEncodeUs": 601,
+        "legacyJsonBytes": 188675
+      },
+      "verifyUs": 1299
+    },
+    {
+      "proofBytes": 61128,
+      "proofJsonBytes": 190345,
+      "proveUs": 32038,
+      "reservation": {
+        "commitUs": 1401,
+        "lockWaitUs": 31,
+        "totalUs": 18056,
+        "transactionUs": 2451,
+        "verificationUs": 13485
+      },
+      "reserveUs": 18059,
+      "signedBaselineVerifyUs": 194,
+      "transport": {
+        "compactDecodeUs": 164,
+        "compactEncodeUs": 181,
+        "compactJsonBytes": 82844,
+        "legacyDecodeUs": 8400,
+        "legacyEncodeUs": 692,
+        "legacyJsonBytes": 190345
+      },
+      "verifyUs": 1233
+    },
+    {
+      "proofBytes": 59016,
+      "proofJsonBytes": 183608,
+      "proveUs": 62007,
+      "reservation": {
+        "commitUs": 6686,
+        "lockWaitUs": 29,
+        "totalUs": 8949,
+        "transactionUs": 444,
+        "verificationUs": 1158
+      },
+      "reserveUs": 8954,
+      "signedBaselineVerifyUs": 7082,
+      "transport": {
+        "compactDecodeUs": 154,
+        "compactEncodeUs": 170,
+        "compactJsonBytes": 80028,
+        "legacyDecodeUs": 2444,
+        "legacyEncodeUs": 594,
+        "legacyJsonBytes": 183608
+      },
+      "verifyUs": 1249
+    },
+    {
+      "proofBytes": 57286,
+      "proofJsonBytes": 179623,
+      "proveUs": 68836,
+      "reservation": {
+        "commitUs": 3871,
+        "lockWaitUs": 29,
+        "totalUs": 14815,
+        "transactionUs": 441,
+        "verificationUs": 9886
+      },
+      "reserveUs": 14819,
+      "signedBaselineVerifyUs": 172,
+      "transport": {
+        "compactDecodeUs": 149,
+        "compactEncodeUs": 165,
+        "compactJsonBytes": 77724,
+        "legacyDecodeUs": 11390,
+        "legacyEncodeUs": 640,
+        "legacyJsonBytes": 179623
+      },
+      "verifyUs": 1144
+    },
+    {
+      "proofBytes": 61706,
+      "proofJsonBytes": 194220,
+      "proveUs": 22363,
+      "reservation": {
+        "commitUs": 37872,
+        "lockWaitUs": 32,
+        "totalUs": 40109,
+        "transactionUs": 453,
+        "verificationUs": 1119
+      },
+      "reserveUs": 40112,
+      "signedBaselineVerifyUs": 181,
+      "transport": {
+        "compactDecodeUs": 161,
+        "compactEncodeUs": 179,
+        "compactJsonBytes": 83616,
+        "legacyDecodeUs": 12827,
+        "legacyEncodeUs": 642,
+        "legacyJsonBytes": 194220
+      },
+      "verifyUs": 1183
+    },
+    {
+      "proofBytes": 58886,
+      "proofJsonBytes": 182563,
+      "proveUs": 29433,
+      "reservation": {
+        "commitUs": 10892,
+        "lockWaitUs": 29,
+        "totalUs": 45190,
+        "transactionUs": 430,
+        "verificationUs": 33212
+      },
+      "reserveUs": 45193,
+      "signedBaselineVerifyUs": 180,
+      "transport": {
+        "compactDecodeUs": 151,
+        "compactEncodeUs": 185,
+        "compactJsonBytes": 79856,
+        "legacyDecodeUs": 2365,
+        "legacyEncodeUs": 620,
+        "legacyJsonBytes": 182563
+      },
+      "verifyUs": 1167
+    },
+    {
+      "proofBytes": 61128,
+      "proofJsonBytes": 189417,
+      "proveUs": 29105,
+      "reservation": {
+        "commitUs": 10224,
+        "lockWaitUs": 28,
+        "totalUs": 22452,
+        "transactionUs": 468,
+        "verificationUs": 11048
+      },
+      "reserveUs": 22456,
+      "signedBaselineVerifyUs": 201,
+      "transport": {
+        "compactDecodeUs": 160,
+        "compactEncodeUs": 168,
+        "compactJsonBytes": 82844,
+        "legacyDecodeUs": 2486,
+        "legacyEncodeUs": 5450,
+        "legacyJsonBytes": 189417
+      },
+      "verifyUs": 1213
+    },
+    {
+      "proofBytes": 61318,
+      "proofJsonBytes": 191777,
+      "proveUs": 110435,
+      "reservation": {
+        "commitUs": 4569,
+        "lockWaitUs": 29,
+        "totalUs": 11373,
+        "transactionUs": 451,
+        "verificationUs": 5657
+      },
+      "reserveUs": 11377,
+      "signedBaselineVerifyUs": 205,
+      "transport": {
+        "compactDecodeUs": 166,
+        "compactEncodeUs": 163,
+        "compactJsonBytes": 83100,
+        "legacyDecodeUs": 2521,
+        "legacyEncodeUs": 624,
+        "legacyJsonBytes": 191777
+      },
+      "verifyUs": 20605
+    },
+    {
+      "proofBytes": 61642,
+      "proofJsonBytes": 192161,
+      "proveUs": 92296,
+      "reservation": {
+        "commitUs": 7573,
+        "lockWaitUs": 37,
+        "totalUs": 10039,
+        "transactionUs": 518,
+        "verificationUs": 1273
+      },
+      "reserveUs": 10043,
+      "signedBaselineVerifyUs": 192,
+      "transport": {
+        "compactDecodeUs": 150,
+        "compactEncodeUs": 198,
+        "compactJsonBytes": 83532,
+        "legacyDecodeUs": 12981,
+        "legacyEncodeUs": 675,
+        "legacyJsonBytes": 192161
+      },
+      "verifyUs": 16317
+    },
+    {
+      "proofBytes": 61320,
+      "proofJsonBytes": 191606,
+      "proveUs": 38546,
+      "reservation": {
+        "commitUs": 8774,
+        "lockWaitUs": 27,
+        "totalUs": 15516,
+        "transactionUs": 453,
+        "verificationUs": 5569
+      },
+      "reserveUs": 15519,
+      "signedBaselineVerifyUs": 202,
+      "transport": {
+        "compactDecodeUs": 175,
+        "compactEncodeUs": 202,
+        "compactJsonBytes": 83100,
+        "legacyDecodeUs": 16211,
+        "legacyEncodeUs": 679,
+        "legacyJsonBytes": 191606
+      },
+      "verifyUs": 1285
+    },
+    {
+      "proofBytes": 57094,
+      "proofJsonBytes": 178752,
+      "proveUs": 24628,
+      "reservation": {
+        "commitUs": 3974,
+        "lockWaitUs": 38,
+        "totalUs": 19262,
+        "transactionUs": 3452,
+        "verificationUs": 11157
+      },
+      "reserveUs": 19266,
+      "signedBaselineVerifyUs": 199,
+      "transport": {
+        "compactDecodeUs": 168,
+        "compactEncodeUs": 182,
+        "compactJsonBytes": 77468,
+        "legacyDecodeUs": 8703,
+        "legacyEncodeUs": 625,
+        "legacyJsonBytes": 178752
+      },
+      "verifyUs": 1181
+    },
+    {
+      "proofBytes": 60744,
+      "proofJsonBytes": 187864,
+      "proveUs": 10488,
+      "reservation": {
+        "commitUs": 2350,
+        "lockWaitUs": 30,
+        "totalUs": 11975,
+        "transactionUs": 466,
+        "verificationUs": 1218
+      },
+      "reserveUs": 11980,
+      "signedBaselineVerifyUs": 202,
+      "transport": {
+        "compactDecodeUs": 162,
+        "compactEncodeUs": 182,
+        "compactJsonBytes": 82332,
+        "legacyDecodeUs": 12851,
+        "legacyEncodeUs": 664,
+        "legacyJsonBytes": 187864
+      },
+      "verifyUs": 1272
+    },
+    {
+      "proofBytes": 61062,
+      "proofJsonBytes": 190566,
+      "proveUs": 6408,
+      "reservation": {
+        "commitUs": 5138,
+        "lockWaitUs": 38,
+        "totalUs": 9253,
+        "transactionUs": 520,
+        "verificationUs": 2845
+      },
+      "reserveUs": 9257,
+      "signedBaselineVerifyUs": 226,
+      "transport": {
+        "compactDecodeUs": 178,
+        "compactEncodeUs": 4916,
+        "compactJsonBytes": 82756,
+        "legacyDecodeUs": 7881,
+        "legacyEncodeUs": 675,
+        "legacyJsonBytes": 190566
+      },
+      "verifyUs": 1524
+    },
+    {
+      "proofBytes": 61448,
+      "proofJsonBytes": 191402,
+      "proveUs": 29401,
+      "reservation": {
+        "commitUs": 8390,
+        "lockWaitUs": 30,
+        "totalUs": 12297,
+        "transactionUs": 465,
+        "verificationUs": 2772
+      },
+      "reserveUs": 12301,
+      "signedBaselineVerifyUs": 179,
+      "transport": {
+        "compactDecodeUs": 155,
+        "compactEncodeUs": 203,
+        "compactJsonBytes": 83272,
+        "legacyDecodeUs": 2866,
+        "legacyEncodeUs": 923,
+        "legacyJsonBytes": 191402
+      },
+      "verifyUs": 1159
+    },
+    {
+      "proofBytes": 63436,
+      "proofJsonBytes": 196870,
+      "proveUs": 20043,
+      "reservation": {
+        "commitUs": 1286,
+        "lockWaitUs": 32,
+        "totalUs": 10197,
+        "transactionUs": 6991,
+        "verificationUs": 1205
+      },
+      "reserveUs": 10201,
+      "signedBaselineVerifyUs": 195,
+      "transport": {
+        "compactDecodeUs": 175,
+        "compactEncodeUs": 201,
+        "compactJsonBytes": 85924,
+        "legacyDecodeUs": 2619,
+        "legacyEncodeUs": 693,
+        "legacyJsonBytes": 196870
+      },
+      "verifyUs": 1171
+    },
+    {
+      "proofBytes": 61130,
+      "proofJsonBytes": 188571,
+      "proveUs": 8606,
+      "reservation": {
+        "commitUs": 6395,
+        "lockWaitUs": 33,
+        "totalUs": 12126,
+        "transactionUs": 530,
+        "verificationUs": 4471
+      },
+      "reserveUs": 12130,
+      "signedBaselineVerifyUs": 210,
+      "transport": {
+        "compactDecodeUs": 177,
+        "compactEncodeUs": 198,
+        "compactJsonBytes": 82848,
+        "legacyDecodeUs": 7657,
+        "legacyEncodeUs": 678,
+        "legacyJsonBytes": 188571
+      },
+      "verifyUs": 1255
+    },
+    {
+      "proofBytes": 61258,
+      "proofJsonBytes": 189889,
+      "proveUs": 11313,
+      "reservation": {
+        "commitUs": 4523,
+        "lockWaitUs": 29,
+        "totalUs": 7137,
+        "transactionUs": 491,
+        "verificationUs": 1356
+      },
+      "reserveUs": 7140,
+      "signedBaselineVerifyUs": 201,
+      "transport": {
+        "compactDecodeUs": 172,
+        "compactEncodeUs": 200,
+        "compactJsonBytes": 83021,
+        "legacyDecodeUs": 2694,
+        "legacyEncodeUs": 2879,
+        "legacyJsonBytes": 189889
+      },
+      "verifyUs": 6309
+    }
+  ],
+  "signedBaselineVerifyP95Us": 2258,
+  "synthetic": true,
+  "verifyP95Us": 16317,
+  "zeroKnowledge": false
+}

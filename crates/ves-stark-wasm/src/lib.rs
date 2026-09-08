@@ -340,8 +340,8 @@ fn bind_public_inputs_to_witness_hex(
         .map_err(|err| js_error(format!("failed to bind witness commitment: {err}")))
 }
 
-#[wasm_bindgen]
-pub fn prove(
+#[wasm_bindgen(js_name = proveDisclosed)]
+pub fn prove_disclosed(
     amount: u64,
     public_inputs: JsValue,
     policy_type: String,
@@ -392,8 +392,8 @@ pub fn prove(
 /// amount (the unsalted `prove` commitment is binding but dictionary-checkable
 /// over low-entropy amounts). Same circuit, same verifier, same call shape —
 /// prefer this wherever the commitment leaves the device.
-#[wasm_bindgen(js_name = proveSalted)]
-pub fn prove_salted(
+#[wasm_bindgen(js_name = proveSaltedDisclosed)]
+pub fn prove_salted_disclosed(
     amount: u64,
     public_inputs: JsValue,
     policy_type: String,
@@ -439,8 +439,8 @@ pub fn prove_salted(
     proof_to_js(proof, witness_commitment_hex)
 }
 
-#[wasm_bindgen(js_name = verifyHex)]
-pub fn verify_hex(
+#[wasm_bindgen(js_name = verifyHexDisclosed)]
+pub fn verify_hex_disclosed(
     proof_bytes: Vec<u8>,
     public_inputs: JsValue,
     witness_commitment_hex: String,
@@ -452,8 +452,8 @@ pub fn verify_hex(
     verification_result_to_js(result)
 }
 
-#[wasm_bindgen(js_name = verifyWithAmountBinding)]
-pub fn verify_with_amount_binding(
+#[wasm_bindgen(js_name = verifyWithAmountBindingDisclosed)]
+pub fn verify_with_amount_binding_disclosed(
     proof_bytes: Vec<u8>,
     public_inputs: JsValue,
     amount_binding: JsValue,
@@ -514,4 +514,58 @@ pub fn create_payload_amount_binding(
     let binding = PayloadAmountBinding::from_public_inputs(&public_inputs, amount)
         .map_err(|err| js_error(format!("failed to create payload amount binding: {err}")))?;
     payload_amount_binding_to_js(binding)
+}
+
+/// Confidential default: rejects this backend. Use the explicitly disclosed counterpart.
+#[wasm_bindgen]
+pub fn prove(
+    amount: u64,
+    public_inputs: JsValue,
+    policy_type: String,
+    policy_limit: u64,
+) -> Result<JsValue, JsValue> {
+    let _ = (amount, public_inputs, policy_type, policy_limit);
+    Err((js_error)(
+        ves_stark_primitives::privacy::ConfidentialityUnavailable.to_string(),
+    ))
+}
+
+/// Confidential default: rejects this backend. Use the explicitly disclosed counterpart.
+#[wasm_bindgen(js_name = proveSalted)]
+pub fn prove_salted(
+    amount: u64,
+    public_inputs: JsValue,
+    policy_type: String,
+    policy_limit: u64,
+) -> Result<JsValue, JsValue> {
+    let _ = (amount, public_inputs, policy_type, policy_limit);
+    Err((js_error)(
+        ves_stark_primitives::privacy::ConfidentialityUnavailable.to_string(),
+    ))
+}
+
+/// Confidential default: rejects this backend. Use the explicitly disclosed counterpart.
+#[wasm_bindgen(js_name = verifyHex)]
+pub fn verify_hex(
+    proof_bytes: Vec<u8>,
+    public_inputs: JsValue,
+    witness_commitment_hex: String,
+) -> Result<JsValue, JsValue> {
+    let _ = (proof_bytes, public_inputs, witness_commitment_hex);
+    Err((js_error)(
+        ves_stark_primitives::privacy::ConfidentialityUnavailable.to_string(),
+    ))
+}
+
+/// Confidential default: rejects this backend. Use the explicitly disclosed counterpart.
+#[wasm_bindgen(js_name = verifyWithAmountBinding)]
+pub fn verify_with_amount_binding(
+    proof_bytes: Vec<u8>,
+    public_inputs: JsValue,
+    amount_binding: JsValue,
+) -> Result<JsValue, JsValue> {
+    let _ = (proof_bytes, public_inputs, amount_binding);
+    Err((js_error)(
+        ves_stark_primitives::privacy::ConfidentialityUnavailable.to_string(),
+    ))
 }

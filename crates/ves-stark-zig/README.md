@@ -1,6 +1,6 @@
 # ves-stark-zig
 
-> **Integrity only:** proof bytes can disclose witness amounts. This documentation describes the 0.8.0 checkout, not a guarantee of registry availability. See [the security advisory](../../docs/SECURITY_ADVISORY_AMOUNT_DISCLOSURE.md).
+> **Integrity only:** proof bytes can disclose witness amounts. This documentation describes the 0.9.0 checkout, not a guarantee of registry availability. See [the security advisory](../../docs/SECURITY_ADVISORY_AMOUNT_DISCLOSURE.md).
 
 [![crates.io](https://img.shields.io/crates/v/ves-stark-zig.svg)](https://crates.io/crates/ves-stark-zig)
 [![license](https://img.shields.io/crates/l/ves-stark-zig.svg)](../LICENSE)
@@ -43,11 +43,11 @@ const ves = @import("ves_stark");
 var inputs = try ves.PublicInputs.fromJson(json_str);
 defer inputs.deinit();
 
-var proof = try ves.prove(5000, inputs, .aml_threshold, 10000);
+var proof = try ves.proveDisclosed(5000, inputs, .aml_threshold, 10000);
 defer proof.deinit();
 
 // Verify
-var result = try ves.verifyHex(proof.bytes(), inputs, witness_hex);
+var result = try ves.verifyHexDisclosed(proof.bytes(), inputs, witness_hex);
 defer result.deinit();
 ```
 
@@ -89,3 +89,7 @@ defer result.deinit();
 ## License
 
 MIT
+
+Since v0.9.0: proof operations require the explicitly disclosed names shown above.
+Legacy Node/Python/WASM/C names fail closed because this backend cannot provide
+confidentiality. This is an API migration, not a zero-knowledge implementation.

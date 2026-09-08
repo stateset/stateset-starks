@@ -29,6 +29,8 @@ jobs:
           - fuzz_proof_deserialization
           - fuzz_public_inputs
           - fuzz_batch_proof
+          - fuzz_valid_proof_mutations
+          - fuzz_commerce_transport
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@nightly

@@ -49,7 +49,7 @@ fuzz_target!(|input: BatchInput| {
     let _ = assert_no_panic_escapes(|| SerializableBatchProof::from_json(&json));
 
     // 2) Verification must never panic on arbitrary proof bytes / public inputs.
-    let proof_bytes: Vec<u8> = input.proof_bytes.into_iter().take(10_000).collect();
+    let proof_bytes: Vec<u8> = input.proof_bytes.into_iter().take(1024 * 1024).collect();
     let to_felts4 = |a: [u64; 4]| a.map(felt_from_u64);
     let policy_kind = if input.policy_kind_aml {
         BatchPolicyKind::AmlThreshold

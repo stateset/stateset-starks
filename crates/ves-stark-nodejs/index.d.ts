@@ -77,7 +77,7 @@ export interface JsVerificationResult {
  * witness back to encrypted payload contents is the responsibility of the
  * surrounding pipeline, not this library.
  */
-export declare function prove(amount: bigint, publicInputs: JsCompliancePublicInputs, policyType: string, policyLimit: bigint): JsComplianceProof
+export declare function proveDisclosed(amount: bigint, publicInputs: JsCompliancePublicInputs, policyType: string, policyLimit: bigint): JsComplianceProof
 /**
  * Verify a STARK compliance proof
  *
@@ -89,7 +89,7 @@ export declare function prove(amount: bigint, publicInputs: JsCompliancePublicIn
  * Malformed public inputs, malformed proof encodings, or witness-commitment binding
  * mismatches are reported as thrown errors rather than `valid = false`.
  */
-export declare function verify(proofBytes: Buffer, publicInputs: JsCompliancePublicInputs, witnessCommitment: Array<string>): JsVerificationResult
+export declare function verifyDisclosed(proofBytes: Buffer, publicInputs: JsCompliancePublicInputs, witnessCommitment: Array<string>): JsVerificationResult
 /**
  * Verify a STARK compliance proof using the witness commitment hex string.
  *
@@ -97,18 +97,18 @@ export declare function verify(proofBytes: Buffer, publicInputs: JsCompliancePub
  * Malformed public inputs, malformed proof encodings, or witness-commitment binding
  * mismatches are reported as thrown errors rather than `valid = false`.
  */
-export declare function verifyHex(proofBytes: Buffer, publicInputs: JsCompliancePublicInputs, witnessCommitmentHex: string): JsVerificationResult
+export declare function verifyHexDisclosed(proofBytes: Buffer, publicInputs: JsCompliancePublicInputs, witnessCommitmentHex: string): JsVerificationResult
 /** Verify a STARK compliance proof against a canonical payload amount binding. */
-export declare function verifyWithAmountBinding(proofBytes: Buffer, publicInputs: JsCompliancePublicInputs, amountBinding: any): JsVerificationResult
+export declare function verifyWithAmountBindingDisclosed(proofBytes: Buffer, publicInputs: JsCompliancePublicInputs, amountBinding: any): JsVerificationResult
 /** Verify an `agent.authorization.v1` proof against a canonical authorization receipt. */
-export declare function verifyAgentAuthorization(proofBytes: Buffer, publicInputs: JsCompliancePublicInputs, witnessCommitment: Array<string>, receipt: any): JsVerificationResult
+export declare function verifyAgentAuthorizationDisclosed(proofBytes: Buffer, publicInputs: JsCompliancePublicInputs, witnessCommitment: Array<string>, receipt: any): JsVerificationResult
 /** Verify an `agent.authorization.v1` proof using the witness commitment hex string. */
-export declare function verifyAgentAuthorizationHex(proofBytes: Buffer, publicInputs: JsCompliancePublicInputs, witnessCommitmentHex: string, receipt: any): JsVerificationResult
+export declare function verifyAgentAuthorizationHexDisclosed(proofBytes: Buffer, publicInputs: JsCompliancePublicInputs, witnessCommitmentHex: string, receipt: any): JsVerificationResult
 /**
  * Verify an `agent.authorization.v1` proof against both a canonical payload amount binding and a
  * canonical authorization receipt.
  */
-export declare function verifyAgentAuthorizationWithAmountBinding(proofBytes: Buffer, publicInputs: JsCompliancePublicInputs, amountBinding: any, receipt: any): JsVerificationResult
+export declare function verifyAgentAuthorizationWithAmountBindingDisclosed(proofBytes: Buffer, publicInputs: JsCompliancePublicInputs, amountBinding: any, receipt: any): JsVerificationResult
 /**
  * Compute the policy hash for given policy ID and parameters
  *
@@ -141,3 +141,17 @@ export declare function createOrderTotalCapParams(cap: bigint): any
 export declare function createAgentAuthorizationParams(maxTotal: bigint, intentHash: string): any
 /** Create a canonical payload amount binding for the supplied public inputs and extracted amount. */
 export declare function createPayloadAmountBinding(publicInputs: JsCompliancePublicInputs, amount: bigint): any
+/** Confidential default: rejects this backend. Use the explicitly disclosed counterpart. */
+export declare function prove(amount: bigint, publicInputs: JsCompliancePublicInputs, policyType: string, policyLimit: bigint): JsComplianceProof
+/** Confidential default: rejects this backend. Use the explicitly disclosed counterpart. */
+export declare function verify(proofBytes: Buffer, publicInputs: JsCompliancePublicInputs, witnessCommitment: Array<string>): JsVerificationResult
+/** Confidential default: rejects this backend. Use the explicitly disclosed counterpart. */
+export declare function verifyHex(proofBytes: Buffer, publicInputs: JsCompliancePublicInputs, witnessCommitmentHex: string): JsVerificationResult
+/** Confidential default: rejects this backend. Use the explicitly disclosed counterpart. */
+export declare function verifyWithAmountBinding(proofBytes: Buffer, publicInputs: JsCompliancePublicInputs, amountBinding: any): JsVerificationResult
+/** Confidential default: rejects this backend. Use the explicitly disclosed counterpart. */
+export declare function verifyAgentAuthorization(proofBytes: Buffer, publicInputs: JsCompliancePublicInputs, witnessCommitment: Array<string>, receipt: any): JsVerificationResult
+/** Confidential default: rejects this backend. Use the explicitly disclosed counterpart. */
+export declare function verifyAgentAuthorizationHex(proofBytes: Buffer, publicInputs: JsCompliancePublicInputs, witnessCommitmentHex: string, receipt: any): JsVerificationResult
+/** Confidential default: rejects this backend. Use the explicitly disclosed counterpart. */
+export declare function verifyAgentAuthorizationWithAmountBinding(proofBytes: Buffer, publicInputs: JsCompliancePublicInputs, amountBinding: any, receipt: any): JsVerificationResult

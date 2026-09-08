@@ -11,7 +11,9 @@ use arbitrary::Arbitrary;
 use libfuzzer_sys::fuzz_target;
 use uuid::Uuid;
 use ves_stark_air::policy::Policy;
-use ves_stark_primitives::public_inputs::{CompliancePublicInputs, PolicyParams, compute_policy_hash};
+use ves_stark_primitives::public_inputs::{
+    compute_policy_hash, CompliancePublicInputs, PolicyParams,
+};
 use ves_stark_verifier::verify_compliance_proof;
 
 #[path = "common.rs"]
@@ -55,7 +57,7 @@ fn create_public_inputs(threshold: u64) -> CompliancePublicInputs {
 
 fuzz_target!(|input: ProofInput| {
     // Limit proof size to avoid OOM
-    let proof_bytes: Vec<u8> = input.proof_bytes.into_iter().take(10_000).collect();
+    let proof_bytes: Vec<u8> = input.proof_bytes.into_iter().take(1024 * 1024).collect();
 
     let public_inputs = create_public_inputs(input.threshold);
     let policy = Policy::aml_threshold(input.threshold);

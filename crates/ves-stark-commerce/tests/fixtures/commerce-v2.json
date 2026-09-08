@@ -1,0 +1,75 @@
+{
+  "contextHash": "36eb5fa4926b9637f856cef2c03b41753daf7130de90c67a15071d8d8bdc61af",
+  "publicKeyHex": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+  "request": {
+    "cap": "18446744073709551615",
+    "currency": "USD",
+    "decimalPlaces": 2,
+    "eventId": "00000000-0000-0000-0000-000000000003",
+    "operation": "refund",
+    "reference": "capture-vector",
+    "sequenceNumber": "9007199254740993",
+    "storeId": "00000000-0000-0000-0000-000000000002",
+    "tenantId": "00000000-0000-0000-0000-000000000001"
+  },
+  "signedApproval": {
+    "signature": "cb30cb000458e93ee26de815e0dcb77df5fdf36759892a2311b527d9f8483c0e1ecbb3332b92f0c0b86ab0b685e2fe8d2eb4541c4b51774ec2da064650abbf09",
+    "terms": {
+      "approval": {
+        "payloadHash": "1111111111111111111111111111111111111111111111111111111111111111",
+        "request": {
+          "cap": "18446744073709551615",
+          "currency": "USD",
+          "decimalPlaces": 2,
+          "eventId": "00000000-0000-0000-0000-000000000003",
+          "operation": "refund",
+          "reference": "capture-vector",
+          "sequenceNumber": "9007199254740993",
+          "storeId": "00000000-0000-0000-0000-000000000002",
+          "tenantId": "00000000-0000-0000-0000-000000000001"
+        }
+      },
+      "expiresAt": "18446744073709551615",
+      "keyId": "vector-key",
+      "nonce": "00000000-0000-0000-0000-000000000004",
+      "notBefore": "100",
+      "policyVersion": "9007199254740993"
+    }
+  },
+  "state": {
+    "captureId": "capture-vector",
+    "captured": "18446744073709551615",
+    "currency": "USD",
+    "decimalPlaces": 2,
+    "refunded": "0",
+    "storeId": "00000000-0000-0000-0000-000000000002",
+    "tenantId": "00000000-0000-0000-0000-000000000001",
+    "version": "18446744073709551614"
+  },
+  "stateHash": "8c61d60308cba51e9c50bf6c1e4456b5eaa5543fdd1d45585ab1de83591a2fd1",
+  "transition": {
+    "after": {
+      "captureId": "capture-vector",
+      "captured": "18446744073709551615",
+      "currency": "USD",
+      "decimalPlaces": 2,
+      "refunded": "9007199254740993",
+      "storeId": "00000000-0000-0000-0000-000000000002",
+      "tenantId": "00000000-0000-0000-0000-000000000001",
+      "version": "18446744073709551615"
+    },
+    "amount": "9007199254740993",
+    "before": {
+      "captureId": "capture-vector",
+      "captured": "18446744073709551615",
+      "currency": "USD",
+      "decimalPlaces": 2,
+      "refunded": "0",
+      "storeId": "00000000-0000-0000-0000-000000000002",
+      "tenantId": "00000000-0000-0000-0000-000000000001",
+      "version": "18446744073709551614"
+    }
+  },
+  "transitionHash": "7aeb8e47a3031c837d77a855df018af40854d7ba9f64ce0fb1a16bd6764d7d0b",
+  "wireVersion": 2
+}

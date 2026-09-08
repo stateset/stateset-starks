@@ -186,6 +186,24 @@ impl BatchWitness {
 
     /// Validate the batch witness
     pub fn validate(&self) -> Result<(), BatchError> {
+        // These application integers occupy one field element in the batch AIR.
+        // Reject aliases before hashing, allocating the trace, or proving.
+        crate::public_inputs::validate_batch_integers(
+            self.metadata.sequence_start,
+            self.metadata.sequence_end,
+            self.metadata.timestamp,
+            self.policy_limit,
+        )
+        .map_err(|e| BatchError::InvalidWitness(e.to_string()))?;
+        if self
+            .policy_hash
+            .iter()
+            .any(|limb| limb.as_int() > u32::MAX as u64)
+        {
+            return Err(BatchError::InvalidWitness(
+                "policy hash must contain canonical u32 limbs".into(),
+            ));
+        }
         // Check batch size
         if self.events.is_empty() {
             return Err(BatchError::EmptyBatch);
@@ -395,6 +413,12 @@ impl BatchWitness {
 
     /// Compute the new state root for this batch
     pub fn compute_new_state_root(&self) -> BatchResult<BatchStateRoot> {
+        crate::public_inputs::validate_batch_integers(
+            self.metadata.sequence_start,
+            self.metadata.sequence_end,
+            self.metadata.timestamp,
+            self.policy_limit,
+        )?;
         let event_tree = self.build_event_tree()?;
         Ok(BatchStateRoot::compute(
             &self.prev_state_root,

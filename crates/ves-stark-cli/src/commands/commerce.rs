@@ -1,7 +1,7 @@
 //! Commerce CLI: bounded inputs, private amount intake, and independent approvals.
 
 use anyhow::{bail, Context, Result};
-use clap::Subcommand;
+use clap::{Subcommand, ValueEnum};
 use ed25519_dalek::SigningKey;
 use serde::de::DeserializeOwned;
 use std::fs::{self, File, OpenOptions};
@@ -9,21 +9,27 @@ use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 use uuid::Uuid;
 use ves_stark_commerce::approval::{ApprovalAuthority, ApprovalTerms, SignedApproval};
-use ves_stark_commerce::ledger::RefundLedger;
+use ves_stark_commerce::ledger::{RefundCompensation, RefundLedger};
 use ves_stark_commerce::refund::{prove_refund_disclosed, RefundProof, RefundState};
+use ves_stark_commerce::transport::{MAX_CONTEXT_BYTES, MAX_PROOF_JSON_BYTES};
 use ves_stark_commerce::{
     prepare_cap_proof_disclosed, CommerceApproval, CommerceProof, CommerceRequest, ProofPrivacy,
 };
-use ves_stark_verifier::MAX_PROOF_SIZE;
 use zeroize::Zeroizing;
 
-const MAX_CONTEXT_BYTES: usize = 16 * 1024;
-const MAX_PROOF_JSON_BYTES: usize = MAX_PROOF_SIZE * 8 + MAX_CONTEXT_BYTES;
+#[derive(Clone, Copy, ValueEnum)]
+pub(crate) enum ProofFormat {
+    Json,
+    Compact,
+}
 
 #[derive(Subcommand)]
 pub(crate) enum CommerceCommand {
     /// Prepare and prove a cap at trusted intake; writes proof.json and approval.json
     Prove {
+        /// Proof transport: legacy JSON byte arrays or a compact base64 envelope
+        #[arg(long, value_enum, default_value = "json")]
+        proof_format: ProofFormat,
         /// Accept that public proof bytes can disclose the amount
         #[arg(long)]
         allow_amount_disclosure: bool,
@@ -48,7 +54,7 @@ pub(crate) enum CommerceCommand {
         /// Explicit legacy mode: approval file provenance is authenticated externally
         #[arg(long)]
         allow_unsigned_approval: bool,
-        /// CommerceProof JSON (or - for stdin)
+        /// Legacy or compact CommerceProof JSON (or - for stdin)
         #[arg(long)]
         proof: PathBuf,
         /// CommerceApproval JSON retrieved from the trusted approval system
@@ -79,6 +85,9 @@ pub(crate) enum CommerceCommand {
     },
     /// Prove disclosed refund accounting from the current local capture state
     RefundProve {
+        /// Proof transport: legacy JSON byte arrays or a compact base64 envelope
+        #[arg(long, value_enum, default_value = "json")]
+        proof_format: ProofFormat,
         #[arg(long)]
         allow_amount_disclosure: bool,
         #[arg(long)]
@@ -118,8 +127,75 @@ pub(crate) enum CommerceCommand {
         #[arg(long, default_value_t = 100)]
         limit: u32,
     },
+    /// Explicitly migrate a backed-up V1 ledger; stop workers first
+    LedgerMigrateV1 {
+        #[arg(long)]
+        ledger: PathBuf,
+    },
+    /// Claim due executions with expiring, exclusive worker tokens
+    RefundClaim {
+        #[arg(long)]
+        ledger: PathBuf,
+        #[arg(long, default_value_t = 100)]
+        limit: u32,
+        #[arg(long, default_value_t = 60)]
+        lease_seconds: u64,
+    },
+    /// Schedule a transient or ambiguous failure for retry; keeps funds reserved
+    RefundRetry {
+        #[arg(long)]
+        ledger: PathBuf,
+        #[arg(long)]
+        idempotency_key: String,
+        #[arg(long)]
+        lease_token: Uuid,
+        #[arg(long)]
+        retry_after_seconds: u64,
+        #[arg(long)]
+        reason: String,
+    },
+    /// Record definitive provider failure; keeps funds reserved until signed compensation
+    RefundFail {
+        #[arg(long)]
+        ledger: PathBuf,
+        #[arg(long)]
+        idempotency_key: String,
+        #[arg(long)]
+        lease_token: Uuid,
+        #[arg(long)]
+        definitive_failure_reference: String,
+    },
+    /// Prepare compensation and its unsigned approval for trusted reconciliation intake
+    RefundCompensationPrepare {
+        #[arg(long)]
+        ledger: PathBuf,
+        #[arg(long)]
+        idempotency_key: String,
+        #[arg(long)]
+        event_id: Uuid,
+        #[arg(long)]
+        sequence_number: u64,
+        #[arg(long)]
+        output_dir: PathBuf,
+    },
+    /// Verify a signed compensation and atomically release the failed reservation
+    RefundCompensationApply {
+        #[arg(long)]
+        allow_amount_disclosure: bool,
+        #[arg(long)]
+        ledger: PathBuf,
+        #[arg(long)]
+        compensation: PathBuf,
+        #[arg(long)]
+        approval: PathBuf,
+        #[arg(long)]
+        authority: PathBuf,
+    },
     /// Record provider-confirmed execution; never sends a payment itself
     RefundComplete {
+        /// Required when completing a claimed execution
+        #[arg(long)]
+        lease_token: Option<Uuid>,
         #[arg(long)]
         ledger: PathBuf,
         #[arg(long)]
@@ -133,6 +209,7 @@ impl CommerceCommand {
     pub(crate) fn run(self) -> Result<()> {
         match self {
             Self::Prove {
+                proof_format,
                 request,
                 amount_file,
                 output_dir,
@@ -157,7 +234,10 @@ impl CommerceCommand {
                 let proof = prepared.prove()?;
                 // Serialize before creating anything, and use a new directory so a
                 // mistaken path cannot overwrite an existing proof or approval.
-                let proof_json = serde_json::to_vec(&proof)?;
+                let proof_json = match proof_format {
+                    ProofFormat::Json => serde_json::to_vec(&proof)?,
+                    ProofFormat::Compact => proof.to_compact_json()?,
+                };
                 let approval_json = serde_json::to_vec_pretty(&approval)?;
                 fs::create_dir(&output_dir)
                     .context("Output directory must be new and its parent must exist")?;
@@ -204,8 +284,7 @@ impl CommerceCommand {
                         MAX_PROOF_JSON_BYTES,
                     )?
                 };
-                let proof: CommerceProof =
-                    serde_json::from_slice(&bytes).context("Invalid commerce proof JSON")?;
+                let proof = CommerceProof::from_json(&bytes)?;
                 let result = approval.verify_disclosed(&proof)?;
                 println!(
                     "{}",
@@ -216,7 +295,7 @@ impl CommerceCommand {
                         "operation": approval.request.operation,
                         "currency": approval.request.currency,
                         "decimalPlaces": approval.request.decimal_places,
-                        "cap": approval.request.cap,
+                        "cap": approval.request.cap.to_string(),
                     })
                 );
                 Ok(())
@@ -264,6 +343,7 @@ impl CommerceCommand {
                 Ok(())
             }
             Self::RefundProve {
+                proof_format,
                 allow_amount_disclosure,
                 ledger,
                 tenant_id,
@@ -279,12 +359,14 @@ impl CommerceCommand {
                 let amount = read_amount(&amount_file)?;
                 let (proof, approval) =
                     prove_refund_disclosed(state, *amount, event_id, sequence_number)?;
+                let proof_json = match proof_format {
+                    ProofFormat::Json => serde_json::to_vec(&proof)?,
+                    ProofFormat::Compact => proof.to_compact_json()?,
+                };
+                let approval_json = serde_json::to_vec_pretty(&approval)?;
                 fs::create_dir(&output_dir).context("Output directory must be new")?;
-                write_new(&output_dir.join("proof.json"), &serde_json::to_vec(&proof)?)?;
-                write_new(
-                    &output_dir.join("approval.json"),
-                    &serde_json::to_vec_pretty(&approval)?,
-                )?;
+                write_new(&output_dir.join("proof.json"), &proof_json)?;
+                write_new(&output_dir.join("approval.json"), &approval_json)?;
                 println!(
                     "{}",
                     serde_json::json!({"outputDir": output_dir, "zeroKnowledge": false})
@@ -299,7 +381,15 @@ impl CommerceCommand {
                 authority,
             } => {
                 enforce_disclosure(allow_amount_disclosure)?;
-                let proof: RefundProof = read_json_file(&proof, MAX_PROOF_JSON_BYTES)?;
+                let bytes = if proof == Path::new("-") {
+                    read_bounded(io::stdin().lock(), MAX_PROOF_JSON_BYTES)?
+                } else {
+                    read_bounded(
+                        File::open(&proof).context("Cannot open refund proof file")?,
+                        MAX_PROOF_JSON_BYTES,
+                    )?
+                };
+                let proof = RefundProof::from_json(&bytes)?;
                 let signed: SignedApproval = read_json_file(&approval, MAX_CONTEXT_BYTES)?;
                 let authority: ApprovalAuthority = read_json_file(&authority, MAX_CONTEXT_BYTES)?;
                 let execution = RefundLedger::open(ledger)?.apply_refund(
@@ -318,12 +408,125 @@ impl CommerceCommand {
                 );
                 Ok(())
             }
+            Self::LedgerMigrateV1 { ledger } => {
+                RefundLedger::migrate_v1(ledger)?;
+                println!(
+                    "{}",
+                    serde_json::json!({"schemaVersion":2,"regenerateUnconsumedApprovals":true})
+                );
+                Ok(())
+            }
+            Self::RefundClaim {
+                ledger,
+                limit,
+                lease_seconds,
+            } => {
+                let claims =
+                    RefundLedger::open(ledger)?.claim_pending(unix_now()?, lease_seconds, limit)?;
+                println!("{}", serde_json::to_string(&claims)?);
+                Ok(())
+            }
+            Self::RefundRetry {
+                ledger,
+                idempotency_key,
+                lease_token,
+                retry_after_seconds,
+                reason,
+            } => {
+                let now = unix_now()?;
+                let next = now
+                    .checked_add(retry_after_seconds)
+                    .context("retry time overflow")?;
+                RefundLedger::open(ledger)?.retry_claim(
+                    &idempotency_key,
+                    lease_token,
+                    now,
+                    next,
+                    &reason,
+                )?;
+                println!(
+                    "{}",
+                    serde_json::json!({"scheduled":true,"nextAttemptAt":next.to_string()})
+                );
+                Ok(())
+            }
+            Self::RefundFail {
+                ledger,
+                idempotency_key,
+                lease_token,
+                definitive_failure_reference,
+            } => {
+                RefundLedger::open(ledger)?.fail_claim(
+                    &idempotency_key,
+                    lease_token,
+                    unix_now()?,
+                    &definitive_failure_reference,
+                )?;
+                println!(
+                    "{}",
+                    serde_json::json!({"failed":true,"fundsReserved":true})
+                );
+                Ok(())
+            }
+            Self::RefundCompensationPrepare {
+                ledger,
+                idempotency_key,
+                event_id,
+                sequence_number,
+                output_dir,
+            } => {
+                let compensation =
+                    RefundLedger::open(ledger)?.prepare_compensation(&idempotency_key)?;
+                let approval = compensation.approval(event_id, sequence_number)?;
+                let comp_json = serde_json::to_vec_pretty(&compensation)?;
+                let approval_json = serde_json::to_vec_pretty(&approval)?;
+                fs::create_dir(&output_dir).context("Output directory must be new")?;
+                write_new(&output_dir.join("compensation.json"), &comp_json)?;
+                write_new(&output_dir.join("approval.json"), &approval_json)?;
+                println!("{}", serde_json::json!({"outputDir":output_dir}));
+                Ok(())
+            }
+            Self::RefundCompensationApply {
+                allow_amount_disclosure,
+                ledger,
+                compensation,
+                approval,
+                authority,
+            } => {
+                enforce_disclosure(allow_amount_disclosure)?;
+                let compensation: RefundCompensation =
+                    read_json_file(&compensation, MAX_CONTEXT_BYTES)?;
+                let signed: SignedApproval = read_json_file(&approval, MAX_CONTEXT_BYTES)?;
+                let authority: ApprovalAuthority = read_json_file(&authority, MAX_CONTEXT_BYTES)?;
+                RefundLedger::open(ledger)?.apply_compensation(
+                    &compensation,
+                    &signed,
+                    &authority,
+                    unix_now()?,
+                )?;
+                println!(
+                    "{}",
+                    serde_json::json!({"compensated":true,"stateCommitment":compensation.after.commitment()?})
+                );
+                Ok(())
+            }
             Self::RefundComplete {
+                lease_token,
                 ledger,
                 idempotency_key,
                 provider_reference,
             } => {
-                RefundLedger::open(ledger)?.mark_executed(&idempotency_key, &provider_reference)?;
+                let ledger = RefundLedger::open(ledger)?;
+                if let Some(token) = lease_token {
+                    ledger.complete_claim(
+                        &idempotency_key,
+                        token,
+                        unix_now()?,
+                        &provider_reference,
+                    )?;
+                } else {
+                    ledger.mark_executed(&idempotency_key, &provider_reference)?;
+                }
                 println!(
                     "{}",
                     serde_json::json!({"completed": true, "idempotencyKey": idempotency_key})

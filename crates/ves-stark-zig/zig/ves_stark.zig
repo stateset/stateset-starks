@@ -7,10 +7,10 @@
 ///! var inputs = try ves.PublicInputs.fromJson(json_string);
 ///! defer inputs.deinit();
 ///!
-///! var proof = try ves.prove(5000, &inputs, .aml_threshold, 10000);
+///! var proof = try ves.proveDisclosed(5000, &inputs, .aml_threshold, 10000);
 ///! defer proof.deinit();
 ///!
-///! var result = try ves.verifyHex(proof.bytes(), &inputs, proof.witnessCommitmentHex());
+///! var result = try ves.verifyHexDisclosed(proof.bytes(), &inputs, proof.witnessCommitmentHex());
 ///! defer result.deinit();
 ///!
 ///! if (result.valid()) {
@@ -243,17 +243,17 @@ pub const OwnedString = struct {
 ///
 /// Example:
 /// ```zig
-/// var proof = try ves.prove(5000, &inputs, .aml_threshold, 10000);
+/// var proof = try ves.proveDisclosed(5000, &inputs, .aml_threshold, 10000);
 /// defer proof.deinit();
 /// ```
-pub fn prove(
+pub fn proveDisclosed(
     amount: u64,
     inputs: *const PublicInputs,
     policy_type: PolicyType,
     policy_limit: u64,
 ) Error!Proof {
     var proof_ptr: ?*c.VesProof = null;
-    try mapResult(c.ves_prove(
+    try mapResult(c.ves_prove_disclosed(
         amount,
         inputs.handle,
         policy_type.toString(),
@@ -264,13 +264,13 @@ pub fn prove(
 }
 
 /// Verify a proof with witness commitment (4 x u64).
-pub fn verify(
+pub fn verifyDisclosed(
     proof_bytes: []const u8,
     inputs: *const PublicInputs,
     witness_commitment: *const [4]u64,
 ) Error!VerificationResult {
     var result_ptr: ?*c.VesVerificationResult = null;
-    try mapResult(c.ves_verify(
+    try mapResult(c.ves_verify_disclosed(
         proof_bytes.ptr,
         proof_bytes.len,
         inputs.handle,
@@ -281,13 +281,13 @@ pub fn verify(
 }
 
 /// Verify a proof with witness commitment as hex string (recommended).
-pub fn verifyHex(
+pub fn verifyHexDisclosed(
     proof_bytes: []const u8,
     inputs: *const PublicInputs,
     witness_commitment_hex: [*:0]const u8,
 ) Error!VerificationResult {
     var result_ptr: ?*c.VesVerificationResult = null;
-    try mapResult(c.ves_verify_hex(
+    try mapResult(c.ves_verify_hex_disclosed(
         proof_bytes.ptr,
         proof_bytes.len,
         inputs.handle,
@@ -298,13 +298,13 @@ pub fn verifyHex(
 }
 
 /// Verify a proof against a canonical payload amount binding (JSON string).
-pub fn verifyWithAmountBinding(
+pub fn verifyWithAmountBindingDisclosed(
     proof_bytes: []const u8,
     inputs: *const PublicInputs,
     amount_binding_json: [*:0]const u8,
 ) Error!VerificationResult {
     var result_ptr: ?*c.VesVerificationResult = null;
-    try mapResult(c.ves_verify_with_amount_binding(
+    try mapResult(c.ves_verify_with_amount_binding_disclosed(
         proof_bytes.ptr,
         proof_bytes.len,
         inputs.handle,
@@ -315,14 +315,14 @@ pub fn verifyWithAmountBinding(
 }
 
 /// Verify an agent.authorization.v1 proof with witness commitment (4 x u64).
-pub fn verifyAgentAuthorization(
+pub fn verifyAgentAuthorizationDisclosed(
     proof_bytes: []const u8,
     inputs: *const PublicInputs,
     witness_commitment: *const [4]u64,
     receipt_json: [*:0]const u8,
 ) Error!VerificationResult {
     var result_ptr: ?*c.VesVerificationResult = null;
-    try mapResult(c.ves_verify_agent_authorization(
+    try mapResult(c.ves_verify_agent_authorization_disclosed(
         proof_bytes.ptr,
         proof_bytes.len,
         inputs.handle,
@@ -334,14 +334,14 @@ pub fn verifyAgentAuthorization(
 }
 
 /// Verify an agent.authorization.v1 proof with witness commitment as hex (recommended).
-pub fn verifyAgentAuthorizationHex(
+pub fn verifyAgentAuthorizationHexDisclosed(
     proof_bytes: []const u8,
     inputs: *const PublicInputs,
     witness_commitment_hex: [*:0]const u8,
     receipt_json: [*:0]const u8,
 ) Error!VerificationResult {
     var result_ptr: ?*c.VesVerificationResult = null;
-    try mapResult(c.ves_verify_agent_authorization_hex(
+    try mapResult(c.ves_verify_agent_authorization_hex_disclosed(
         proof_bytes.ptr,
         proof_bytes.len,
         inputs.handle,
@@ -353,14 +353,14 @@ pub fn verifyAgentAuthorizationHex(
 }
 
 /// Verify an agent.authorization.v1 proof against both amount binding and receipt.
-pub fn verifyAgentAuthorizationWithAmountBinding(
+pub fn verifyAgentAuthorizationWithAmountBindingDisclosed(
     proof_bytes: []const u8,
     inputs: *const PublicInputs,
     amount_binding_json: [*:0]const u8,
     receipt_json: [*:0]const u8,
 ) Error!VerificationResult {
     var result_ptr: ?*c.VesVerificationResult = null;
-    try mapResult(c.ves_verify_agent_authorization_with_amount_binding(
+    try mapResult(c.ves_verify_agent_authorization_with_amount_binding_disclosed(
         proof_bytes.ptr,
         proof_bytes.len,
         inputs.handle,
@@ -698,7 +698,7 @@ test "prove generates valid proof" {
     var inputs = try testPublicInputs(allocator);
     defer inputs.deinit();
 
-    var proof = try prove(5000, &inputs, .aml_threshold, 10000);
+    var proof = try proveDisclosed(5000, &inputs, .aml_threshold, 10000);
     defer proof.deinit();
 
     try std.testing.expect(proof.proofSize() > 0);
@@ -713,7 +713,7 @@ test "prove rejects amount exceeding limit" {
     var inputs = try testPublicInputs(allocator);
     defer inputs.deinit();
 
-    const result = prove(10000, &inputs, .aml_threshold, 10000);
+    const result = proveDisclosed(10000, &inputs, .aml_threshold, 10000);
     try std.testing.expectError(Error.InvalidArg, result);
 }
 
@@ -722,12 +722,12 @@ test "prove + verifyHex roundtrip" {
     var inputs = try testPublicInputs(allocator);
     defer inputs.deinit();
 
-    var proof = try prove(5000, &inputs, .aml_threshold, 10000);
+    var proof = try proveDisclosed(5000, &inputs, .aml_threshold, 10000);
     defer proof.deinit();
 
     const wc_hex: [*:0]const u8 = @ptrCast(proof.witnessCommitmentHex().?.ptr);
 
-    var result = try verifyHex(proof.proofBytes(), &inputs, wc_hex);
+    var result = try verifyHexDisclosed(proof.proofBytes(), &inputs, wc_hex);
     defer result.deinit();
 
     try std.testing.expect(result.valid());
@@ -740,12 +740,12 @@ test "prove + verify (u64 commitment) roundtrip" {
     var inputs = try testPublicInputs(allocator);
     defer inputs.deinit();
 
-    var proof = try prove(1, &inputs, .aml_threshold, 10000);
+    var proof = try proveDisclosed(1, &inputs, .aml_threshold, 10000);
     defer proof.deinit();
 
     const commitment = try proof.witnessCommitment();
 
-    var result = try verify(proof.proofBytes(), &inputs, &commitment);
+    var result = try verifyDisclosed(proof.proofBytes(), &inputs, &commitment);
     defer result.deinit();
 
     try std.testing.expect(result.valid());
@@ -790,9 +790,9 @@ test "PublicInputs.toJson roundtrips through fromJson" {
     defer inputs2.deinit();
 
     // Both should produce the same policy hash when proofs are generated
-    var proof1 = try prove(100, &inputs, .aml_threshold, 10000);
+    var proof1 = try proveDisclosed(100, &inputs, .aml_threshold, 10000);
     defer proof1.deinit();
-    var proof2 = try prove(100, &inputs2, .aml_threshold, 10000);
+    var proof2 = try proveDisclosed(100, &inputs2, .aml_threshold, 10000);
     defer proof2.deinit();
 
     // Same witness commitment hex means same public inputs
@@ -807,7 +807,7 @@ test "inspectProof returns metadata" {
     var inputs = try testPublicInputs(allocator);
     defer inputs.deinit();
 
-    var proof = try prove(5000, &inputs, .aml_threshold, 10000);
+    var proof = try proveDisclosed(5000, &inputs, .aml_threshold, 10000);
     defer proof.deinit();
 
     var metadata = try inspectProof(proof.proofBytes());
@@ -903,11 +903,11 @@ test "order_total_cap prove + verify" {
     defer inputs.deinit();
 
     // order_total.cap allows amount == cap (<=)
-    var proof = try prove(25000, &inputs, .order_total_cap, 25000);
+    var proof = try proveDisclosed(25000, &inputs, .order_total_cap, 25000);
     defer proof.deinit();
 
     const wc_hex: [*:0]const u8 = @ptrCast(proof.witnessCommitmentHex().?.ptr);
-    var result = try verifyHex(proof.proofBytes(), &inputs, wc_hex);
+    var result = try verifyHexDisclosed(proof.proofBytes(), &inputs, wc_hex);
     defer result.deinit();
 
     try std.testing.expect(result.valid());

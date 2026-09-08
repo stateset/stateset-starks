@@ -18,8 +18,9 @@
 //!   external verifiers can bind proofs to an expected event stream.
 //!
 //! Security note: batch proofs still do not embed payload-to-amount linkage inside this crate.
-//! If protocol security requires that, that linkage must be enforced by upstream policy
-//! ingestion/validation logic.
+//! Use [`verify_payload_bound_chain`] with independently authenticated V2 event
+//! expectations and a trusted checkpoint when verifying a payload-bound stream.
+//! This retains each event proof and does not compress them into the aggregate AIR.
 //!
 //! # Architecture
 //!
@@ -90,7 +91,10 @@ pub use prover::{
 
 // Verifier types
 pub use verifier::{
-    verify_batch_proof, verify_batch_with_event_proofs, BatchVerificationResult, BatchVerifier,
+    verify_batch_proof, verify_batch_with_event_proofs, verify_payload_bound_batch,
+    verify_payload_bound_chain, BatchChainCheckpoint, BatchVerificationResult, BatchVerifier,
+    PayloadBatch, PayloadChainLimits, VerifiedAggregate, VerifiedPayloadBatch,
+    VerifiedPayloadChain,
 };
 
 // Serialization

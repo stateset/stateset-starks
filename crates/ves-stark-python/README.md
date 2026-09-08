@@ -1,6 +1,6 @@
 # ves-stark
 
-> **Integrity only:** proof bytes can disclose witness amounts. This documentation describes the 0.8.0 checkout, not a guarantee of registry availability. See [the security advisory](../../docs/SECURITY_ADVISORY_AMOUNT_DISCLOSURE.md).
+> **Integrity only:** proof bytes can disclose witness amounts. This documentation describes the 0.9.0 checkout, not a guarantee of registry availability. See [the security advisory](../../docs/SECURITY_ADVISORY_AMOUNT_DISCLOSURE.md).
 
 [![crates.io](https://img.shields.io/crates/v/ves-stark-python.svg)](https://crates.io/crates/ves-stark-python)
 
@@ -46,7 +46,7 @@ public_inputs = ves_stark.CompliancePublicInputs(
 )
 
 # Generate proof (amount must be < threshold for aml.threshold)
-proof = ves_stark.prove(5000, public_inputs, policy)
+proof = ves_stark.prove_disclosed(5000, public_inputs, policy)
 
 print(f"Proof generated in {proof.proving_time_ms}ms")
 print(f"Proof size: {proof.proof_size} bytes")
@@ -74,7 +74,7 @@ public_inputs_bound = ves_stark.CompliancePublicInputs(
     witness_commitment=proof.witness_commitment_hex,
 )
 
-result = ves_stark.verify(
+result = ves_stark.verify_disclosed(
     proof.proof_bytes,
     public_inputs_bound,
     proof.witness_commitment,
@@ -92,14 +92,14 @@ if result:
     print("Valid!")
 ```
 
-`ves_stark.verify(...)` now binds the supplied witness commitment into the public inputs before
+`ves_stark.verify_disclosed(...)` now binds the supplied witness commitment into the public inputs before
 verification, so local verification is witness-bound by default.
 
 For payload-to-amount binding, derive a canonical binding artifact and verify against it directly:
 
 ```python
 amount_binding = ves_stark.create_payload_amount_binding(public_inputs, 5000)
-bound_result = ves_stark.verify_with_amount_binding(
+bound_result = ves_stark.verify_with_amount_binding_disclosed(
     proof.proof_bytes,
     public_inputs,
     amount_binding,
@@ -186,12 +186,12 @@ if result:
 
 ### Functions
 
-#### `prove(amount, public_inputs, policy)`
+#### `prove_disclosed(amount, public_inputs, policy)`
 
 Generate a STARK compliance proof.
 
 ```python
-proof = ves_stark.prove(
+proof = ves_stark.prove_disclosed(
     amount=5000,
     public_inputs=public_inputs,
     policy=policy
@@ -209,12 +209,12 @@ proof = ves_stark.prove(
 - `ValueError`: If inputs are invalid
 - `RuntimeError`: If proof generation fails
 
-#### `verify(proof_bytes, public_inputs, witness_commitment)`
+#### `verify_disclosed(proof_bytes, public_inputs, witness_commitment)`
 
 Verify a STARK compliance proof.
 
 ```python
-result = ves_stark.verify(
+result = ves_stark.verify_disclosed(
     proof_bytes=proof.proof_bytes,
     public_inputs=public_inputs,
     witness_commitment=proof.witness_commitment
@@ -222,7 +222,7 @@ result = ves_stark.verify(
 ```
 
 **Parameters:**
-- `proof_bytes` (bytes): Raw proof bytes from `prove()`
+- `proof_bytes` (bytes): Raw proof bytes from `prove_disclosed()`
 - `public_inputs` (CompliancePublicInputs): Must match proving inputs and
   include `witness_commitment` when using canonical bound verification
 - `witness_commitment` (list[int]): 4-element list from proof
@@ -232,19 +232,19 @@ result = ves_stark.verify(
 **Raises:**
 - `ValueError`: If arguments are malformed
 
-#### `verify_agent_authorization(proof_bytes, public_inputs, witness_commitment, receipt)`
+#### `verify_agent_authorization_disclosed(proof_bytes, public_inputs, witness_commitment, receipt)`
 
 Verify an `agent.authorization.v1` proof against a canonical authorization receipt, deriving the
 payload amount binding from `receipt["amount"]`.
 
-#### `verify_with_amount_binding(proof_bytes, public_inputs, amount_binding)`
+#### `verify_with_amount_binding_disclosed(proof_bytes, public_inputs, amount_binding)`
 
 Verify a proof against a canonical payload-derived amount binding.
 
-#### `verify_agent_authorization_with_amount_binding(proof_bytes, public_inputs, amount_binding, receipt)`
+#### `verify_agent_authorization_with_amount_binding_disclosed(proof_bytes, public_inputs, amount_binding, receipt)`
 
 Verify an `agent.authorization.v1` proof against both a payload-derived amount binding and a
-canonical authorization receipt. This is equivalent to `verify_agent_authorization(...)` when the
+canonical authorization receipt. This is equivalent to `verify_agent_authorization_disclosed(...)` when the
 binding matches `receipt["amount"]`, but keeps the artifact explicit.
 
 #### `create_payload_amount_binding(public_inputs, amount)`
@@ -326,11 +326,11 @@ public_inputs = ves_stark.CompliancePublicInputs(
 
 # Prove
 amount = 5000  # Must be < 10000
-proof = ves_stark.prove(amount, public_inputs, policy)
+proof = ves_stark.prove_disclosed(amount, public_inputs, policy)
 print(f"Generated {proof.proof_size} byte proof in {proof.proving_time_ms}ms")
 
 # Verify
-result = ves_stark.verify(proof.proof_bytes, public_inputs, proof.witness_commitment)
+result = ves_stark.verify_disclosed(proof.proof_bytes, public_inputs, proof.witness_commitment)
 assert result.valid, f"Verification failed: {result.error}"
 print(f"Verified in {result.verification_time_ms}ms")
 ```
@@ -338,3 +338,7 @@ print(f"Verified in {result.verification_time_ms}ms")
 ## License
 
 MIT
+
+Since v0.9.0: proof operations require the explicitly disclosed names shown above.
+Legacy Node/Python/WASM/C names fail closed because this backend cannot provide
+confidentiality. This is an API migration, not a zero-knowledge implementation.

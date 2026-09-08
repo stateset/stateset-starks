@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-09-08
+
+- Add payload-bound batch chain verification from trusted checkpoints, with whole-chain admission budgets and immutable success results.
+- Reject batch metadata integer wraparound before proving; add checked public-input construction and canonical UUID/policy-hash limb checks.
+
+- Add optional versioned compact proof transport, bounded canonical base64 decoding, CLI support, and Rust/JavaScript vectors; measured 56.4% smaller documents in a local 100-refund comparison.
+- Exercise simultaneous refund worker claims and crash recovery; add seeded commerce transport fuzzing to CI and nightly runs.
+
+- Validate proof trace headers and guard the full verification operation; reject trailing bytes.
+- Cap security estimates at the configured hash's 128-bit collision resistance and validate all proof-option bounds.
+- Add complete valid-proof mutation fuzzing and header/encoding regression tests.
+- Make the verification builder strict by default; add immutable compliance, aggregate and payload-bound success types.
+- **Breaking commerce encoding:** V2 decimal-string u64 fields and V2 digest domains; explicit archived SQLite V1 migration.
+- Add fenced worker claims, retry scheduling, definitive failure and signed atomic refund compensation, with CLI commands.
+- **Binding API migration:** explicit `*Disclosed` / `*_disclosed` proof operations; old Node/Python/WASM/C names fail closed.
+- Add Rust/JavaScript full-u64 commitment and signature vectors. See `docs/COMMERCE_V2.md`.
+- Add reservation timing breakdowns, move JSON preparation outside the write lock, and record a 100-refund benchmark.
+
 ## [0.8.0] - 2026-09-05
 
 ### Commerce integrity hardening

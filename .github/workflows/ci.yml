@@ -142,7 +142,8 @@ jobs:
         run: |
           set -euo pipefail
           for target in fuzz_rescue_hash fuzz_witness_validation \
-                        fuzz_proof_deserialization fuzz_public_inputs fuzz_batch_proof; do
+                        fuzz_proof_deserialization fuzz_public_inputs fuzz_batch_proof \
+                        fuzz_valid_proof_mutations fuzz_commerce_transport; do
             echo "::group::$target"
             # Force the gnu triple: taiki-e ships a musl-built cargo-fuzz that
             # otherwise targets musl, whose static libc is incompatible with the
@@ -274,6 +275,9 @@ jobs:
           cache: "npm"
           cache-dependency-path: crates/ves-stark-nodejs/package-lock.json
 
+      - name: Verify commerce wire interoperability
+        run: node scripts/check-commerce-wire.cjs
+
       - name: Install dependencies
         working-directory: crates/ves-stark-nodejs
         run: npm ci
@@ -285,6 +289,26 @@ jobs:
       - name: Run tests
         working-directory: crates/ves-stark-nodejs
         run: npm test
+
+  wasm:
+    name: WASM Bindings
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          targets: wasm32-unknown-unknown
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-pack
+      - name: Build WASM package
+        run: wasm-pack build --dev --target nodejs --out-dir "$RUNNER_TEMP/stark-wasm" --mode no-install crates/ves-stark-wasm
+      - name: Test disclosure opt-in and verification
+        run: node scripts/check-wasm-bindings.cjs "$RUNNER_TEMP/stark-wasm"
 
   python:
     name: Python Bindings

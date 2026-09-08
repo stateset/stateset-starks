@@ -108,6 +108,25 @@ fn verify_compliance_proof_with_options(
     witness_commitment: &[u64; 4],
     acceptable_options: &AcceptableOptions,
 ) -> Result<VerificationResult, VerifierError> {
+    guard_untrusted("compliance proof verification", || {
+        verify_compliance_proof_with_options_inner(
+            proof_bytes,
+            public_inputs,
+            policy,
+            witness_commitment,
+            acceptable_options,
+        )
+    })
+    .map_err(VerifierError::VerificationFailed)?
+}
+
+fn verify_compliance_proof_with_options_inner(
+    proof_bytes: &[u8],
+    public_inputs: &CompliancePublicInputs,
+    policy: &Policy,
+    witness_commitment: &[u64; 4],
+    acceptable_options: &AcceptableOptions,
+) -> Result<VerificationResult, VerifierError> {
     let start = start_timer();
 
     // Size check: reject oversized proofs before attempting deserialization
@@ -191,6 +210,14 @@ fn verify_compliance_proof_with_options(
     let policy_limit = policy
         .effective_limit()
         .map_err(|e| VerifierError::PublicInputMismatch(format!("{e}")))?;
+
+    ves_stark_air::proof_validation::validate_trace_header(
+        proof_bytes,
+        ves_stark_air::trace::TRACE_WIDTH,
+        ves_stark_air::trace::MIN_TRACE_LENGTH,
+        ves_stark_air::options::ASSUMED_MAX_TRACE_LENGTH,
+    )
+    .map_err(VerifierError::DeserializationError)?;
 
     // Deserialize proof.
     //

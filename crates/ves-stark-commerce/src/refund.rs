@@ -31,10 +31,13 @@ pub struct RefundState {
     /// Monetary decimal scale.
     pub decimal_places: u8,
     /// Captured balance in integer units.
+    #[serde(with = "crate::wire::u64_string")]
     pub captured: u64,
     /// Total reserved or executed refunds in integer units.
+    #[serde(with = "crate::wire::u64_string")]
     pub refunded: u64,
     /// Monotonically increasing state version.
+    #[serde(with = "crate::wire::u64_string")]
     pub version: u64,
 }
 
@@ -52,7 +55,7 @@ impl RefundState {
     /// Canonical state commitment, including capture identity, balances, and version.
     pub fn commitment(&self) -> Result<String, CommerceError> {
         self.validate()?;
-        digest(b"STATESET_REFUND_STATE_V1", self)
+        digest(b"STATESET_REFUND_STATE_V2", self)
     }
 
     fn request(
@@ -85,6 +88,7 @@ pub struct RefundTransition {
     /// Successor state after reserving the refund.
     pub after: RefundState,
     /// Positive refund amount in the state's currency units.
+    #[serde(with = "crate::wire::u64_string")]
     pub amount: u64,
 }
 
@@ -125,7 +129,7 @@ impl RefundTransition {
     /// Canonical commitment to both states and the refund amount.
     pub fn commitment(&self) -> Result<String, CommerceError> {
         self.validate()?;
-        digest(b"STATESET_REFUND_TRANSITION_V1", self)
+        digest(b"STATESET_REFUND_TRANSITION_V2", self)
     }
 
     /// Signed-record baseline: authenticate and check all disclosed accounting and

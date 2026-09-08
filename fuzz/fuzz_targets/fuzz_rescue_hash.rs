@@ -43,7 +43,8 @@ fuzz_target!(|input: FuzzInput| {
     match input {
         FuzzInput::Hash(h) => {
             // Limit input size to avoid OOM
-            let values: Vec<Felt> = h.values
+            let values: Vec<Felt> = h
+                .values
                 .iter()
                 .take(100)
                 .map(|&v| felt_from_u64(v))

@@ -63,6 +63,19 @@ pub struct ComplianceVerification<'a> {
     strict: bool,
 }
 
+/// Successful proof verification. Constructed only by running the verifier;
+/// deliberately not deserializable and exposes no mutable verification fields.
+#[derive(Debug, Clone)]
+#[must_use]
+pub struct VerifiedCompliance(VerificationResult);
+
+impl VerifiedCompliance {
+    /// Read-only diagnostic metadata for the verified statement.
+    pub fn details(&self) -> &VerificationResult {
+        &self.0
+    }
+}
+
 impl<'a> ComplianceVerification<'a> {
     /// Start a verification of `proof_bytes` against `public_inputs`.
     ///
@@ -75,7 +88,7 @@ impl<'a> ComplianceVerification<'a> {
             public_inputs,
             policy: None,
             binding: None,
-            strict: false,
+            strict: true,
         }
     }
 
@@ -101,8 +114,9 @@ impl<'a> ComplianceVerification<'a> {
     }
 
     /// Verify against an explicit witness commitment, acknowledging that **no
-    /// payload binding is checked**: the proof shows a compliant amount exists
-    /// behind this commitment, not that it is the amount on the event.
+    /// payload extraction is checked**: the proof shows a compliant amount exists
+    /// behind this commitment. V2 inputs additionally enforce the mandatory payload
+    /// hash relation; authenticate the expected inputs independently.
     pub fn witness_commitment(mut self, commitment: &'a [u64; 4]) -> Self {
         self.binding = Some(Binding::Witness(commitment));
         self
@@ -118,10 +132,23 @@ impl<'a> ComplianceVerification<'a> {
 
     /// Return `Err` for an invalid proof instead of `Ok` with `valid == false`.
     ///
-    /// Prefer this: a caller that ignores the `valid` field accepts anything.
+    /// This is the default. A caller that needs invalid diagnostics must opt in.
     pub fn strict(mut self) -> Self {
         self.strict = true;
         self
+    }
+
+    /// Opt into diagnostic results that may contain `valid == false`.
+    /// Prefer [`Self::verify`] at authorization boundaries.
+    pub fn diagnostic(mut self) -> Self {
+        self.strict = false;
+        self
+    }
+
+    /// Verify strictly and return an immutable success token. This always
+    /// rejects invalid proofs, even after an earlier [`Self::diagnostic`] call.
+    pub fn verify(self) -> Result<VerifiedCompliance, VerifierError> {
+        Ok(VerifiedCompliance(self.strict().run()?))
     }
 
     /// Run the verification.

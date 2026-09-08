@@ -127,7 +127,10 @@ pub struct BatchPublicInputs {
 }
 
 impl BatchPublicInputs {
-    /// Create new batch public inputs
+    /// Create field-level batch public inputs using modular integer conversion.
+    /// Prefer [`Self::try_new`] for application integers: values at or above the
+    /// field modulus would otherwise silently wrap. This legacy constructor is
+    /// retained for low-level AIR callers, including deliberately invalid inputs.
     #[allow(clippy::too_many_arguments)]
     pub fn new(
         prev_state_root: [Felt; 4],
@@ -159,6 +162,63 @@ impl BatchPublicInputs {
             policy_limit: felt_from_u64(policy_limit),
             public_inputs_accumulator,
         }
+    }
+
+    /// Construct validated public inputs without reducing application integers.
+    /// Sequence numbers, timestamps and policy limits must be below the Goldilocks
+    /// modulus. This restriction belongs to the current batch AIR; per-event
+    /// amounts continue to use full-width u64 limbs.
+    #[allow(clippy::too_many_arguments)]
+    pub fn try_new(
+        prev_state_root: [Felt; 4],
+        new_state_root: [Felt; 4],
+        batch_id: [Felt; 4],
+        tenant_id: [Felt; 4],
+        store_id: [Felt; 4],
+        sequence_start: u64,
+        sequence_end: u64,
+        timestamp: u64,
+        num_events: usize,
+        all_compliant: bool,
+        policy_kind: BatchPolicyKind,
+        policy_limit: u64,
+        public_inputs_accumulator: [Felt; 8],
+    ) -> BatchResult<Self> {
+        validate_batch_integers(sequence_start, sequence_end, timestamp, policy_limit)?;
+        for (name, limbs) in [
+            ("batch_id", batch_id),
+            ("tenant_id", tenant_id),
+            ("store_id", store_id),
+        ] {
+            if limbs.iter().any(|limb| limb.as_int() > u32::MAX as u64) {
+                return Err(BatchError::InvalidPublicInputs(format!(
+                    "{name} must contain canonical u32 UUID limbs"
+                )));
+            }
+        }
+        if num_events > MAX_BATCH_SIZE {
+            return Err(BatchError::BatchTooLarge {
+                size: num_events,
+                max: MAX_BATCH_SIZE,
+            });
+        }
+        let inputs = Self::new(
+            prev_state_root,
+            new_state_root,
+            batch_id,
+            tenant_id,
+            store_id,
+            sequence_start,
+            sequence_end,
+            timestamp,
+            num_events,
+            all_compliant,
+            policy_kind,
+            policy_limit,
+            public_inputs_accumulator,
+        );
+        inputs.validate()?;
+        Ok(inputs)
     }
 
     /// Create batch public inputs for genesis (first batch)
@@ -302,6 +362,27 @@ impl BatchPublicInputs {
     pub(crate) fn validate_for_deserialization(&self) -> BatchResult<usize> {
         self.validate_with_error(BatchError::DeserializationFailed)
     }
+}
+
+pub(crate) fn validate_batch_integers(
+    sequence_start: u64,
+    sequence_end: u64,
+    timestamp: u64,
+    policy_limit: u64,
+) -> BatchResult<()> {
+    for (name, value) in [
+        ("sequence_start", sequence_start),
+        ("sequence_end", sequence_end),
+        ("timestamp", timestamp),
+        ("policy_limit", policy_limit),
+    ] {
+        if value >= ves_stark_primitives::field::GOLDILOCKS_PRIME {
+            return Err(BatchError::InvalidPublicInputs(format!(
+                "{name} must be below the Goldilocks modulus; modular reduction is not allowed"
+            )));
+        }
+    }
+    Ok(())
 }
 
 impl Default for BatchPublicInputs {

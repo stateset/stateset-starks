@@ -272,7 +272,7 @@ mod ledger_tests {
         assert_eq!(value, "keep");
         let future = scratch.0.join("future.db");
         let db = rusqlite::Connection::open(&future).unwrap();
-        db.execute_batch("PRAGMA application_id=1397969478; PRAGMA user_version=2;")
+        db.execute_batch("PRAGMA application_id=1397969478; PRAGMA user_version=99;")
             .unwrap();
         assert!(matches!(
             RefundLedger::open(future),

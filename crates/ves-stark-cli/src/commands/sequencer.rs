@@ -159,7 +159,7 @@ pub(crate) fn run_sequencer(
         io::stdout().flush()?;
 
         let verifier = BatchVerifier::new();
-        let pub_inputs = BatchPublicInputs::new(
+        let pub_inputs = BatchPublicInputs::try_new(
             current_state_root.root,
             new_state_root.root,
             witness.batch_id_felts(),
@@ -173,7 +173,7 @@ pub(crate) fn run_sequencer(
             BatchPolicyKind::AmlThreshold,
             limit,
             witness.public_inputs_accumulator()?,
-        );
+        )?;
 
         let start = Instant::now();
         let result = verifier

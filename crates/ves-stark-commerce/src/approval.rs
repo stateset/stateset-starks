@@ -15,12 +15,15 @@ pub struct ApprovalTerms {
     /// Identifier resolved against a trusted authority configuration.
     pub key_id: String,
     /// Business policy revision, compared with the verifier's configured revision.
+    #[serde(with = "crate::wire::u64_string")]
     pub policy_version: u64,
     /// Unique consumption token, in addition to the event identifier.
     pub nonce: Uuid,
     /// Inclusive validity start in Unix seconds.
+    #[serde(with = "crate::wire::u64_string")]
     pub not_before: u64,
     /// Exclusive expiration in Unix seconds.
+    #[serde(with = "crate::wire::u64_string")]
     pub expires_at: u64,
 }
 
@@ -49,7 +52,7 @@ impl ApprovalTerms {
         self.validate()?;
         let bytes = serde_jcs::to_vec(self).map_err(|e| CommerceError::Encoding(e.to_string()))?;
         Ok(Hash256::sha256_with_domain(
-            b"STATESET_COMMERCE_SIGNED_APPROVAL_V1",
+            b"STATESET_COMMERCE_SIGNED_APPROVAL_V2",
             &bytes,
         ))
     }
@@ -68,10 +71,13 @@ pub struct ApprovalAuthority {
     /// Store this key may authorize.
     pub store_id: Uuid,
     /// Exact accepted policy revision.
+    #[serde(with = "crate::wire::u64_string")]
     pub policy_version: u64,
     /// Inclusive key validity start.
+    #[serde(with = "crate::wire::u64_string")]
     pub not_before: u64,
     /// Exclusive key validity end.
+    #[serde(with = "crate::wire::u64_string")]
     pub expires_at: u64,
     /// Revoked keys reject all approvals, including previously issued ones.
     pub revoked: bool,

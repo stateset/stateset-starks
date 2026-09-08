@@ -122,4 +122,15 @@ pub fn build(b: *std.Build) void {
 
     const run_bundle_tests = b.addRunArtifact(bundle_tests);
     test_step.dependOn(&run_bundle_tests.step);
+
+    const batch_tests = b.addTest(.{
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("zig/batch.zig"),
+            .target = target,
+            .optimize = optimize,
+            .imports = &.{.{ .name = "ves_stark", .module = ves_stark_mod }},
+        }),
+    });
+    configureFfi(batch_tests.root_module, b.path("include"), rust_lib_path);
+    test_step.dependOn(&b.addRunArtifact(batch_tests).step);
 }

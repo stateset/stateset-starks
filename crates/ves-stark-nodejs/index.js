@@ -310,8 +310,20 @@ if (!nativeBinding) {
   throw new Error(`Failed to load native binding`)
 }
 
-const { prove, verify, verifyHex, verifyWithAmountBinding, verifyAgentAuthorization, verifyAgentAuthorizationHex, verifyAgentAuthorizationWithAmountBinding, computePolicyHash, createAmlThresholdParams, createOrderTotalCapParams, createAgentAuthorizationParams, createPayloadAmountBinding } = nativeBinding
+const { proveDisclosed, verifyDisclosed, verifyHexDisclosed, verifyWithAmountBindingDisclosed, verifyAgentAuthorizationDisclosed, verifyAgentAuthorizationHexDisclosed, verifyAgentAuthorizationWithAmountBindingDisclosed, computePolicyHash, createAmlThresholdParams, createOrderTotalCapParams, createAgentAuthorizationParams, createPayloadAmountBinding, prove, verify, verifyHex, verifyWithAmountBinding, verifyAgentAuthorization, verifyAgentAuthorizationHex, verifyAgentAuthorizationWithAmountBinding } = nativeBinding
 
+module.exports.proveDisclosed = proveDisclosed
+module.exports.verifyDisclosed = verifyDisclosed
+module.exports.verifyHexDisclosed = verifyHexDisclosed
+module.exports.verifyWithAmountBindingDisclosed = verifyWithAmountBindingDisclosed
+module.exports.verifyAgentAuthorizationDisclosed = verifyAgentAuthorizationDisclosed
+module.exports.verifyAgentAuthorizationHexDisclosed = verifyAgentAuthorizationHexDisclosed
+module.exports.verifyAgentAuthorizationWithAmountBindingDisclosed = verifyAgentAuthorizationWithAmountBindingDisclosed
+module.exports.computePolicyHash = computePolicyHash
+module.exports.createAmlThresholdParams = createAmlThresholdParams
+module.exports.createOrderTotalCapParams = createOrderTotalCapParams
+module.exports.createAgentAuthorizationParams = createAgentAuthorizationParams
+module.exports.createPayloadAmountBinding = createPayloadAmountBinding
 module.exports.prove = prove
 module.exports.verify = verify
 module.exports.verifyHex = verifyHex
@@ -319,8 +331,3 @@ module.exports.verifyWithAmountBinding = verifyWithAmountBinding
 module.exports.verifyAgentAuthorization = verifyAgentAuthorization
 module.exports.verifyAgentAuthorizationHex = verifyAgentAuthorizationHex
 module.exports.verifyAgentAuthorizationWithAmountBinding = verifyAgentAuthorizationWithAmountBinding
-module.exports.computePolicyHash = computePolicyHash
-module.exports.createAmlThresholdParams = createAmlThresholdParams
-module.exports.createOrderTotalCapParams = createOrderTotalCapParams
-module.exports.createAgentAuthorizationParams = createAgentAuthorizationParams
-module.exports.createPayloadAmountBinding = createPayloadAmountBinding

@@ -173,6 +173,12 @@ impl BatchProver {
     pub fn prove(&self, witness: &BatchWitness) -> Result<BatchProof, BatchError> {
         let start = Instant::now();
 
+        // Validate options before any trace allocation or expensive hashing.
+        self.config
+            .options
+            .validate()
+            .map_err(|e| BatchError::InvalidPublicInputs(format!("Invalid proof options: {e}")))?;
+
         // Validate witness
         witness.validate()?;
 
@@ -209,7 +215,7 @@ impl BatchProver {
 
         // Build public inputs
         let policy_kind = witness_policy_kind(witness)?;
-        let pub_inputs = BatchPublicInputs::new(
+        let pub_inputs = BatchPublicInputs::try_new(
             prev_state_root.root,
             new_state_root.root,
             witness.batch_id_felts(),
@@ -223,7 +229,7 @@ impl BatchProver {
             policy_kind,
             witness.policy_limit,
             witness.public_inputs_accumulator()?,
-        );
+        )?;
 
         // Create internal prover
         let prover = VesBatchProver::try_new(self.config.options.clone(), pub_inputs.clone())?;

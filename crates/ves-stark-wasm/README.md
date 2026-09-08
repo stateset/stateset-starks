@@ -1,6 +1,6 @@
 # ves-stark-wasm
 
-> **Integrity only:** proof bytes can disclose witness amounts. This documentation describes the 0.8.0 checkout, not a guarantee of registry availability. See [the security advisory](../../docs/SECURITY_ADVISORY_AMOUNT_DISCLOSURE.md).
+> **Integrity only:** proof bytes can disclose witness amounts. This documentation describes the 0.9.0 checkout, not a guarantee of registry availability. See [the security advisory](../../docs/SECURITY_ADVISORY_AMOUNT_DISCLOSURE.md).
 
 [![crates.io](https://img.shields.io/crates/v/ves-stark-wasm.svg)](https://crates.io/crates/ves-stark-wasm)
 [![license](https://img.shields.io/crates/l/ves-stark-wasm.svg)](../LICENSE)
@@ -25,14 +25,14 @@ wasm-pack build crates/ves-stark-wasm --target bundler
 
 ```javascript
 import init, {
-  prove,
+  proveDisclosed,
   createAmlThresholdParams,
   computePolicyHash,
 } from 'ves-stark-wasm';
 
 await init();
 
-const policyParams = createAmlThresholdParams(10000);
+const policyParams = createAmlThresholdParams(10000n);
 const policyHash = computePolicyHash('aml.threshold', policyParams);
 
 const publicInputs = {
@@ -49,41 +49,41 @@ const publicInputs = {
   policyHash: policyHash,
 };
 
-const proof = prove(5000, publicInputs, 'aml.threshold', 10000);
+const proof = proveDisclosed(5000n, publicInputs, 'aml.threshold', 10000n);
 ```
 
 ### Proof Verification
 
 ```javascript
-import { verifyHex, verifyWithAmountBinding, createPayloadAmountBinding } from 'ves-stark-wasm';
+import { verifyHexDisclosed, verifyWithAmountBindingDisclosed, createPayloadAmountBinding } from 'ves-stark-wasm';
 
 // Basic verification with witness commitment
-const result = verifyHex(proof.proofBytes, publicInputs, proof.witnessCommitmentHex);
+const result = verifyHexDisclosed(proof.proofBytes, publicInputs, proof.witnessCommitmentHex);
 
 // With payload-to-amount binding
-const amountBinding = createPayloadAmountBinding(publicInputs, 5000);
-const boundResult = verifyWithAmountBinding(proof.proofBytes, publicInputs, amountBinding);
+const amountBinding = createPayloadAmountBinding(publicInputs, 5000n);
+const boundResult = verifyWithAmountBindingDisclosed(proof.proofBytes, publicInputs, amountBinding);
 ```
 
 ### Agent Authorization
 
 ```javascript
-import { createAgentAuthorizationParams, computePolicyHash, prove } from 'ves-stark-wasm';
+import { createAgentAuthorizationParams, computePolicyHash, proveDisclosed } from 'ves-stark-wasm';
 
 const intentHash = '11'.repeat(32);
-const params = createAgentAuthorizationParams(20000, intentHash);
+const params = createAgentAuthorizationParams(20000n, intentHash);
 const hash = computePolicyHash('agent.authorization.v1', params);
 
-const proof = prove(12500, agentPublicInputs, 'agent.authorization.v1', 20000);
+const proof = proveDisclosed(12500n, agentPublicInputs, 'agent.authorization.v1', 20000n);
 ```
 
 ## API Reference
 
 | Function | Description |
 |----------|-------------|
-| `prove(amount, publicInputs, policyType, policyLimit)` | Generate a STARK proof |
-| `verifyHex(proofBytes, publicInputs, witnessCommitmentHex)` | Verify proof with hex witness commitment |
-| `verifyWithAmountBinding(proofBytes, publicInputs, amountBinding)` | Verify with payload-to-amount binding |
+| `proveDisclosed(amount, publicInputs, policyType, policyLimit)` | Generate a STARK proof |
+| `verifyHexDisclosed(proofBytes, publicInputs, witnessCommitmentHex)` | Verify proof with hex witness commitment |
+| `verifyWithAmountBindingDisclosed(proofBytes, publicInputs, amountBinding)` | Verify with payload-to-amount binding |
 | `computePolicyHash(policyId, policyParams)` | Compute canonical policy hash (64-char hex) |
 | `createAmlThresholdParams(threshold)` | Create AML threshold policy params |
 | `createOrderTotalCapParams(cap)` | Create order total cap policy params |
@@ -106,3 +106,7 @@ const proof = prove(12500, agentPublicInputs, 'agent.authorization.v1', 20000);
 ## License
 
 MIT
+
+Since v0.9.0: proof operations require the explicitly disclosed names shown above.
+Legacy Node/Python/WASM/C names fail closed because this backend cannot provide
+confidentiality. This is an API migration, not a zero-knowledge implementation.

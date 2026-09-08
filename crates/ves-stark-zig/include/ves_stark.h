@@ -88,6 +88,14 @@ VesResult ves_prove(
     uint64_t policy_limit,
     VesProof **out_proof);
 
+/** Explicitly accept amount disclosure. */
+VesResult ves_prove_disclosed(
+    uint64_t amount,
+    const VesPublicInputs *inputs,
+    const char *policy_type,
+    uint64_t policy_limit,
+    VesProof **out_proof);
+
 /* ── Proof Accessors ───────────────────────────────────────────────────── */
 
 const uint8_t *ves_proof_bytes(const VesProof *proof, size_t *out_len);
@@ -106,7 +114,21 @@ VesResult ves_verify(
     const uint64_t witness_commitment[4],
     VesVerificationResult **out_result);
 
+/** Explicitly accept amount disclosure. */
+VesResult ves_verify_disclosed(
+    const uint8_t *proof_bytes, size_t proof_len,
+    const VesPublicInputs *inputs,
+    const uint64_t witness_commitment[4],
+    VesVerificationResult **out_result);
+
 VesResult ves_verify_hex(
+    const uint8_t *proof_bytes, size_t proof_len,
+    const VesPublicInputs *inputs,
+    const char *witness_commitment_hex,
+    VesVerificationResult **out_result);
+
+/** Explicitly accept amount disclosure. */
+VesResult ves_verify_hex_disclosed(
     const uint8_t *proof_bytes, size_t proof_len,
     const VesPublicInputs *inputs,
     const char *witness_commitment_hex,
@@ -118,7 +140,22 @@ VesResult ves_verify_with_amount_binding(
     const char *amount_binding_json,
     VesVerificationResult **out_result);
 
+/** Explicitly accept amount disclosure. */
+VesResult ves_verify_with_amount_binding_disclosed(
+    const uint8_t *proof_bytes, size_t proof_len,
+    const VesPublicInputs *inputs,
+    const char *amount_binding_json,
+    VesVerificationResult **out_result);
+
 VesResult ves_verify_agent_authorization(
+    const uint8_t *proof_bytes, size_t proof_len,
+    const VesPublicInputs *inputs,
+    const uint64_t witness_commitment[4],
+    const char *receipt_json,
+    VesVerificationResult **out_result);
+
+/** Explicitly accept amount disclosure. */
+VesResult ves_verify_agent_authorization_disclosed(
     const uint8_t *proof_bytes, size_t proof_len,
     const VesPublicInputs *inputs,
     const uint64_t witness_commitment[4],
@@ -132,7 +169,23 @@ VesResult ves_verify_agent_authorization_hex(
     const char *receipt_json,
     VesVerificationResult **out_result);
 
+/** Explicitly accept amount disclosure. */
+VesResult ves_verify_agent_authorization_hex_disclosed(
+    const uint8_t *proof_bytes, size_t proof_len,
+    const VesPublicInputs *inputs,
+    const char *witness_commitment_hex,
+    const char *receipt_json,
+    VesVerificationResult **out_result);
+
 VesResult ves_verify_agent_authorization_with_amount_binding(
+    const uint8_t *proof_bytes, size_t proof_len,
+    const VesPublicInputs *inputs,
+    const char *amount_binding_json,
+    const char *receipt_json,
+    VesVerificationResult **out_result);
+
+/** Explicitly accept amount disclosure. */
+VesResult ves_verify_agent_authorization_with_amount_binding_disclosed(
     const uint8_t *proof_bytes, size_t proof_len,
     const VesPublicInputs *inputs,
     const char *amount_binding_json,
@@ -190,6 +243,13 @@ VesResult ves_batch_prove_json(
     uint64_t policy_limit,
     VesBatchProof **out_proof);
 
+/** Explicitly accept amount disclosure. */
+VesResult ves_batch_prove_json_disclosed(
+    const char *events_json,
+    const char *policy_type,
+    uint64_t policy_limit,
+    VesBatchProof **out_proof);
+
 const char    *ves_batch_proof_hash(const VesBatchProof *proof);
 const char    *ves_batch_proof_json(const VesBatchProof *proof);
 const uint8_t *ves_batch_proof_bytes(const VesBatchProof *proof, size_t *out_len);
@@ -203,6 +263,11 @@ VesResult      ves_batch_proof_new_state_root(const VesBatchProof *proof, uint64
 void           ves_batch_proof_free(VesBatchProof *proof);
 
 VesResult ves_batch_verify_json(
+    const char *proof_json,
+    VesBatchVerificationResult **out_result);
+
+/** Explicitly accept amount disclosure. */
+VesResult ves_batch_verify_json_disclosed(
     const char *proof_json,
     VesBatchVerificationResult **out_result);
 

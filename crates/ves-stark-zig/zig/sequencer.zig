@@ -17,7 +17,7 @@
 ///! var inputs = try ves.PublicInputs.fromJsonSlice(allocator, resp.public_inputs_json);
 ///! defer inputs.deinit();
 ///!
-///! var proof = try ves.prove(5000, &inputs, .aml_threshold, 10000);
+///! var proof = try ves.proveDisclosed(5000, &inputs, .aml_threshold, 10000);
 ///! defer proof.deinit();
 ///!
 ///! var submit_resp = try client.submitProof(.{
@@ -455,7 +455,7 @@ pub const SequencerClient = struct {
     ///
     /// Returns the submitted proof response. The caller can optionally call
     /// `verifyProof(resp.proof_id)` to trigger server-side verification.
-    pub fn proveAndSubmit(
+    pub fn proveAndSubmitDisclosed(
         self: *const SequencerClient,
         event_id: []const u8,
         policy_id: []const u8,

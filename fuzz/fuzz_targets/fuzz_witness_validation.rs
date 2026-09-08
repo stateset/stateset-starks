@@ -10,7 +10,9 @@
 use arbitrary::Arbitrary;
 use libfuzzer_sys::fuzz_target;
 use uuid::Uuid;
-use ves_stark_primitives::public_inputs::{CompliancePublicInputs, PolicyParams, compute_policy_hash};
+use ves_stark_primitives::public_inputs::{
+    compute_policy_hash, CompliancePublicInputs, PolicyParams,
+};
 use ves_stark_prover::{ComplianceWitness, Policy};
 
 /// Arbitrary witness input
@@ -26,7 +28,11 @@ struct WitnessInput {
     payload_kind: u8,
 }
 
-fn create_public_inputs(threshold: u64, sequence_number: u64, payload_kind: u8) -> CompliancePublicInputs {
+fn create_public_inputs(
+    threshold: u64,
+    sequence_number: u64,
+    payload_kind: u8,
+) -> CompliancePublicInputs {
     let policy_id = "aml.threshold";
     let params = PolicyParams::threshold(threshold);
     let hash = compute_policy_hash(policy_id, &params).unwrap();
@@ -52,11 +58,8 @@ fn create_public_inputs(threshold: u64, sequence_number: u64, payload_kind: u8) 
 
 fuzz_target!(|input: WitnessInput| {
     // Create witness - should never panic
-    let public_inputs = create_public_inputs(
-        input.threshold,
-        input.sequence_number,
-        input.payload_kind,
-    );
+    let public_inputs =
+        create_public_inputs(input.threshold, input.sequence_number, input.payload_kind);
     let witness = ComplianceWitness::new(input.amount, public_inputs);
 
     // Validation should never panic
@@ -65,12 +68,21 @@ fuzz_target!(|input: WitnessInput| {
 
     // Verify correctness: amount >= threshold should fail
     if input.amount >= input.threshold {
-        assert!(result.is_err(), "Amount {} >= threshold {} should fail validation",
-                input.amount, input.threshold);
+        assert!(
+            result.is_err(),
+            "Amount {} >= threshold {} should fail validation",
+            input.amount,
+            input.threshold
+        );
     } else {
         // amount < threshold should succeed (assuming valid policy hash)
-        assert!(result.is_ok(), "Amount {} < threshold {} should pass validation: {:?}",
-                input.amount, input.threshold, result.err());
+        assert!(
+            result.is_ok(),
+            "Amount {} < threshold {} should pass validation: {:?}",
+            input.amount,
+            input.threshold,
+            result.err()
+        );
     }
 
     // Limb decomposition should never panic and should be correct

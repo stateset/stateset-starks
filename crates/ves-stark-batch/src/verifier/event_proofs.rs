@@ -16,6 +16,37 @@ use ves_stark_primitives::{
     Felt,
 };
 use ves_stark_verifier::ComplianceVerification;
+use ves_stark_verifier::MAX_PROOF_SIZE;
+
+/// Successful aggregate AND independently authenticated V2 event verification.
+/// This type cannot be constructed from an aggregate-only diagnostic result.
+#[derive(Debug, Clone)]
+#[must_use]
+pub struct VerifiedPayloadBatch(BatchVerificationResult);
+
+impl VerifiedPayloadBatch {
+    /// Read-only metadata for the verified payload-bound batch.
+    pub fn details(&self) -> &BatchVerificationResult {
+        &self.0
+    }
+}
+
+/// Strict typed counterpart of [`verify_batch_with_event_proofs`].
+pub fn verify_payload_bound_batch(
+    batch_bytes: &[u8],
+    batch_inputs: &BatchPublicInputs,
+    expected_events: &[CompliancePublicInputs],
+    event_proofs: &[Vec<u8>],
+    privacy: ProofPrivacy,
+) -> Result<VerifiedPayloadBatch, BatchError> {
+    Ok(VerifiedPayloadBatch(verify_batch_with_event_proofs(
+        batch_bytes,
+        batch_inputs,
+        expected_events,
+        event_proofs,
+        privacy,
+    )?))
+}
 
 /// Verify aggregate integrity AND payload binding for every expected V2 event.
 ///
@@ -36,6 +67,12 @@ pub fn verify_batch_with_event_proofs(
     let invalid = |message: &str| BatchError::InvalidPublicInputs(message.to_owned());
     privacy.enforce().map_err(|e| invalid(&e.to_string()))?;
     let count = batch_inputs.validate()?;
+    if batch_bytes.len() > super::MAX_BATCH_PROOF_SIZE {
+        return Err(BatchError::ProofTooLarge {
+            size: batch_bytes.len(),
+            max_size: super::MAX_BATCH_PROOF_SIZE,
+        });
+    }
     if expected_events.len() != count
         || event_proofs.len() != count
         || !batch_inputs.is_all_compliant()
@@ -43,6 +80,14 @@ pub fn verify_batch_with_event_proofs(
         return Err(invalid(
             "payload-bound verification requires one compliant V2 proof per expected event",
         ));
+    }
+    for proof in event_proofs {
+        if proof.len() > MAX_PROOF_SIZE {
+            return Err(BatchError::ProofTooLarge {
+                size: proof.len(),
+                max_size: MAX_PROOF_SIZE,
+            });
+        }
     }
     let policy_kind = batch_inputs
         .policy_kind_enum()
@@ -55,7 +100,7 @@ pub fn verify_batch_with_event_proofs(
     let policy_hash = batch_inputs.try_policy_hash()?;
     let mut ids = HashSet::new();
     let mut leaves = Vec::with_capacity(count);
-    for (index, (inputs, proof)) in expected_events.iter().zip(event_proofs).enumerate() {
+    for (index, inputs) in expected_events.iter().enumerate() {
         let seq = batch_inputs
             .sequence_start
             .as_int()
@@ -69,12 +114,6 @@ pub fn verify_batch_with_event_proofs(
         {
             return Err(invalid("V2 event scope, sequence, or uniqueness mismatch"));
         }
-        ComplianceVerification::new(proof, inputs)
-            .policy(&policy)
-            .witness_only()
-            .strict()
-            .run()
-            .map_err(|e| invalid(&format!("event {index}: {e}")))?;
         let commitment = witness_commitment_hex_to_u64(
             inputs
                 .witness_commitment
@@ -112,6 +151,15 @@ pub fn verify_batch_with_event_proofs(
     let mut result = verify_batch_proof(batch_bytes, batch_inputs)?;
     if !result.valid {
         return Err(invalid("aggregate STARK verification failed"));
+    }
+    // Authenticate the aggregate and all cheap context/root checks before paying
+    // for each independent proof. Success still requires every event proof.
+    for (index, (inputs, proof)) in expected_events.iter().zip(event_proofs).enumerate() {
+        let _verified = ComplianceVerification::new(proof, inputs)
+            .policy(&policy)
+            .witness_only()
+            .verify()
+            .map_err(|e| invalid(&format!("event {index}: {e}")))?;
     }
     result.payload_binding_verified = true;
     Ok(result)

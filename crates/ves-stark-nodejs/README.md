@@ -1,6 +1,6 @@
 # @stateset/ves-stark
 
-> **Integrity only:** proof bytes can disclose witness amounts. This documentation describes the 0.8.0 checkout, not a guarantee of registry availability. See [the security advisory](../../docs/SECURITY_ADVISORY_AMOUNT_DISCLOSURE.md).
+> **Integrity only:** proof bytes can disclose witness amounts. This documentation describes the 0.9.0 checkout, not a guarantee of registry availability. See [the security advisory](../../docs/SECURITY_ADVISORY_AMOUNT_DISCLOSURE.md).
 
 [![crates.io](https://img.shields.io/crates/v/ves-stark-nodejs.svg)](https://crates.io/crates/ves-stark-nodejs)
 
@@ -51,7 +51,7 @@ const publicInputs = {
 };
 
 // Generate proof (amount must be < threshold for aml.threshold)
-const proof = prove(5000n, publicInputs, 'aml.threshold', 10000n);
+const proof = proveDisclosed(5000n, publicInputs, 'aml.threshold', 10000n);
 
 console.log(`Proof generated in ${proof.provingTimeMs}ms`);
 console.log(`Proof size: ${proof.proofSize} bytes`);
@@ -74,7 +74,7 @@ const publicInputsBound = {
 };
 
 // Use the hex form to avoid u64 round-trip issues in JavaScript.
-const result = verifyHex(proof.proofBytes, publicInputsBound, proof.witnessCommitmentHex);
+const result = verifyHexDisclosed(proof.proofBytes, publicInputsBound, proof.witnessCommitmentHex);
 
 if (result.valid) {
   console.log('Proof is valid!');
@@ -85,14 +85,14 @@ if (result.valid) {
 }
 ```
 
-`verify()` and `verifyHex()` now bind the supplied witness commitment into the public inputs before
+`verifyDisclosed()` and `verifyHexDisclosed()` now bind the supplied witness commitment into the public inputs before
 verification, so local verification is witness-bound by default.
 
 For payload-to-amount binding, derive a canonical binding artifact and verify against it directly:
 
 ```javascript
 const amountBinding = createPayloadAmountBinding(publicInputs, 5000n);
-const boundResult = verifyWithAmountBinding(proof.proofBytes, publicInputs, amountBinding);
+const boundResult = verifyWithAmountBindingDisclosed(proof.proofBytes, publicInputs, amountBinding);
 ```
 
 ### Agent Authorization Policy
@@ -109,16 +109,16 @@ const agentPublicInputs = {
   policyHash,
 };
 
-const proof = prove(12500n, agentPublicInputs, 'agent.authorization.v1', 20000n);
+const proof = proveDisclosed(12500n, agentPublicInputs, 'agent.authorization.v1', 20000n);
 ```
 
-If you also have the canonical authorization receipt, use `verifyAgentAuthorizationHex(...)` to
+If you also have the canonical authorization receipt, use `verifyAgentAuthorizationHexDisclosed(...)` to
 derive the payload amount binding from the receipt and verify the stronger receipt-bound
 statement.
 
 ## API Reference
 
-### `prove(amount, publicInputs, policyType, policyLimit)`
+### `proveDisclosed(amount, publicInputs, policyType, policyLimit)`
 
 Generate a STARK compliance proof.
 
@@ -136,12 +136,12 @@ Generate a STARK compliance proof.
 - `witnessCommitment` (string[]): 4-element decimal commitment array
 - `witnessCommitmentHex` (string): 64-character lowercase hex commitment (recommended)
 
-### `verify(proofBytes, publicInputs, witnessCommitment)`
+### `verifyDisclosed(proofBytes, publicInputs, witnessCommitment)`
 
 Verify a STARK compliance proof.
 
 **Parameters:**
-- `proofBytes` (Buffer): Raw proof bytes from `prove()`
+- `proofBytes` (Buffer): Raw proof bytes from `proveDisclosed()`
 - `publicInputs` (JsCompliancePublicInputs): Must match proving inputs and
   include `witnessCommitment` when using canonical bound verification
 - `witnessCommitment` (string[]): 4-element decimal array from proof
@@ -153,33 +153,33 @@ Verify a STARK compliance proof.
 - `policyId` (string): Verified policy ID
 - `policyLimit` (bigint): Verified policy limit
 
-### `verifyHex(proofBytes, publicInputs, witnessCommitmentHex)`
+### `verifyHexDisclosed(proofBytes, publicInputs, witnessCommitmentHex)`
 
 Verify a STARK compliance proof using the witness commitment hex string.
 
 **Parameters:**
-- `proofBytes` (Buffer): Raw proof bytes from `prove()`
+- `proofBytes` (Buffer): Raw proof bytes from `proveDisclosed()`
 - `publicInputs` (JsCompliancePublicInputs): Must match proving inputs and
   include `witnessCommitment` when using canonical bound verification
 - `witnessCommitmentHex` (string): 64-character lowercase hex commitment (recommended)
 
 **Returns:** `JsVerificationResult`
 
-### `verifyAgentAuthorization(proofBytes, publicInputs, witnessCommitment, receipt)`
+### `verifyAgentAuthorizationDisclosed(proofBytes, publicInputs, witnessCommitment, receipt)`
 
 Verify an `agent.authorization.v1` proof against a canonical authorization receipt, deriving the
 payload amount binding from `receipt.amount`.
 
-### `verifyAgentAuthorizationHex(proofBytes, publicInputs, witnessCommitmentHex, receipt)`
+### `verifyAgentAuthorizationHexDisclosed(proofBytes, publicInputs, witnessCommitmentHex, receipt)`
 
 Verify an `agent.authorization.v1` proof against a canonical authorization receipt using the hex
 commitment form, deriving the payload amount binding from `receipt.amount`.
 
-### `verifyWithAmountBinding(proofBytes, publicInputs, amountBinding)`
+### `verifyWithAmountBindingDisclosed(proofBytes, publicInputs, amountBinding)`
 
 Verify a proof against a canonical payload-derived amount binding.
 
-### `verifyAgentAuthorizationWithAmountBinding(proofBytes, publicInputs, amountBinding, receipt)`
+### `verifyAgentAuthorizationWithAmountBindingDisclosed(proofBytes, publicInputs, amountBinding, receipt)`
 
 Verify an `agent.authorization.v1` proof against both a payload-derived amount binding and a
 canonical authorization receipt. This is equivalent to the receipt-based helpers when the binding
@@ -274,3 +274,7 @@ Native Rust performance via N-API bindings:
 ## License
 
 MIT
+
+Since v0.9.0: proof operations require the explicitly disclosed names shown above.
+Legacy Node/Python/WASM/C names fail closed because this backend cannot provide
+confidentiality. This is an API migration, not a zero-knowledge implementation.

@@ -41,7 +41,10 @@ fn raw_cli(args: &[&str], stdin: Option<&[u8]>) -> Output {
         .spawn()
         .unwrap();
     if let Some(bytes) = stdin {
-        child.stdin.take().unwrap().write_all(bytes).unwrap();
+        if let Err(error) = child.stdin.take().unwrap().write_all(bytes) {
+            // Fail-closed commands can exit before reading their untrusted input.
+            assert_eq!(error.kind(), std::io::ErrorKind::BrokenPipe);
+        }
     } else {
         drop(child.stdin.take());
     }
@@ -70,6 +73,15 @@ fn confidential_commands_reject_before_reading_amounts() {
 
 #[test]
 fn signed_refund_cli_lifecycle_persists_and_rejects_replay() {
+    signed_refund_lifecycle(false);
+}
+
+#[test]
+fn failed_refund_cli_requires_signed_compensation() {
+    signed_refund_lifecycle(true);
+}
+
+fn signed_refund_lifecycle(compensate: bool) {
     use ed25519_dalek::SigningKey;
     let scratch = Scratch::new();
     let state_path = scratch.0.join("capture.json");
@@ -84,7 +96,7 @@ fn signed_refund_cli_lifecycle_persists_and_rejects_replay() {
         &state_path,
         serde_json::to_vec(&json!({
             "tenantId": tenant, "storeId": store, "captureId": "cap-1", "currency": "USD",
-            "decimalPlaces": 2, "captured": 10000, "refunded": 0, "version": 0
+            "decimalPlaces": 2, "captured": "10000", "refunded": "0", "version": "0"
         }))
         .unwrap(),
     )
@@ -97,7 +109,7 @@ fn signed_refund_cli_lifecycle_persists_and_rejects_replay() {
     fs::write(&seed_path, hex::encode([7; 32])).unwrap();
     fs::write(&authority_path, serde_json::to_vec(&json!({
         "keyId":"test-key", "publicKey": key.verifying_key().to_bytes(), "tenantId": tenant,
-        "storeId": store, "policyVersion": 1, "notBefore": now-60, "expiresAt": now+7200, "revoked": false
+        "storeId": store, "policyVersion": "1", "notBefore": (now-60).to_string(), "expiresAt": (now+7200).to_string(), "revoked": false
     })).unwrap()).unwrap();
     let success = |args: &[&str], stdin: Option<&[u8]>| -> Value {
         let result = raw_cli(args, stdin);
@@ -124,6 +136,8 @@ fn signed_refund_cli_lifecycle_persists_and_rejects_replay() {
             "commerce",
             "refund-prove",
             "--allow-amount-disclosure",
+            "--proof-format",
+            if compensate { "compact" } else { "json" },
             "--ledger",
             path(&db),
             "--tenant-id",
@@ -145,6 +159,8 @@ fn signed_refund_cli_lifecycle_persists_and_rejects_replay() {
     );
     let unsigned = bundle.join("approval.json");
     let proof = bundle.join("proof.json");
+    let proof_bytes = fs::read(&proof).unwrap();
+    let proof_stdin = compensate.then_some(proof_bytes.as_slice());
     success(
         &[
             "commerce",
@@ -169,17 +185,147 @@ fn signed_refund_cli_lifecycle_persists_and_rejects_replay() {
         "--ledger",
         path(&db),
         "--proof",
-        path(&proof),
+        if compensate { "-" } else { path(&proof) },
         "--approval",
         path(&signed_path),
         "--authority",
         path(&authority_path),
     ];
-    let execution = success(&apply_args, None);
-    assert_eq!(execution["amount"], 4242);
-    assert!(!raw_cli(&apply_args, None).status.success());
+    let execution = success(&apply_args, proof_stdin);
+    assert_eq!(execution["amount"], "4242");
+    assert!(!raw_cli(&apply_args, proof_stdin).status.success());
     let pending = success(&["commerce", "refund-pending", "--ledger", path(&db)], None);
     assert_eq!(pending.as_array().unwrap().len(), 1);
+    let key = execution["idempotencyKey"].as_str().unwrap();
+    let claim_args = [
+        "commerce",
+        "refund-claim",
+        "--ledger",
+        path(&db),
+        "--lease-seconds",
+        "60",
+        "--limit",
+        "1",
+    ];
+    let first_claim = success(&claim_args, None);
+    let first_token = first_claim[0]["leaseToken"].as_str().unwrap();
+    assert!(success(&claim_args, None).as_array().unwrap().is_empty());
+    success(
+        &[
+            "commerce",
+            "refund-retry",
+            "--ledger",
+            path(&db),
+            "--idempotency-key",
+            key,
+            "--lease-token",
+            first_token,
+            "--retry-after-seconds",
+            "0",
+            "--reason",
+            "provider timeout",
+        ],
+        None,
+    );
+    let claim = success(&claim_args, None);
+    let token = claim[0]["leaseToken"].as_str().unwrap();
+    assert_ne!(first_token, token);
+    assert_eq!(claim[0]["attempts"], "2");
+    assert!(!raw_cli(
+        &[
+            "commerce",
+            "refund-complete",
+            "--ledger",
+            path(&db),
+            "--idempotency-key",
+            key,
+            "--lease-token",
+            first_token,
+            "--provider-reference",
+            "obsolete-worker"
+        ],
+        None
+    )
+    .status
+    .success());
+    if compensate {
+        success(
+            &[
+                "commerce",
+                "refund-fail",
+                "--ledger",
+                path(&db),
+                "--idempotency-key",
+                key,
+                "--lease-token",
+                token,
+                "--definitive-failure-reference",
+                "provider-declined-1",
+            ],
+            None,
+        );
+        let recovery = scratch.0.join("recovery");
+        success(
+            &[
+                "commerce",
+                "refund-compensation-prepare",
+                "--ledger",
+                path(&db),
+                "--idempotency-key",
+                key,
+                "--event-id",
+                "00000000-0000-0000-0000-000000000004",
+                "--sequence-number",
+                "2",
+                "--output-dir",
+                path(&recovery),
+            ],
+            None,
+        );
+        let approval = recovery.join("approval.json");
+        let compensation = recovery.join("compensation.json");
+        let signed = recovery.join("signed.json");
+        success(
+            &[
+                "commerce",
+                "sign-approval",
+                "--approval",
+                path(&approval),
+                "--authority",
+                path(&authority_path),
+                "--secret-key-file",
+                path(&seed_path),
+                "--expires-at",
+                &(now + 600).to_string(),
+                "--output",
+                path(&signed),
+            ],
+            None,
+        );
+        let args = [
+            "commerce",
+            "refund-compensation-apply",
+            "--allow-amount-disclosure",
+            "--ledger",
+            path(&db),
+            "--compensation",
+            path(&compensation),
+            "--approval",
+            path(&signed),
+            "--authority",
+            path(&authority_path),
+        ];
+        success(&args, None);
+        assert!(!raw_cli(&args, None).status.success());
+        assert!(success(&claim_args, None).as_array().unwrap().is_empty());
+        let ledger = ves_stark_commerce::ledger::RefundLedger::open(&db).unwrap();
+        let state = ledger
+            .state(tenant.parse().unwrap(), store.parse().unwrap(), "cap-1")
+            .unwrap();
+        assert_eq!(state.refunded, 0);
+        assert_eq!(state.version, 2);
+        return;
+    }
     success(
         &[
             "commerce",
@@ -188,6 +334,8 @@ fn signed_refund_cli_lifecycle_persists_and_rejects_replay() {
             path(&db),
             "--idempotency-key",
             execution["idempotencyKey"].as_str().unwrap(),
+            "--lease-token",
+            token,
             "--provider-reference",
             "test-provider-1",
         ],
@@ -268,7 +416,7 @@ fn prove_and_verify_commands_enforce_independent_approval() {
     let report: Value = serde_json::from_slice(&verified.stdout).unwrap();
     assert_eq!(report["valid"], true);
     assert_eq!(report["currency"], "USD");
-    assert_eq!(report["cap"], 5000);
+    assert_eq!(report["cap"], "5000");
 
     let mut changed: Value = serde_json::from_slice(&fs::read(&trusted).unwrap()).unwrap();
     changed["request"]["currency"] = json!("EUR");
@@ -381,4 +529,57 @@ fn oversized_context_is_rejected_before_proving() {
     assert!(!result.status.success());
     assert!(String::from_utf8_lossy(&result.stderr).contains("byte limit"));
     assert!(!bundle.exists());
+}
+
+#[test]
+fn compact_cap_cli_roundtrip_rejects_tampered_and_future_envelopes() {
+    let scratch = Scratch::new();
+    let request = write_request(&scratch.0);
+    let bundle = scratch.0.join("compact");
+    let output = cli(
+        &[
+            "commerce",
+            "prove",
+            "--request",
+            path(&request),
+            "--amount-file",
+            "-",
+            "--output-dir",
+            path(&bundle),
+            "--proof-format",
+            "compact",
+        ],
+        Some(b"4242"),
+    );
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let approval = bundle.join("approval.json");
+    let bytes = fs::read(bundle.join("proof.json")).unwrap();
+    let envelope: Value = serde_json::from_slice(&bytes).unwrap();
+    assert_eq!(envelope["format"], "stateset-commerce-proof");
+    assert_eq!(envelope["version"], 1);
+    let args = [
+        "commerce",
+        "verify",
+        "--proof",
+        "-",
+        "--approval",
+        path(&approval),
+    ];
+    assert!(cli(&args, Some(&bytes)).status.success());
+    let mut altered = envelope.clone();
+    altered["version"] = json!(2);
+    assert!(!cli(&args, Some(&serde_json::to_vec(&altered).unwrap()))
+        .status
+        .success());
+    altered = envelope;
+    altered["proof"]["publicInputs"]["sequenceNumber"] = json!("999");
+    assert!(!cli(&args, Some(&serde_json::to_vec(&altered).unwrap()))
+        .status
+        .success());
+    // Decoding support must not bypass the existing disclosure gate.
+    assert!(!raw_cli(&args, Some(&bytes)).status.success());
 }

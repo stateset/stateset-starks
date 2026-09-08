@@ -43,175 +43,188 @@ pub struct VesBatchVerificationResult {
 /// receives a handle that must be released with [`ves_batch_proof_free`].
 /// `out_proof` may be NULL (handled as an error).
 #[no_mangle]
-pub unsafe extern "C" fn ves_batch_prove_json(
+pub unsafe extern "C" fn ves_batch_prove_json_disclosed(
     events_json: *const c_char,
     policy_type: *const c_char,
     policy_limit: u64,
     out_proof: *mut *mut VesBatchProof,
 ) -> i32 {
-    if out_proof.is_null() {
-        set_last_error("null pointer argument".into());
-        return VES_ERR_NULL_PTR;
-    }
-
-    let events_str = match unsafe { cstr_to_str(events_json) } {
-        Ok(s) => s,
-        Err(e) => return e,
-    };
-    let policy_type_str = match unsafe { cstr_to_str(policy_type) } {
-        Ok(s) => s,
-        Err(e) => return e,
-    };
-
-    let policy_kind = match policy_type_str {
-        "aml.threshold" => BatchPolicyKind::AmlThreshold,
-        "order_total.cap" => BatchPolicyKind::OrderTotalCap,
-        _ => {
-            set_last_error(format!(
-                "Unsupported batch policy type: {}",
-                policy_type_str
-            ));
-            return VES_ERR_INVALID_ARG;
+    ves_stark_primitives::panic_guard::guard_untrusted("FFI proof operation", || {
+        if out_proof.is_null() {
+            set_last_error("null pointer argument".into());
+            return VES_ERR_NULL_PTR;
         }
-    };
 
-    // Parse events JSON
-    #[derive(serde::Deserialize)]
-    #[serde(rename_all = "camelCase")]
-    struct EventEntry {
-        amount: u64,
-        public_inputs: CompliancePublicInputs,
-    }
+        let events_str = match unsafe { cstr_to_str(events_json) } {
+            Ok(s) => s,
+            Err(e) => return e,
+        };
+        let policy_type_str = match unsafe { cstr_to_str(policy_type) } {
+            Ok(s) => s,
+            Err(e) => return e,
+        };
 
-    let entries: Vec<EventEntry> = match serde_json::from_str(events_str) {
-        Ok(e) => e,
-        Err(e) => {
-            set_last_error(format!("Invalid events JSON: {}", e));
-            return VES_ERR_JSON;
-        }
-    };
-
-    if entries.is_empty() {
-        set_last_error("events array must not be empty".into());
-        return VES_ERR_INVALID_ARG;
-    }
-
-    // Compute policy hash
-    let params = &entries[0].public_inputs.policy_params;
-    let policy_hash_obj = match ves_stark_primitives::compute_policy_hash(policy_type_str, params) {
-        Ok(h) => h,
-        Err(e) => {
-            set_last_error(format!("Failed to compute policy hash: {}", e));
-            return VES_ERR_INVALID_ARG;
-        }
-    };
-    let policy_hash = hash_to_felts(&policy_hash_obj);
-
-    // Build witness
-    let tenant_id = entries[0].public_inputs.tenant_id;
-    let store_id = entries[0].public_inputs.store_id;
-    let num_events = entries.len();
-    let metadata = BatchMetadata::with_ids(
-        Uuid::new_v4(),
-        tenant_id,
-        store_id,
-        0,
-        (num_events - 1) as u64,
-    );
-
-    let mut builder = BatchWitnessBuilder::new()
-        .metadata(metadata)
-        .policy_hash(policy_hash)
-        .policy_limit(policy_limit);
-
-    for (i, entry) in entries.into_iter().enumerate() {
-        builder = match builder.add_event(entry.amount, entry.public_inputs) {
-            Ok(b) => b,
-            Err(e) => {
-                set_last_error(format!("Failed to add event {}: {}", i, e));
+        let policy_kind = match policy_type_str {
+            "aml.threshold" => BatchPolicyKind::AmlThreshold,
+            "order_total.cap" => BatchPolicyKind::OrderTotalCap,
+            _ => {
+                set_last_error(format!(
+                    "Unsupported batch policy type: {}",
+                    policy_type_str
+                ));
                 return VES_ERR_INVALID_ARG;
             }
         };
-    }
 
-    let witness = match builder.build() {
-        Ok(w) => w,
-        Err(e) => {
-            set_last_error(format!("Failed to build batch witness: {}", e));
+        // Parse events JSON
+        #[derive(serde::Deserialize)]
+        #[serde(rename_all = "camelCase")]
+        struct EventEntry {
+            amount: u64,
+            public_inputs: CompliancePublicInputs,
+        }
+
+        let entries: Vec<EventEntry> = match serde_json::from_str(events_str) {
+            Ok(e) => e,
+            Err(e) => {
+                set_last_error(format!("Invalid events JSON: {}", e));
+                return VES_ERR_JSON;
+            }
+        };
+
+        if entries.is_empty() {
+            set_last_error("events array must not be empty".into());
             return VES_ERR_INVALID_ARG;
         }
-    };
 
-    // Generate proof
-    let prover = BatchProver::new();
-    let (proof, _state_root) = match prover.prove_and_get_root(&witness) {
-        Ok(r) => r,
-        Err(e) => {
-            set_last_error(format!("Batch proof generation failed: {}", e));
-            return VES_ERR_PROOF_FAILED;
-        }
-    };
+        // Compute policy hash
+        let params = &entries[0].public_inputs.policy_params;
+        let policy_hash_obj =
+            match ves_stark_primitives::compute_policy_hash(policy_type_str, params) {
+                Ok(h) => h,
+                Err(e) => {
+                    set_last_error(format!("Failed to compute policy hash: {}", e));
+                    return VES_ERR_INVALID_ARG;
+                }
+            };
+        let policy_hash = hash_to_felts(&policy_hash_obj);
 
-    // Build public inputs for serialization
-    let new_state_root = match witness.compute_new_state_root() {
-        Ok(r) => r,
-        Err(e) => {
-            set_last_error(format!("Failed to compute new state root: {}", e));
-            return VES_ERR_PROOF_FAILED;
-        }
-    };
-    let accumulator = match witness.public_inputs_accumulator() {
-        Ok(a) => a,
-        Err(e) => {
-            set_last_error(format!("Failed to compute accumulator: {}", e));
-            return VES_ERR_PROOF_FAILED;
-        }
-    };
-    let batch_public_inputs = ves_stark_batch::BatchPublicInputs::new(
-        witness.prev_state_root.root,
-        new_state_root.root,
-        witness.batch_id_felts(),
-        witness.tenant_id_felts(),
-        witness.store_id_felts(),
-        witness.metadata.sequence_start,
-        witness.metadata.sequence_end,
-        0, // timestamp
-        witness.num_events(),
-        witness.all_compliant(),
-        policy_kind,
-        policy_limit,
-        accumulator,
-    );
+        // Build witness
+        let tenant_id = entries[0].public_inputs.tenant_id;
+        let store_id = entries[0].public_inputs.store_id;
+        let num_events = entries.len();
+        let metadata = BatchMetadata::with_ids(
+            Uuid::new_v4(),
+            tenant_id,
+            store_id,
+            0,
+            (num_events - 1) as u64,
+        );
 
-    let serializable = match SerializableBatchProof::new(proof.clone(), batch_public_inputs) {
-        Ok(s) => s,
-        Err(e) => {
-            set_last_error(format!("Failed to serialize batch proof: {}", e));
-            return VES_ERR_JSON;
-        }
-    };
-    let json = match serializable.to_json() {
-        Ok(j) => j,
-        Err(e) => {
-            set_last_error(format!("Failed to serialize batch proof JSON: {}", e));
-            return VES_ERR_JSON;
-        }
-    };
+        let mut builder = BatchWitnessBuilder::new()
+            .metadata(metadata)
+            .policy_hash(policy_hash)
+            .policy_limit(policy_limit);
 
-    let batch_proof = Box::new(VesBatchProof {
-        proof_bytes: proof.proof_bytes.clone(),
-        proof_hash: CString::new(proof.proof_hash.clone()).unwrap(),
-        prev_state_root: proof.prev_state_root,
-        new_state_root: proof.new_state_root,
-        num_events: proof.metadata.num_events,
-        all_compliant: proof.metadata.all_compliant,
-        proving_time_ms: proof.metadata.proving_time_ms,
-        proof_size: proof.metadata.proof_size,
-        serialized_json: CString::new(json).unwrap(),
-    });
+        for (i, entry) in entries.into_iter().enumerate() {
+            builder = match builder.add_event(entry.amount, entry.public_inputs) {
+                Ok(b) => b,
+                Err(e) => {
+                    set_last_error(format!("Failed to add event {}: {}", i, e));
+                    return VES_ERR_INVALID_ARG;
+                }
+            };
+        }
 
-    unsafe { *out_proof = Box::into_raw(batch_proof) };
-    VES_OK
+        let witness = match builder.build() {
+            Ok(w) => w,
+            Err(e) => {
+                set_last_error(format!("Failed to build batch witness: {}", e));
+                return VES_ERR_INVALID_ARG;
+            }
+        };
+
+        // Generate proof
+        let prover = BatchProver::new();
+        let (proof, _state_root) = match prover.prove_and_get_root(&witness) {
+            Ok(r) => r,
+            Err(e) => {
+                set_last_error(format!("Batch proof generation failed: {}", e));
+                return VES_ERR_PROOF_FAILED;
+            }
+        };
+
+        // Build public inputs for serialization
+        let new_state_root = match witness.compute_new_state_root() {
+            Ok(r) => r,
+            Err(e) => {
+                set_last_error(format!("Failed to compute new state root: {}", e));
+                return VES_ERR_PROOF_FAILED;
+            }
+        };
+        let accumulator = match witness.public_inputs_accumulator() {
+            Ok(a) => a,
+            Err(e) => {
+                set_last_error(format!("Failed to compute accumulator: {}", e));
+                return VES_ERR_PROOF_FAILED;
+            }
+        };
+        let batch_public_inputs = match ves_stark_batch::BatchPublicInputs::try_new(
+            witness.prev_state_root.root,
+            new_state_root.root,
+            witness.batch_id_felts(),
+            witness.tenant_id_felts(),
+            witness.store_id_felts(),
+            witness.metadata.sequence_start,
+            witness.metadata.sequence_end,
+            0, // timestamp
+            witness.num_events(),
+            witness.all_compliant(),
+            policy_kind,
+            policy_limit,
+            accumulator,
+        ) {
+            Ok(inputs) => inputs,
+            Err(e) => {
+                set_last_error(format!("Invalid batch public inputs: {e}"));
+                return VES_ERR_PROOF_FAILED;
+            }
+        };
+
+        let serializable = match SerializableBatchProof::new(proof.clone(), batch_public_inputs) {
+            Ok(s) => s,
+            Err(e) => {
+                set_last_error(format!("Failed to serialize batch proof: {}", e));
+                return VES_ERR_JSON;
+            }
+        };
+        let json = match serializable.to_json() {
+            Ok(j) => j,
+            Err(e) => {
+                set_last_error(format!("Failed to serialize batch proof JSON: {}", e));
+                return VES_ERR_JSON;
+            }
+        };
+
+        let batch_proof = Box::new(VesBatchProof {
+            proof_bytes: proof.proof_bytes.clone(),
+            proof_hash: CString::new(proof.proof_hash.clone()).unwrap(),
+            prev_state_root: proof.prev_state_root,
+            new_state_root: proof.new_state_root,
+            num_events: proof.metadata.num_events,
+            all_compliant: proof.metadata.all_compliant,
+            proving_time_ms: proof.metadata.proving_time_ms,
+            proof_size: proof.metadata.proof_size,
+            serialized_json: CString::new(json).unwrap(),
+        });
+
+        unsafe { *out_proof = Box::into_raw(batch_proof) };
+        VES_OK
+    })
+    .unwrap_or_else(|error| {
+        set_last_error(error);
+        VES_ERR_INVALID_ARG
+    })
 }
 
 /// Returns the batch proof hash as a NUL-terminated string.
@@ -377,64 +390,70 @@ pub unsafe extern "C" fn ves_batch_proof_free(proof: *mut VesBatchProof) {
 /// a handle that must be released with [`ves_batch_verification_result_free`].
 /// `out_result` may be NULL (handled as an error).
 #[no_mangle]
-pub unsafe extern "C" fn ves_batch_verify_json(
+pub unsafe extern "C" fn ves_batch_verify_json_disclosed(
     proof_json: *const c_char,
     out_result: *mut *mut VesBatchVerificationResult,
 ) -> i32 {
-    if out_result.is_null() {
-        set_last_error("null pointer argument".into());
-        return VES_ERR_NULL_PTR;
-    }
-
-    let json_str = match unsafe { cstr_to_str(proof_json) } {
-        Ok(s) => s,
-        Err(e) => return e,
-    };
-
-    let batch_file = match SerializableBatchProof::from_json(json_str) {
-        Ok(b) => b,
-        Err(e) => {
-            set_last_error(format!("Invalid batch proof JSON: {}", e));
-            return VES_ERR_JSON;
+    ves_stark_primitives::panic_guard::guard_untrusted("FFI proof operation", || {
+        if out_result.is_null() {
+            set_last_error("null pointer argument".into());
+            return VES_ERR_NULL_PTR;
         }
-    };
 
-    let pi = match batch_file.to_batch_public_inputs() {
-        Ok(p) => p,
-        Err(e) => {
-            set_last_error(format!("Failed to extract batch public inputs: {}", e));
-            return VES_ERR_INVALID_ARG;
-        }
-    };
+        let json_str = match unsafe { cstr_to_str(proof_json) } {
+            Ok(s) => s,
+            Err(e) => return e,
+        };
 
-    let verifier = match BatchVerifier::try_new() {
-        Ok(v) => v,
-        Err(e) => {
-            set_last_error(format!("Failed to create batch verifier: {}", e));
-            return VES_ERR_VERIFY_FAILED;
-        }
-    };
+        let batch_file = match SerializableBatchProof::from_json(json_str) {
+            Ok(b) => b,
+            Err(e) => {
+                set_last_error(format!("Invalid batch proof JSON: {}", e));
+                return VES_ERR_JSON;
+            }
+        };
 
-    let result = match verifier.verify(&batch_file.proof.proof_bytes, &pi) {
-        Ok(r) => r,
-        Err(e) => {
-            set_last_error(format!("Batch verification error: {}", e));
-            return VES_ERR_VERIFY_FAILED;
-        }
-    };
+        let pi = match batch_file.to_batch_public_inputs() {
+            Ok(p) => p,
+            Err(e) => {
+                set_last_error(format!("Failed to extract batch public inputs: {}", e));
+                return VES_ERR_INVALID_ARG;
+            }
+        };
 
-    let vr = Box::new(VesBatchVerificationResult {
-        valid: result.valid,
-        verification_time_ms: result.verification_time_ms,
-        error: result.error.and_then(|s| CString::new(s).ok()),
-        prev_state_root: result.prev_state_root,
-        new_state_root: result.new_state_root,
-        num_events: result.num_events,
-        all_compliant: result.all_compliant,
-    });
+        let verifier = match BatchVerifier::try_new() {
+            Ok(v) => v,
+            Err(e) => {
+                set_last_error(format!("Failed to create batch verifier: {}", e));
+                return VES_ERR_VERIFY_FAILED;
+            }
+        };
 
-    unsafe { *out_result = Box::into_raw(vr) };
-    VES_OK
+        let result = match verifier.verify(&batch_file.proof.proof_bytes, &pi) {
+            Ok(r) => r,
+            Err(e) => {
+                set_last_error(format!("Batch verification error: {}", e));
+                return VES_ERR_VERIFY_FAILED;
+            }
+        };
+
+        let vr = Box::new(VesBatchVerificationResult {
+            valid: result.valid,
+            verification_time_ms: result.verification_time_ms,
+            error: result.error.and_then(|s| CString::new(s).ok()),
+            prev_state_root: result.prev_state_root,
+            new_state_root: result.new_state_root,
+            num_events: result.num_events,
+            all_compliant: result.all_compliant,
+        });
+
+        unsafe { *out_result = Box::into_raw(vr) };
+        VES_OK
+    })
+    .unwrap_or_else(|error| {
+        set_last_error(error);
+        VES_ERR_INVALID_ARG
+    })
 }
 
 /// Returns whether the batch verification succeeded.
@@ -565,4 +584,34 @@ pub unsafe extern "C" fn ves_batch_verification_result_free(
     if !result.is_null() {
         drop(unsafe { Box::from_raw(result) });
     }
+}
+
+/// Confidential default; rejects without dereferencing any pointer.
+///
+/// # Safety
+/// No pointer is accessed by this rejecting compatibility entry point.
+#[no_mangle]
+pub unsafe extern "C" fn ves_batch_prove_json(
+    events_json: *const c_char,
+    policy_type: *const c_char,
+    policy_limit: u64,
+    out_proof: *mut *mut VesBatchProof,
+) -> i32 {
+    let _ = (events_json, policy_type, policy_limit, out_proof);
+    set_last_error(ves_stark_primitives::privacy::ConfidentialityUnavailable.to_string());
+    VES_ERR_INVALID_ARG
+}
+
+/// Confidential default; rejects without dereferencing any pointer.
+///
+/// # Safety
+/// No pointer is accessed by this rejecting compatibility entry point.
+#[no_mangle]
+pub unsafe extern "C" fn ves_batch_verify_json(
+    proof_json: *const c_char,
+    out_result: *mut *mut VesBatchVerificationResult,
+) -> i32 {
+    let _ = (proof_json, out_result);
+    set_last_error(ves_stark_primitives::privacy::ConfidentialityUnavailable.to_string());
+    VES_ERR_INVALID_ARG
 }

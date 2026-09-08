@@ -29,26 +29,28 @@ fn documentation_states_actual_privacy_capability_and_profile_parameters() {
     assert!(readme.contains("Confidentiality is unavailable"));
     assert!(readme.contains("--allow-amount-disclosure"));
     let soundness = read_doc("docs/SOUNDNESS.md");
-    for (name, options) in [
-        ("default", ProofOptions::default()),
-        ("fast", ProofOptions::fast()),
-        ("secure", ProofOptions::secure()),
-    ] {
-        let section = soundness
-            .split(&format!("- `{name}`:"))
-            .nth(1)
-            .unwrap()
-            .split("\n- ")
-            .next()
-            .unwrap();
-        for parameter in [
-            format!("num_queries={}", options.num_queries),
-            format!("blowup_factor={}", options.blowup_factor),
-            format!("grinding_factor={}", options.grinding_factor),
-            format!("field_extension={:?}", options.field_extension),
-            format!("fri_folding_factor={}", options.fri_folding_factor),
+    for document in [&soundness, &read_doc("docs/THREAT_MODEL.md")] {
+        for (name, options) in [
+            ("default", ProofOptions::default()),
+            ("fast", ProofOptions::fast()),
+            ("secure", ProofOptions::secure()),
         ] {
-            assert!(section.contains(&parameter), "{name} missing {parameter}");
+            let section = document
+                .split(&format!("- `{name}`:"))
+                .nth(1)
+                .unwrap()
+                .split("\n- ")
+                .next()
+                .unwrap();
+            for parameter in [
+                format!("num_queries={}", options.num_queries),
+                format!("blowup_factor={}", options.blowup_factor),
+                format!("grinding_factor={}", options.grinding_factor),
+                format!("field_extension={:?}", options.field_extension),
+                format!("fri_folding_factor={}", options.fri_folding_factor),
+            ] {
+                assert!(section.contains(&parameter), "{name} missing {parameter}");
+            }
         }
     }
     assert!(soundness.contains(&format!(

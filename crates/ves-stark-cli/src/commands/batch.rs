@@ -153,7 +153,7 @@ pub(crate) fn batch_prove(
     println!("  Prev root: {:?}", proof.prev_state_root);
     println!("  New root:  {:?}", proof.new_state_root);
 
-    let public_inputs = BatchPublicInputs::new(
+    let public_inputs = BatchPublicInputs::try_new(
         array_to_felts(&proof.prev_state_root),
         array_to_felts(&proof.new_state_root),
         witness.batch_id_felts(),
@@ -167,7 +167,7 @@ pub(crate) fn batch_prove(
         batch_policy_kind,
         limit,
         witness.public_inputs_accumulator()?,
-    );
+    )?;
     let serializable = SerializableBatchProof::new(proof.clone(), public_inputs)
         .map_err(|e| anyhow::anyhow!("Failed to construct serializable batch proof: {:?}", e))?;
     let json_str = serializable

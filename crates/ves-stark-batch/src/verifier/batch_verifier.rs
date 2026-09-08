@@ -54,6 +54,18 @@ pub struct BatchVerificationResult {
     pub all_compliant: bool,
 }
 
+/// Successful aggregate verification only; does not certify event payloads.
+#[derive(Debug, Clone)]
+#[must_use]
+pub struct VerifiedAggregate(BatchVerificationResult);
+
+impl VerifiedAggregate {
+    /// Read-only aggregate verification metadata.
+    pub fn details(&self) -> &BatchVerificationResult {
+        &self.0
+    }
+}
+
 impl BatchVerificationResult {
     /// Get previous state root as field elements
     pub fn prev_state_root_felts(&self) -> [Felt; 4] {
@@ -95,6 +107,17 @@ fn verify_batch_proof_with_options(
     public_inputs: &BatchPublicInputs,
     acceptable_options: &AcceptableOptions,
 ) -> Result<BatchVerificationResult, BatchError> {
+    guard_untrusted("batch proof verification", || {
+        verify_batch_proof_with_options_inner(proof_bytes, public_inputs, acceptable_options)
+    })
+    .map_err(BatchError::DeserializationFailed)?
+}
+
+fn verify_batch_proof_with_options_inner(
+    proof_bytes: &[u8],
+    public_inputs: &BatchPublicInputs,
+    acceptable_options: &AcceptableOptions,
+) -> Result<BatchVerificationResult, BatchError> {
     let start = Instant::now();
 
     // Size check: reject oversized proofs before attempting deserialization
@@ -106,6 +129,15 @@ fn verify_batch_proof_with_options(
     }
 
     let num_events = public_inputs.validate()?;
+
+    let trace_length = crate::air::trace_layout::calculate_trace_length(num_events);
+    ves_stark_air::proof_validation::validate_trace_header(
+        proof_bytes,
+        crate::air::trace_layout::BATCH_TRACE_WIDTH,
+        trace_length,
+        trace_length,
+    )
+    .map_err(BatchError::DeserializationFailed)?;
 
     // Deserialize proof.
     //
@@ -183,6 +215,24 @@ pub struct BatchVerifier {
 }
 
 impl BatchVerifier {
+    /// Verify aggregate integrity strictly. Payload binding requires the
+    /// separate `verify_payload_bound_batch` composition API.
+    pub fn verify_strict(
+        &self,
+        proof_bytes: &[u8],
+        public_inputs: &BatchPublicInputs,
+    ) -> Result<VerifiedAggregate, BatchError> {
+        let result = self.verify(proof_bytes, public_inputs)?;
+        if !result.valid {
+            return Err(BatchError::VerificationFailed {
+                batch_index: 0,
+                message: result
+                    .error
+                    .unwrap_or_else(|| "aggregate proof rejected".into()),
+            });
+        }
+        Ok(VerifiedAggregate(result))
+    }
     /// Create a new verifier with default options
     pub fn new() -> Self {
         Self::try_new().expect("built-in batch verifier proof options must remain valid")

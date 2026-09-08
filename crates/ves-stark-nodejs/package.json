@@ -1,6 +1,6 @@
 {
   "name": "@stateset/ves-stark",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Node.js bindings for VES STARK proof system",
   "main": "index.js",
   "types": "index.d.ts",
@@ -11,8 +11,6 @@
   "license": "MIT",
   "keywords": [
     "stark",
-    "zkp",
-    "zero-knowledge",
     "compliance",
     "cryptography",
     "napi-rs"

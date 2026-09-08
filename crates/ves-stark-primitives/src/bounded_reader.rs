@@ -121,7 +121,14 @@ impl ByteReader for BoundedReader<'_> {
 ///
 /// Drop-in for `D::read_from_bytes` / `Proof::from_bytes` at a trust boundary.
 pub fn deserialize_bounded<D: Deserializable>(bytes: &[u8]) -> Result<D, DeserializationError> {
-    D::read_from(&mut BoundedReader::new(bytes))
+    let mut reader = BoundedReader::new(bytes);
+    let value = D::read_from(&mut reader)?;
+    if reader.has_more_bytes() {
+        return Err(DeserializationError::InvalidValue(
+            "trailing bytes after serialized value".into(),
+        ));
+    }
+    Ok(value)
 }
 
 #[cfg(test)]

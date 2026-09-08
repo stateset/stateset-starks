@@ -1,0 +1,1513 @@
+{
+  "build": "optimized",
+  "finalRefunded": "50000",
+  "pendingExecutions": 0,
+  "proveP95Us": 38345,
+  "sampleCount": 100,
+  "samples": [
+    {
+      "proofBytes": 63500,
+      "proofJsonBytes": 197326,
+      "proveUs": 26493,
+      "reservation": {
+        "commitUs": 1278,
+        "lockWaitUs": 30,
+        "totalUs": 3647,
+        "transactionUs": 450,
+        "verificationUs": 1147
+      },
+      "reserveUs": 3649,
+      "signedBaselineVerifyUs": 178,
+      "verifyUs": 2887
+    },
+    {
+      "proofBytes": 63498,
+      "proofJsonBytes": 198057,
+      "proveUs": 17866,
+      "reservation": {
+        "commitUs": 1191,
+        "lockWaitUs": 29,
+        "totalUs": 3480,
+        "transactionUs": 492,
+        "verificationUs": 1122
+      },
+      "reserveUs": 3482,
+      "signedBaselineVerifyUs": 170,
+      "verifyUs": 1444
+    },
+    {
+      "proofBytes": 54338,
+      "proofJsonBytes": 167697,
+      "proveUs": 16769,
+      "reservation": {
+        "commitUs": 1123,
+        "lockWaitUs": 28,
+        "totalUs": 3148,
+        "transactionUs": 379,
+        "verificationUs": 1021
+      },
+      "reserveUs": 3150,
+      "signedBaselineVerifyUs": 165,
+      "verifyUs": 1017
+    },
+    {
+      "proofBytes": 59336,
+      "proofJsonBytes": 184166,
+      "proveUs": 10242,
+      "reservation": {
+        "commitUs": 4115,
+        "lockWaitUs": 29,
+        "totalUs": 14753,
+        "transactionUs": 265,
+        "verificationUs": 1056
+      },
+      "reserveUs": 14756,
+      "signedBaselineVerifyUs": 162,
+      "verifyUs": 1092
+    },
+    {
+      "proofBytes": 57094,
+      "proofJsonBytes": 178215,
+      "proveUs": 11094,
+      "reservation": {
+        "commitUs": 3483,
+        "lockWaitUs": 38,
+        "totalUs": 6760,
+        "transactionUs": 285,
+        "verificationUs": 2306
+      },
+      "reserveUs": 6762,
+      "signedBaselineVerifyUs": 159,
+      "verifyUs": 1029
+    },
+    {
+      "proofBytes": 56258,
+      "proofJsonBytes": 174631,
+      "proveUs": 7850,
+      "reservation": {
+        "commitUs": 4792,
+        "lockWaitUs": 27,
+        "totalUs": 6879,
+        "transactionUs": 393,
+        "verificationUs": 1021
+      },
+      "reserveUs": 6883,
+      "signedBaselineVerifyUs": 167,
+      "verifyUs": 1106
+    },
+    {
+      "proofBytes": 61450,
+      "proofJsonBytes": 191325,
+      "proveUs": 8867,
+      "reservation": {
+        "commitUs": 1193,
+        "lockWaitUs": 28,
+        "totalUs": 3327,
+        "transactionUs": 266,
+        "verificationUs": 1173
+      },
+      "reserveUs": 3330,
+      "signedBaselineVerifyUs": 195,
+      "verifyUs": 1273
+    },
+    {
+      "proofBytes": 63628,
+      "proofJsonBytes": 196136,
+      "proveUs": 5880,
+      "reservation": {
+        "commitUs": 4968,
+        "lockWaitUs": 27,
+        "totalUs": 8472,
+        "transactionUs": 259,
+        "verificationUs": 1382
+      },
+      "reserveUs": 8476,
+      "signedBaselineVerifyUs": 170,
+      "verifyUs": 1375
+    },
+    {
+      "proofBytes": 61190,
+      "proofJsonBytes": 188544,
+      "proveUs": 14810,
+      "reservation": {
+        "commitUs": 2067,
+        "lockWaitUs": 28,
+        "totalUs": 5868,
+        "transactionUs": 256,
+        "verificationUs": 2864
+      },
+      "reserveUs": 5871,
+      "signedBaselineVerifyUs": 171,
+      "verifyUs": 1151
+    },
+    {
+      "proofBytes": 63436,
+      "proofJsonBytes": 198269,
+      "proveUs": 13293,
+      "reservation": {
+        "commitUs": 1228,
+        "lockWaitUs": 29,
+        "totalUs": 3354,
+        "transactionUs": 271,
+        "verificationUs": 1144
+      },
+      "reserveUs": 3356,
+      "signedBaselineVerifyUs": 164,
+      "verifyUs": 1222
+    },
+    {
+      "proofBytes": 59078,
+      "proofJsonBytes": 183487,
+      "proveUs": 10948,
+      "reservation": {
+        "commitUs": 7767,
+        "lockWaitUs": 29,
+        "totalUs": 9775,
+        "transactionUs": 249,
+        "verificationUs": 1084
+      },
+      "reserveUs": 9779,
+      "signedBaselineVerifyUs": 174,
+      "verifyUs": 1124
+    },
+    {
+      "proofBytes": 61318,
+      "proofJsonBytes": 191316,
+      "proveUs": 28329,
+      "reservation": {
+        "commitUs": 8561,
+        "lockWaitUs": 30,
+        "totalUs": 10601,
+        "transactionUs": 246,
+        "verificationUs": 1163
+      },
+      "reserveUs": 10606,
+      "signedBaselineVerifyUs": 165,
+      "verifyUs": 4747
+    },
+    {
+      "proofBytes": 58690,
+      "proofJsonBytes": 182854,
+      "proveUs": 27326,
+      "reservation": {
+        "commitUs": 12927,
+        "lockWaitUs": 30,
+        "totalUs": 14911,
+        "transactionUs": 257,
+        "verificationUs": 1078
+      },
+      "reserveUs": 14916,
+      "signedBaselineVerifyUs": 170,
+      "verifyUs": 1055
+    },
+    {
+      "proofBytes": 61130,
+      "proofJsonBytes": 189427,
+      "proveUs": 16014,
+      "reservation": {
+        "commitUs": 1616,
+        "lockWaitUs": 43,
+        "totalUs": 3800,
+        "transactionUs": 300,
+        "verificationUs": 1241
+      },
+      "reserveUs": 3803,
+      "signedBaselineVerifyUs": 151,
+      "verifyUs": 1104
+    },
+    {
+      "proofBytes": 61062,
+      "proofJsonBytes": 188677,
+      "proveUs": 5593,
+      "reservation": {
+        "commitUs": 20700,
+        "lockWaitUs": 29,
+        "totalUs": 22621,
+        "transactionUs": 243,
+        "verificationUs": 1036
+      },
+      "reserveUs": 22625,
+      "signedBaselineVerifyUs": 154,
+      "verifyUs": 1032
+    },
+    {
+      "proofBytes": 61256,
+      "proofJsonBytes": 189086,
+      "proveUs": 7838,
+      "reservation": {
+        "commitUs": 6855,
+        "lockWaitUs": 34,
+        "totalUs": 8823,
+        "transactionUs": 270,
+        "verificationUs": 1068
+      },
+      "reserveUs": 8826,
+      "signedBaselineVerifyUs": 149,
+      "verifyUs": 12247
+    },
+    {
+      "proofBytes": 61320,
+      "proofJsonBytes": 191421,
+      "proveUs": 10429,
+      "reservation": {
+        "commitUs": 11644,
+        "lockWaitUs": 29,
+        "totalUs": 13638,
+        "transactionUs": 250,
+        "verificationUs": 1077
+      },
+      "reserveUs": 13642,
+      "signedBaselineVerifyUs": 161,
+      "verifyUs": 1079
+    },
+    {
+      "proofBytes": 63112,
+      "proofJsonBytes": 195645,
+      "proveUs": 16450,
+      "reservation": {
+        "commitUs": 5832,
+        "lockWaitUs": 27,
+        "totalUs": 18199,
+        "transactionUs": 218,
+        "verificationUs": 11513
+      },
+      "reserveUs": 18203,
+      "signedBaselineVerifyUs": 251,
+      "verifyUs": 1116
+    },
+    {
+      "proofBytes": 61384,
+      "proofJsonBytes": 191219,
+      "proveUs": 9678,
+      "reservation": {
+        "commitUs": 8617,
+        "lockWaitUs": 30,
+        "totalUs": 10616,
+        "transactionUs": 265,
+        "verificationUs": 1067
+      },
+      "reserveUs": 10620,
+      "signedBaselineVerifyUs": 180,
+      "verifyUs": 1085
+    },
+    {
+      "proofBytes": 60998,
+      "proofJsonBytes": 189269,
+      "proveUs": 8021,
+      "reservation": {
+        "commitUs": 8075,
+        "lockWaitUs": 29,
+        "totalUs": 10103,
+        "transactionUs": 266,
+        "verificationUs": 1076
+      },
+      "reserveUs": 10107,
+      "signedBaselineVerifyUs": 160,
+      "verifyUs": 1200
+    },
+    {
+      "proofBytes": 63112,
+      "proofJsonBytes": 195891,
+      "proveUs": 5148,
+      "reservation": {
+        "commitUs": 5366,
+        "lockWaitUs": 29,
+        "totalUs": 7443,
+        "transactionUs": 253,
+        "verificationUs": 1147
+      },
+      "reserveUs": 7447,
+      "signedBaselineVerifyUs": 176,
+      "verifyUs": 1133
+    },
+    {
+      "proofBytes": 60932,
+      "proofJsonBytes": 189876,
+      "proveUs": 19459,
+      "reservation": {
+        "commitUs": 5155,
+        "lockWaitUs": 29,
+        "totalUs": 10616,
+        "transactionUs": 262,
+        "verificationUs": 2460
+      },
+      "reserveUs": 10619,
+      "signedBaselineVerifyUs": 2149,
+      "verifyUs": 3245
+    },
+    {
+      "proofBytes": 63306,
+      "proofJsonBytes": 197399,
+      "proveUs": 12252,
+      "reservation": {
+        "commitUs": 1514,
+        "lockWaitUs": 33,
+        "totalUs": 7170,
+        "transactionUs": 1396,
+        "verificationUs": 2262
+      },
+      "reserveUs": 7172,
+      "signedBaselineVerifyUs": 170,
+      "verifyUs": 2188
+    },
+    {
+      "proofBytes": 59400,
+      "proofJsonBytes": 183653,
+      "proveUs": 12820,
+      "reservation": {
+        "commitUs": 1195,
+        "lockWaitUs": 28,
+        "totalUs": 3271,
+        "transactionUs": 234,
+        "verificationUs": 1122
+      },
+      "reserveUs": 3273,
+      "signedBaselineVerifyUs": 173,
+      "verifyUs": 1146
+    },
+    {
+      "proofBytes": 63820,
+      "proofJsonBytes": 198061,
+      "proveUs": 7704,
+      "reservation": {
+        "commitUs": 1240,
+        "lockWaitUs": 41,
+        "totalUs": 3351,
+        "transactionUs": 282,
+        "verificationUs": 1135
+      },
+      "reserveUs": 3353,
+      "signedBaselineVerifyUs": 178,
+      "verifyUs": 1227
+    },
+    {
+      "proofBytes": 59080,
+      "proofJsonBytes": 185039,
+      "proveUs": 15701,
+      "reservation": {
+        "commitUs": 1244,
+        "lockWaitUs": 29,
+        "totalUs": 20866,
+        "transactionUs": 283,
+        "verificationUs": 1106
+      },
+      "reserveUs": 20869,
+      "signedBaselineVerifyUs": 163,
+      "verifyUs": 1076
+    },
+    {
+      "proofBytes": 62794,
+      "proofJsonBytes": 196454,
+      "proveUs": 6039,
+      "reservation": {
+        "commitUs": 7186,
+        "lockWaitUs": 28,
+        "totalUs": 10608,
+        "transactionUs": 1508,
+        "verificationUs": 1220
+      },
+      "reserveUs": 10612,
+      "signedBaselineVerifyUs": 168,
+      "verifyUs": 4357
+    },
+    {
+      "proofBytes": 61450,
+      "proofJsonBytes": 191326,
+      "proveUs": 21934,
+      "reservation": {
+        "commitUs": 12747,
+        "lockWaitUs": 27,
+        "totalUs": 14812,
+        "transactionUs": 241,
+        "verificationUs": 1129
+      },
+      "reserveUs": 14815,
+      "signedBaselineVerifyUs": 168,
+      "verifyUs": 1173
+    },
+    {
+      "proofBytes": 59272,
+      "proofJsonBytes": 186052,
+      "proveUs": 7412,
+      "reservation": {
+        "commitUs": 7100,
+        "lockWaitUs": 32,
+        "totalUs": 9026,
+        "transactionUs": 263,
+        "verificationUs": 1041
+      },
+      "reserveUs": 9029,
+      "signedBaselineVerifyUs": 169,
+      "verifyUs": 1158
+    },
+    {
+      "proofBytes": 59464,
+      "proofJsonBytes": 183032,
+      "proveUs": 9675,
+      "reservation": {
+        "commitUs": 1230,
+        "lockWaitUs": 28,
+        "totalUs": 3303,
+        "transactionUs": 250,
+        "verificationUs": 1052
+      },
+      "reserveUs": 3305,
+      "signedBaselineVerifyUs": 162,
+      "verifyUs": 1086
+    },
+    {
+      "proofBytes": 59400,
+      "proofJsonBytes": 184953,
+      "proveUs": 18859,
+      "reservation": {
+        "commitUs": 1279,
+        "lockWaitUs": 32,
+        "totalUs": 3470,
+        "transactionUs": 275,
+        "verificationUs": 1164
+      },
+      "reserveUs": 3474,
+      "signedBaselineVerifyUs": 180,
+      "verifyUs": 1387
+    },
+    {
+      "proofBytes": 61192,
+      "proofJsonBytes": 189864,
+      "proveUs": 8217,
+      "reservation": {
+        "commitUs": 4355,
+        "lockWaitUs": 31,
+        "totalUs": 6469,
+        "transactionUs": 263,
+        "verificationUs": 1139
+      },
+      "reserveUs": 6472,
+      "signedBaselineVerifyUs": 211,
+      "verifyUs": 1161
+    },
+    {
+      "proofBytes": 61578,
+      "proofJsonBytes": 192417,
+      "proveUs": 22757,
+      "reservation": {
+        "commitUs": 2473,
+        "lockWaitUs": 29,
+        "totalUs": 4580,
+        "transactionUs": 259,
+        "verificationUs": 1136
+      },
+      "reserveUs": 4583,
+      "signedBaselineVerifyUs": 180,
+      "verifyUs": 1194
+    },
+    {
+      "proofBytes": 60808,
+      "proofJsonBytes": 189091,
+      "proveUs": 26665,
+      "reservation": {
+        "commitUs": 5342,
+        "lockWaitUs": 32,
+        "totalUs": 7421,
+        "transactionUs": 295,
+        "verificationUs": 1110
+      },
+      "reserveUs": 7426,
+      "signedBaselineVerifyUs": 180,
+      "verifyUs": 1169
+    },
+    {
+      "proofBytes": 63368,
+      "proofJsonBytes": 197770,
+      "proveUs": 36727,
+      "reservation": {
+        "commitUs": 10473,
+        "lockWaitUs": 43,
+        "totalUs": 12572,
+        "transactionUs": 294,
+        "verificationUs": 1104
+      },
+      "reserveUs": 12576,
+      "signedBaselineVerifyUs": 172,
+      "verifyUs": 1157
+    },
+    {
+      "proofBytes": 61062,
+      "proofJsonBytes": 190771,
+      "proveUs": 18596,
+      "reservation": {
+        "commitUs": 10585,
+        "lockWaitUs": 34,
+        "totalUs": 12567,
+        "transactionUs": 285,
+        "verificationUs": 1056
+      },
+      "reserveUs": 12571,
+      "signedBaselineVerifyUs": 167,
+      "verifyUs": 1140
+    },
+    {
+      "proofBytes": 59272,
+      "proofJsonBytes": 184667,
+      "proveUs": 29446,
+      "reservation": {
+        "commitUs": 5652,
+        "lockWaitUs": 44,
+        "totalUs": 7609,
+        "transactionUs": 257,
+        "verificationUs": 1079
+      },
+      "reserveUs": 7613,
+      "signedBaselineVerifyUs": 169,
+      "verifyUs": 9240
+    },
+    {
+      "proofBytes": 58888,
+      "proofJsonBytes": 183164,
+      "proveUs": 35046,
+      "reservation": {
+        "commitUs": 23551,
+        "lockWaitUs": 31,
+        "totalUs": 25530,
+        "transactionUs": 262,
+        "verificationUs": 1069
+      },
+      "reserveUs": 25534,
+      "signedBaselineVerifyUs": 173,
+      "verifyUs": 1130
+    },
+    {
+      "proofBytes": 63370,
+      "proofJsonBytes": 198382,
+      "proveUs": 6803,
+      "reservation": {
+        "commitUs": 1258,
+        "lockWaitUs": 31,
+        "totalUs": 3382,
+        "transactionUs": 264,
+        "verificationUs": 1155
+      },
+      "reserveUs": 3384,
+      "signedBaselineVerifyUs": 161,
+      "verifyUs": 1184
+    },
+    {
+      "proofBytes": 61062,
+      "proofJsonBytes": 189996,
+      "proveUs": 38345,
+      "reservation": {
+        "commitUs": 6283,
+        "lockWaitUs": 29,
+        "totalUs": 8421,
+        "transactionUs": 274,
+        "verificationUs": 1205
+      },
+      "reserveUs": 8424,
+      "signedBaselineVerifyUs": 172,
+      "verifyUs": 6574
+    },
+    {
+      "proofBytes": 60872,
+      "proofJsonBytes": 190600,
+      "proveUs": 6104,
+      "reservation": {
+        "commitUs": 1166,
+        "lockWaitUs": 29,
+        "totalUs": 3334,
+        "transactionUs": 265,
+        "verificationUs": 1223
+      },
+      "reserveUs": 3337,
+      "signedBaselineVerifyUs": 178,
+      "verifyUs": 1178
+    },
+    {
+      "proofBytes": 51902,
+      "proofJsonBytes": 161092,
+      "proveUs": 40397,
+      "reservation": {
+        "commitUs": 7120,
+        "lockWaitUs": 34,
+        "totalUs": 9079,
+        "transactionUs": 281,
+        "verificationUs": 1045
+      },
+      "reserveUs": 9083,
+      "signedBaselineVerifyUs": 172,
+      "verifyUs": 1071
+    },
+    {
+      "proofBytes": 61126,
+      "proofJsonBytes": 191359,
+      "proveUs": 12674,
+      "reservation": {
+        "commitUs": 1180,
+        "lockWaitUs": 30,
+        "totalUs": 3298,
+        "transactionUs": 290,
+        "verificationUs": 1115
+      },
+      "reserveUs": 3301,
+      "signedBaselineVerifyUs": 180,
+      "verifyUs": 1163
+    },
+    {
+      "proofBytes": 63436,
+      "proofJsonBytes": 196364,
+      "proveUs": 8567,
+      "reservation": {
+        "commitUs": 1191,
+        "lockWaitUs": 34,
+        "totalUs": 3362,
+        "transactionUs": 306,
+        "verificationUs": 1136
+      },
+      "reserveUs": 3365,
+      "signedBaselineVerifyUs": 175,
+      "verifyUs": 1173
+    },
+    {
+      "proofBytes": 56900,
+      "proofJsonBytes": 176805,
+      "proveUs": 28473,
+      "reservation": {
+        "commitUs": 1135,
+        "lockWaitUs": 31,
+        "totalUs": 3200,
+        "transactionUs": 280,
+        "verificationUs": 1110
+      },
+      "reserveUs": 3202,
+      "signedBaselineVerifyUs": 186,
+      "verifyUs": 1150
+    },
+    {
+      "proofBytes": 56966,
+      "proofJsonBytes": 177447,
+      "proveUs": 6347,
+      "reservation": {
+        "commitUs": 1095,
+        "lockWaitUs": 31,
+        "totalUs": 3062,
+        "transactionUs": 256,
+        "verificationUs": 1073
+      },
+      "reserveUs": 3064,
+      "signedBaselineVerifyUs": 180,
+      "verifyUs": 1601
+    },
+    {
+      "proofBytes": 52480,
+      "proofJsonBytes": 162745,
+      "proveUs": 7864,
+      "reservation": {
+        "commitUs": 1091,
+        "lockWaitUs": 44,
+        "totalUs": 2951,
+        "transactionUs": 246,
+        "verificationUs": 990
+      },
+      "reserveUs": 2953,
+      "signedBaselineVerifyUs": 176,
+      "verifyUs": 1024
+    },
+    {
+      "proofBytes": 61320,
+      "proofJsonBytes": 190733,
+      "proveUs": 8616,
+      "reservation": {
+        "commitUs": 1901,
+        "lockWaitUs": 29,
+        "totalUs": 17452,
+        "transactionUs": 254,
+        "verificationUs": 1119
+      },
+      "reserveUs": 17454,
+      "signedBaselineVerifyUs": 172,
+      "verifyUs": 1155
+    },
+    {
+      "proofBytes": 61512,
+      "proofJsonBytes": 190110,
+      "proveUs": 19662,
+      "reservation": {
+        "commitUs": 4062,
+        "lockWaitUs": 31,
+        "totalUs": 7173,
+        "transactionUs": 264,
+        "verificationUs": 1030
+      },
+      "reserveUs": 7177,
+      "signedBaselineVerifyUs": 167,
+      "verifyUs": 1115
+    },
+    {
+      "proofBytes": 59208,
+      "proofJsonBytes": 183473,
+      "proveUs": 5480,
+      "reservation": {
+        "commitUs": 8965,
+        "lockWaitUs": 27,
+        "totalUs": 13586,
+        "transactionUs": 248,
+        "verificationUs": 3701
+      },
+      "reserveUs": 13590,
+      "signedBaselineVerifyUs": 166,
+      "verifyUs": 1162
+    },
+    {
+      "proofBytes": 59080,
+      "proofJsonBytes": 184715,
+      "proveUs": 44064,
+      "reservation": {
+        "commitUs": 15811,
+        "lockWaitUs": 32,
+        "totalUs": 17852,
+        "transactionUs": 266,
+        "verificationUs": 1095
+      },
+      "reserveUs": 17855,
+      "signedBaselineVerifyUs": 160,
+      "verifyUs": 1145
+    },
+    {
+      "proofBytes": 61192,
+      "proofJsonBytes": 191556,
+      "proveUs": 6539,
+      "reservation": {
+        "commitUs": 1257,
+        "lockWaitUs": 29,
+        "totalUs": 3245,
+        "transactionUs": 248,
+        "verificationUs": 1068
+      },
+      "reserveUs": 3248,
+      "signedBaselineVerifyUs": 179,
+      "verifyUs": 1149
+    },
+    {
+      "proofBytes": 61576,
+      "proofJsonBytes": 191525,
+      "proveUs": 12058,
+      "reservation": {
+        "commitUs": 1160,
+        "lockWaitUs": 26,
+        "totalUs": 3191,
+        "transactionUs": 248,
+        "verificationUs": 1103
+      },
+      "reserveUs": 3193,
+      "signedBaselineVerifyUs": 169,
+      "verifyUs": 1179
+    },
+    {
+      "proofBytes": 63306,
+      "proofJsonBytes": 195780,
+      "proveUs": 8318,
+      "reservation": {
+        "commitUs": 1175,
+        "lockWaitUs": 28,
+        "totalUs": 3661,
+        "transactionUs": 622,
+        "verificationUs": 1139
+      },
+      "reserveUs": 3663,
+      "signedBaselineVerifyUs": 181,
+      "verifyUs": 1177
+    },
+    {
+      "proofBytes": 63562,
+      "proofJsonBytes": 198871,
+      "proveUs": 5917,
+      "reservation": {
+        "commitUs": 1190,
+        "lockWaitUs": 28,
+        "totalUs": 3266,
+        "transactionUs": 245,
+        "verificationUs": 1137
+      },
+      "reserveUs": 3268,
+      "signedBaselineVerifyUs": 1080,
+      "verifyUs": 1360
+    },
+    {
+      "proofBytes": 61386,
+      "proofJsonBytes": 189488,
+      "proveUs": 11670,
+      "reservation": {
+        "commitUs": 1206,
+        "lockWaitUs": 31,
+        "totalUs": 3883,
+        "transactionUs": 266,
+        "verificationUs": 1113
+      },
+      "reserveUs": 3886,
+      "signedBaselineVerifyUs": 173,
+      "verifyUs": 1189
+    },
+    {
+      "proofBytes": 61322,
+      "proofJsonBytes": 189906,
+      "proveUs": 7411,
+      "reservation": {
+        "commitUs": 1268,
+        "lockWaitUs": 27,
+        "totalUs": 3341,
+        "transactionUs": 265,
+        "verificationUs": 1128
+      },
+      "reserveUs": 3343,
+      "signedBaselineVerifyUs": 334,
+      "verifyUs": 1209
+    },
+    {
+      "proofBytes": 63244,
+      "proofJsonBytes": 195836,
+      "proveUs": 16919,
+      "reservation": {
+        "commitUs": 1307,
+        "lockWaitUs": 30,
+        "totalUs": 3324,
+        "transactionUs": 264,
+        "verificationUs": 1081
+      },
+      "reserveUs": 3326,
+      "signedBaselineVerifyUs": 172,
+      "verifyUs": 1134
+    },
+    {
+      "proofBytes": 63110,
+      "proofJsonBytes": 195261,
+      "proveUs": 30442,
+      "reservation": {
+        "commitUs": 3898,
+        "lockWaitUs": 30,
+        "totalUs": 16291,
+        "transactionUs": 267,
+        "verificationUs": 11398
+      },
+      "reserveUs": 16294,
+      "signedBaselineVerifyUs": 198,
+      "verifyUs": 1264
+    },
+    {
+      "proofBytes": 61448,
+      "proofJsonBytes": 191959,
+      "proveUs": 6095,
+      "reservation": {
+        "commitUs": 13863,
+        "lockWaitUs": 30,
+        "totalUs": 15843,
+        "transactionUs": 264,
+        "verificationUs": 1066
+      },
+      "reserveUs": 15847,
+      "signedBaselineVerifyUs": 163,
+      "verifyUs": 1104
+    },
+    {
+      "proofBytes": 58952,
+      "proofJsonBytes": 184340,
+      "proveUs": 5271,
+      "reservation": {
+        "commitUs": 2623,
+        "lockWaitUs": 30,
+        "totalUs": 10161,
+        "transactionUs": 264,
+        "verificationUs": 5796
+      },
+      "reserveUs": 10164,
+      "signedBaselineVerifyUs": 165,
+      "verifyUs": 1085
+    },
+    {
+      "proofBytes": 59272,
+      "proofJsonBytes": 184406,
+      "proveUs": 45896,
+      "reservation": {
+        "commitUs": 7244,
+        "lockWaitUs": 29,
+        "totalUs": 9108,
+        "transactionUs": 261,
+        "verificationUs": 983
+      },
+      "reserveUs": 9111,
+      "signedBaselineVerifyUs": 156,
+      "verifyUs": 1066
+    },
+    {
+      "proofBytes": 61318,
+      "proofJsonBytes": 189432,
+      "proveUs": 15972,
+      "reservation": {
+        "commitUs": 2123,
+        "lockWaitUs": 30,
+        "totalUs": 9448,
+        "transactionUs": 260,
+        "verificationUs": 1149
+      },
+      "reserveUs": 9451,
+      "signedBaselineVerifyUs": 176,
+      "verifyUs": 1162
+    },
+    {
+      "proofBytes": 61256,
+      "proofJsonBytes": 191458,
+      "proveUs": 17662,
+      "reservation": {
+        "commitUs": 4384,
+        "lockWaitUs": 29,
+        "totalUs": 6355,
+        "transactionUs": 257,
+        "verificationUs": 1081
+      },
+      "reserveUs": 6359,
+      "signedBaselineVerifyUs": 182,
+      "verifyUs": 1235
+    },
+    {
+      "proofBytes": 61642,
+      "proofJsonBytes": 191149,
+      "proveUs": 5651,
+      "reservation": {
+        "commitUs": 17178,
+        "lockWaitUs": 28,
+        "totalUs": 24480,
+        "transactionUs": 260,
+        "verificationUs": 6327
+      },
+      "reserveUs": 24483,
+      "signedBaselineVerifyUs": 166,
+      "verifyUs": 1286
+    },
+    {
+      "proofBytes": 61254,
+      "proofJsonBytes": 189178,
+      "proveUs": 60416,
+      "reservation": {
+        "commitUs": 14004,
+        "lockWaitUs": 26,
+        "totalUs": 16020,
+        "transactionUs": 249,
+        "verificationUs": 1091
+      },
+      "reserveUs": 16024,
+      "signedBaselineVerifyUs": 172,
+      "verifyUs": 2292
+    },
+    {
+      "proofBytes": 63046,
+      "proofJsonBytes": 196512,
+      "proveUs": 7010,
+      "reservation": {
+        "commitUs": 1162,
+        "lockWaitUs": 29,
+        "totalUs": 3330,
+        "transactionUs": 260,
+        "verificationUs": 1239
+      },
+      "reserveUs": 3332,
+      "signedBaselineVerifyUs": 164,
+      "verifyUs": 1388
+    },
+    {
+      "proofBytes": 63500,
+      "proofJsonBytes": 196895,
+      "proveUs": 14382,
+      "reservation": {
+        "commitUs": 1334,
+        "lockWaitUs": 30,
+        "totalUs": 3482,
+        "transactionUs": 326,
+        "verificationUs": 1169
+      },
+      "reserveUs": 3485,
+      "signedBaselineVerifyUs": 201,
+      "verifyUs": 1196
+    },
+    {
+      "proofBytes": 63370,
+      "proofJsonBytes": 197092,
+      "proveUs": 8582,
+      "reservation": {
+        "commitUs": 1136,
+        "lockWaitUs": 23,
+        "totalUs": 3101,
+        "transactionUs": 198,
+        "verificationUs": 1147
+      },
+      "reserveUs": 3103,
+      "signedBaselineVerifyUs": 306,
+      "verifyUs": 1194
+    },
+    {
+      "proofBytes": 61256,
+      "proofJsonBytes": 189561,
+      "proveUs": 7998,
+      "reservation": {
+        "commitUs": 1308,
+        "lockWaitUs": 28,
+        "totalUs": 4962,
+        "transactionUs": 1839,
+        "verificationUs": 1111
+      },
+      "reserveUs": 4964,
+      "signedBaselineVerifyUs": 173,
+      "verifyUs": 1126
+    },
+    {
+      "proofBytes": 63560,
+      "proofJsonBytes": 196364,
+      "proveUs": 5829,
+      "reservation": {
+        "commitUs": 1152,
+        "lockWaitUs": 27,
+        "totalUs": 3286,
+        "transactionUs": 251,
+        "verificationUs": 1145
+      },
+      "reserveUs": 3287,
+      "signedBaselineVerifyUs": 292,
+      "verifyUs": 1240
+    },
+    {
+      "proofBytes": 63560,
+      "proofJsonBytes": 198023,
+      "proveUs": 15012,
+      "reservation": {
+        "commitUs": 1181,
+        "lockWaitUs": 32,
+        "totalUs": 3417,
+        "transactionUs": 281,
+        "verificationUs": 1229
+      },
+      "reserveUs": 3420,
+      "signedBaselineVerifyUs": 156,
+      "verifyUs": 1174
+    },
+    {
+      "proofBytes": 63498,
+      "proofJsonBytes": 196549,
+      "proveUs": 12757,
+      "reservation": {
+        "commitUs": 8923,
+        "lockWaitUs": 30,
+        "totalUs": 11050,
+        "transactionUs": 276,
+        "verificationUs": 1138
+      },
+      "reserveUs": 11054,
+      "signedBaselineVerifyUs": 171,
+      "verifyUs": 1154
+    },
+    {
+      "proofBytes": 61962,
+      "proofJsonBytes": 193192,
+      "proveUs": 22577,
+      "reservation": {
+        "commitUs": 1283,
+        "lockWaitUs": 33,
+        "totalUs": 3991,
+        "transactionUs": 244,
+        "verificationUs": 1130
+      },
+      "reserveUs": 3993,
+      "signedBaselineVerifyUs": 169,
+      "verifyUs": 1173
+    },
+    {
+      "proofBytes": 63756,
+      "proofJsonBytes": 198652,
+      "proveUs": 10377,
+      "reservation": {
+        "commitUs": 1503,
+        "lockWaitUs": 27,
+        "totalUs": 3722,
+        "transactionUs": 261,
+        "verificationUs": 1246
+      },
+      "reserveUs": 3726,
+      "signedBaselineVerifyUs": 172,
+      "verifyUs": 11750
+    },
+    {
+      "proofBytes": 63238,
+      "proofJsonBytes": 195319,
+      "proveUs": 26263,
+      "reservation": {
+        "commitUs": 1488,
+        "lockWaitUs": 34,
+        "totalUs": 3556,
+        "transactionUs": 294,
+        "verificationUs": 1101
+      },
+      "reserveUs": 3559,
+      "signedBaselineVerifyUs": 164,
+      "verifyUs": 1107
+    },
+    {
+      "proofBytes": 59014,
+      "proofJsonBytes": 183809,
+      "proveUs": 16143,
+      "reservation": {
+        "commitUs": 8351,
+        "lockWaitUs": 31,
+        "totalUs": 15927,
+        "transactionUs": 5848,
+        "verificationUs": 1072
+      },
+      "reserveUs": 15930,
+      "signedBaselineVerifyUs": 179,
+      "verifyUs": 1116
+    },
+    {
+      "proofBytes": 59208,
+      "proofJsonBytes": 184399,
+      "proveUs": 15972,
+      "reservation": {
+        "commitUs": 5169,
+        "lockWaitUs": 30,
+        "totalUs": 8024,
+        "transactionUs": 471,
+        "verificationUs": 1656
+      },
+      "reserveUs": 8027,
+      "signedBaselineVerifyUs": 176,
+      "verifyUs": 8431
+    },
+    {
+      "proofBytes": 56838,
+      "proofJsonBytes": 176814,
+      "proveUs": 25681,
+      "reservation": {
+        "commitUs": 7973,
+        "lockWaitUs": 33,
+        "totalUs": 9919,
+        "transactionUs": 429,
+        "verificationUs": 904
+      },
+      "reserveUs": 9923,
+      "signedBaselineVerifyUs": 177,
+      "verifyUs": 1009
+    },
+    {
+      "proofBytes": 59334,
+      "proofJsonBytes": 185845,
+      "proveUs": 103926,
+      "reservation": {
+        "commitUs": 25053,
+        "lockWaitUs": 285,
+        "totalUs": 51783,
+        "transactionUs": 5950,
+        "verificationUs": 17263
+      },
+      "reserveUs": 51785,
+      "signedBaselineVerifyUs": 859,
+      "verifyUs": 17620
+    },
+    {
+      "proofBytes": 62920,
+      "proofJsonBytes": 194004,
+      "proveUs": 10751,
+      "reservation": {
+        "commitUs": 15378,
+        "lockWaitUs": 28,
+        "totalUs": 17750,
+        "transactionUs": 510,
+        "verificationUs": 1130
+      },
+      "reserveUs": 17753,
+      "signedBaselineVerifyUs": 180,
+      "verifyUs": 1165
+    },
+    {
+      "proofBytes": 58628,
+      "proofJsonBytes": 182219,
+      "proveUs": 9161,
+      "reservation": {
+        "commitUs": 1138,
+        "lockWaitUs": 34,
+        "totalUs": 11442,
+        "transactionUs": 8456,
+        "verificationUs": 1154
+      },
+      "reserveUs": 11445,
+      "signedBaselineVerifyUs": 181,
+      "verifyUs": 1166
+    },
+    {
+      "proofBytes": 62924,
+      "proofJsonBytes": 194384,
+      "proveUs": 12870,
+      "reservation": {
+        "commitUs": 1174,
+        "lockWaitUs": 27,
+        "totalUs": 3841,
+        "transactionUs": 249,
+        "verificationUs": 1765
+      },
+      "reserveUs": 3843,
+      "signedBaselineVerifyUs": 173,
+      "verifyUs": 1230
+    },
+    {
+      "proofBytes": 59398,
+      "proofJsonBytes": 183540,
+      "proveUs": 6063,
+      "reservation": {
+        "commitUs": 8902,
+        "lockWaitUs": 28,
+        "totalUs": 10768,
+        "transactionUs": 244,
+        "verificationUs": 1012
+      },
+      "reserveUs": 11394,
+      "signedBaselineVerifyUs": 160,
+      "verifyUs": 1049
+    },
+    {
+      "proofBytes": 63112,
+      "proofJsonBytes": 195392,
+      "proveUs": 25273,
+      "reservation": {
+        "commitUs": 1212,
+        "lockWaitUs": 26,
+        "totalUs": 3312,
+        "transactionUs": 231,
+        "verificationUs": 1198
+      },
+      "reserveUs": 3314,
+      "signedBaselineVerifyUs": 177,
+      "verifyUs": 1194
+    },
+    {
+      "proofBytes": 63754,
+      "proofJsonBytes": 199370,
+      "proveUs": 5960,
+      "reservation": {
+        "commitUs": 3307,
+        "lockWaitUs": 34,
+        "totalUs": 5333,
+        "transactionUs": 269,
+        "verificationUs": 1094
+      },
+      "reserveUs": 5336,
+      "signedBaselineVerifyUs": 169,
+      "verifyUs": 1158
+    },
+    {
+      "proofBytes": 54528,
+      "proofJsonBytes": 169105,
+      "proveUs": 13718,
+      "reservation": {
+        "commitUs": 1318,
+        "lockWaitUs": 28,
+        "totalUs": 3056,
+        "transactionUs": 235,
+        "verificationUs": 930
+      },
+      "reserveUs": 3058,
+      "signedBaselineVerifyUs": 159,
+      "verifyUs": 1003
+    },
+    {
+      "proofBytes": 61256,
+      "proofJsonBytes": 189946,
+      "proveUs": 22664,
+      "reservation": {
+        "commitUs": 1893,
+        "lockWaitUs": 38,
+        "totalUs": 3723,
+        "transactionUs": 275,
+        "verificationUs": 922
+      },
+      "reserveUs": 3726,
+      "signedBaselineVerifyUs": 149,
+      "verifyUs": 992
+    },
+    {
+      "proofBytes": 61128,
+      "proofJsonBytes": 190339,
+      "proveUs": 5961,
+      "reservation": {
+        "commitUs": 1165,
+        "lockWaitUs": 25,
+        "totalUs": 3160,
+        "transactionUs": 229,
+        "verificationUs": 1155
+      },
+      "reserveUs": 3163,
+      "signedBaselineVerifyUs": 140,
+      "verifyUs": 1107
+    },
+    {
+      "proofBytes": 61252,
+      "proofJsonBytes": 190842,
+      "proveUs": 19198,
+      "reservation": {
+        "commitUs": 1231,
+        "lockWaitUs": 28,
+        "totalUs": 3291,
+        "transactionUs": 266,
+        "verificationUs": 1103
+      },
+      "reserveUs": 3294,
+      "signedBaselineVerifyUs": 174,
+      "verifyUs": 1132
+    },
+    {
+      "proofBytes": 57158,
+      "proofJsonBytes": 178332,
+      "proveUs": 7145,
+      "reservation": {
+        "commitUs": 1148,
+        "lockWaitUs": 27,
+        "totalUs": 3344,
+        "transactionUs": 479,
+        "verificationUs": 1064
+      },
+      "reserveUs": 3346,
+      "signedBaselineVerifyUs": 168,
+      "verifyUs": 1072
+    },
+    {
+      "proofBytes": 63112,
+      "proofJsonBytes": 197122,
+      "proveUs": 8481,
+      "reservation": {
+        "commitUs": 1197,
+        "lockWaitUs": 26,
+        "totalUs": 3348,
+        "transactionUs": 267,
+        "verificationUs": 1155
+      },
+      "reserveUs": 3349,
+      "signedBaselineVerifyUs": 181,
+      "verifyUs": 1168
+    },
+    {
+      "proofBytes": 60870,
+      "proofJsonBytes": 188792,
+      "proveUs": 12714,
+      "reservation": {
+        "commitUs": 8833,
+        "lockWaitUs": 27,
+        "totalUs": 11053,
+        "transactionUs": 379,
+        "verificationUs": 1089
+      },
+      "reserveUs": 11056,
+      "signedBaselineVerifyUs": 155,
+      "verifyUs": 1044
+    },
+    {
+      "proofBytes": 62860,
+      "proofJsonBytes": 196139,
+      "proveUs": 11575,
+      "reservation": {
+        "commitUs": 1279,
+        "lockWaitUs": 25,
+        "totalUs": 3491,
+        "transactionUs": 417,
+        "verificationUs": 987
+      },
+      "reserveUs": 3493,
+      "signedBaselineVerifyUs": 157,
+      "verifyUs": 1046
+    },
+    {
+      "proofBytes": 61322,
+      "proofJsonBytes": 190762,
+      "proveUs": 13520,
+      "reservation": {
+        "commitUs": 1242,
+        "lockWaitUs": 30,
+        "totalUs": 3603,
+        "transactionUs": 438,
+        "verificationUs": 1118
+      },
+      "reserveUs": 3606,
+      "signedBaselineVerifyUs": 173,
+      "verifyUs": 1139
+    },
+    {
+      "proofBytes": 59144,
+      "proofJsonBytes": 185735,
+      "proveUs": 6725,
+      "reservation": {
+        "commitUs": 1229,
+        "lockWaitUs": 32,
+        "totalUs": 3342,
+        "transactionUs": 314,
+        "verificationUs": 1108
+      },
+      "reserveUs": 3344,
+      "signedBaselineVerifyUs": 164,
+      "verifyUs": 1154
+    },
+    {
+      "proofBytes": 61450,
+      "proofJsonBytes": 188546,
+      "proveUs": 6355,
+      "reservation": {
+        "commitUs": 1172,
+        "lockWaitUs": 28,
+        "totalUs": 3067,
+        "transactionUs": 260,
+        "verificationUs": 962
+      },
+      "reserveUs": 3068,
+      "signedBaselineVerifyUs": 180,
+      "verifyUs": 1000
+    },
+    {
+      "proofBytes": 61322,
+      "proofJsonBytes": 191709,
+      "proveUs": 15264,
+      "reservation": {
+        "commitUs": 1105,
+        "lockWaitUs": 28,
+        "totalUs": 2858,
+        "transactionUs": 255,
+        "verificationUs": 917
+      },
+      "reserveUs": 2861,
+      "signedBaselineVerifyUs": 119,
+      "verifyUs": 821
+    },
+    {
+      "proofBytes": 63308,
+      "proofJsonBytes": 197395,
+      "proveUs": 11945,
+      "reservation": {
+        "commitUs": 1040,
+        "lockWaitUs": 25,
+        "totalUs": 2613,
+        "transactionUs": 197,
+        "verificationUs": 755
+      },
+      "reserveUs": 2615,
+      "signedBaselineVerifyUs": 201,
+      "verifyUs": 970
+    },
+    {
+      "proofBytes": 56706,
+      "proofJsonBytes": 177052,
+      "proveUs": 6617,
+      "reservation": {
+        "commitUs": 1103,
+        "lockWaitUs": 30,
+        "totalUs": 3962,
+        "transactionUs": 451,
+        "verificationUs": 1755
+      },
+      "reserveUs": 3964,
+      "signedBaselineVerifyUs": 199,
+      "verifyUs": 5313
+    }
+  ],
+  "signedBaselineVerifyP95Us": 292,
+  "synthetic": true,
+  "verifyP95Us": 6574,
+  "zeroKnowledge": false
+}

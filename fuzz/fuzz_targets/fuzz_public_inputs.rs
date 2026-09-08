@@ -11,7 +11,7 @@ use arbitrary::Arbitrary;
 use libfuzzer_sys::fuzz_target;
 use uuid::Uuid;
 use ves_stark_primitives::public_inputs::{
-    CompliancePublicInputs, PolicyParams, compute_policy_hash,
+    compute_policy_hash, CompliancePublicInputs, PolicyParams,
 };
 
 /// Arbitrary public inputs
@@ -36,7 +36,11 @@ fuzz_target!(|input: PublicInputsData| {
     // Hash computation should never panic and be deterministic
     let hash1 = compute_policy_hash(policy_id, &params).unwrap();
     let hash2 = compute_policy_hash(policy_id, &params).unwrap();
-    assert_eq!(hash1.to_hex(), hash2.to_hex(), "Policy hash should be deterministic");
+    assert_eq!(
+        hash1.to_hex(),
+        hash2.to_hex(),
+        "Policy hash should be deterministic"
+    );
 
     // Create public inputs
     let public_inputs = CompliancePublicInputs {
@@ -58,11 +62,17 @@ fuzz_target!(|input: PublicInputsData| {
     };
 
     // Validation should succeed for matching policy hash
-    assert!(public_inputs.validate_policy_hash().unwrap(), "Policy hash validation should pass");
+    assert!(
+        public_inputs.validate_policy_hash().unwrap(),
+        "Policy hash validation should pass"
+    );
 
     // Field element conversion should never panic
     let felts = public_inputs.to_field_elements().unwrap();
-    assert!(!felts.to_vec().is_empty(), "Field elements should not be empty");
+    assert!(
+        !felts.to_vec().is_empty(),
+        "Field elements should not be empty"
+    );
 
     // JSON serialization should never panic
     let json = serde_json::to_string(&public_inputs);
