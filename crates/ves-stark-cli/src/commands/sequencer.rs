@@ -198,7 +198,7 @@ pub(crate) fn run_sequencer(
         if let Some(ref dir) = output_dir {
             let proof_file = dir.join(format!("batch_{:04}.json", batch_num));
             let serialized = SerializableBatchProof::new(proof.clone(), pub_inputs.clone())?;
-            fs::write(&proof_file, serialized.to_json()?)?;
+            write_new(&proof_file, serialized.to_json()?.as_bytes())?;
             println!("  Saved: {}", proof_file.display());
         }
 
@@ -242,7 +242,7 @@ pub(crate) fn run_sequencer(
             "total_events": total_events_processed,
             "total_batches": batch_num,
         });
-        fs::write(&state_file, serde_json::to_string_pretty(&state)?)?;
+        write_new(&state_file, &serde_json::to_vec_pretty(&state)?)?;
         println!("Final state written to: {}", state_file.display());
     }
 

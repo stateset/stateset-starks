@@ -29,11 +29,12 @@ use base64::Engine;
 use clap::{Parser, Subcommand, ValueEnum};
 use std::fs;
 use std::io::{self, Read, Write};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::time::Instant;
 use uuid::Uuid;
 
 use ves_stark_client::{AgentAuthorizationProofBundle, ComplianceProofBundle, SequencerClient};
+use ves_stark_primitives::privacy::ProofPrivacy;
 use ves_stark_primitives::public_inputs::{
     compute_policy_hash, witness_commitment_hex_to_u64, witness_commitment_u64_to_hex,
     CompliancePublicInputs, PayloadAmountBinding, PolicyParams,
@@ -145,9 +146,13 @@ enum Commands {
     },
     /// Generate a compliance proof
     Prove {
+        /// Accept that proof bytes can disclose amounts and witness salts
+        #[arg(long)]
+        allow_amount_disclosure: bool,
+
         /// The amount to prove (must satisfy policy constraint)
         #[arg(short, long)]
-        amount: u64,
+        amount: String,
 
         /// The policy limit (threshold, cap, or maxTotal depending on policy)
         #[arg(short, long)]
@@ -182,6 +187,10 @@ enum Commands {
     ///
     /// Authentication: set the STATESET_API_KEY environment variable.
     ProveSubmit {
+        /// Accept that proof bytes can disclose amounts and witness salts
+        #[arg(long)]
+        allow_amount_disclosure: bool,
+
         /// Sequencer base URL (e.g., `http://localhost:8080`)
         #[arg(long, default_value = "http://localhost:8080")]
         sequencer_url: String,
@@ -192,7 +201,7 @@ enum Commands {
 
         /// The amount to prove (must satisfy policy constraint)
         #[arg(short, long)]
-        amount: u64,
+        amount: String,
 
         /// The policy limit (threshold, cap, or maxTotal depending on policy)
         #[arg(short, long)]
@@ -305,6 +314,10 @@ enum Commands {
     /// Generate a batch state transition proof (zkRollup-style)
     #[command(name = "batch-prove")]
     BatchProve {
+        /// Accept that proof bytes can disclose amounts and witness salts
+        #[arg(long)]
+        allow_amount_disclosure: bool,
+
         /// Number of events to generate randomly (ignored if --events is provided)
         #[arg(short = 'n', long, default_value = "8")]
         num_events: usize,
@@ -340,6 +353,10 @@ enum Commands {
 
     /// Run a sequencer simulation (end-to-end test)
     Sequencer {
+        /// Accept that proof bytes can disclose amounts and witness salts
+        #[arg(long)]
+        allow_amount_disclosure: bool,
+
         /// Number of events to process
         #[arg(short = 'n', long, default_value = "16")]
         num_events: usize,
@@ -368,6 +385,7 @@ fn main() -> Result<()> {
     match cli.command {
         Commands::Commerce { command } => command.run(),
         Commands::Prove {
+            allow_amount_disclosure,
             amount,
             limit,
             policy,
@@ -377,7 +395,7 @@ fn main() -> Result<()> {
             output,
             json,
         } => prove(
-            amount,
+            disclosed_amount(allow_amount_disclosure, &amount)?,
             limit,
             policy,
             intent_hash,
@@ -388,6 +406,7 @@ fn main() -> Result<()> {
         ),
 
         Commands::ProveSubmit {
+            allow_amount_disclosure,
             sequencer_url,
             event_id,
             amount,
@@ -399,7 +418,7 @@ fn main() -> Result<()> {
         } => prove_submit(
             sequencer_url,
             event_id,
-            amount,
+            disclosed_amount(allow_amount_disclosure, &amount)?,
             limit,
             policy,
             intent_hash,
@@ -445,29 +464,75 @@ fn main() -> Result<()> {
         } => benchmark(count, max_amount, limit, policy, intent_hash),
 
         Commands::BatchProve {
+            allow_amount_disclosure,
             num_events,
             limit,
             policy,
             events,
             output,
-        } => batch_prove(num_events, limit, policy, events, output),
+        } => {
+            enforce_disclosure(allow_amount_disclosure)?;
+            batch_prove(num_events, limit, policy, events, output)
+        }
 
         Commands::BatchVerify { proof, inputs } => batch_verify(proof, inputs),
 
         Commands::Sequencer {
+            allow_amount_disclosure,
             num_events,
             batch_size,
             limit,
             include_violations,
             output_dir,
-        } => run_sequencer(
-            num_events,
-            batch_size,
-            limit,
-            include_violations,
-            output_dir,
-        ),
+        } => {
+            if output_dir.is_some() {
+                enforce_disclosure(allow_amount_disclosure)?;
+            }
+            run_sequencer(
+                num_events,
+                batch_size,
+                limit,
+                include_violations,
+                output_dir,
+            )
+        }
     }
+}
+
+fn enforce_disclosure(allow: bool) -> Result<()> {
+    let privacy = if allow {
+        ProofPrivacy::AllowDisclosure
+    } else {
+        ProofPrivacy::Confidential
+    };
+    privacy
+        .enforce()
+        .context("--allow-amount-disclosure is required for this integrity-only backend")?;
+    Ok(())
+}
+
+// Delay parsing until the disclosure check. Clap's numeric parser includes the
+// rejected argument in diagnostics, which would echo malformed amounts.
+fn disclosed_amount(allow: bool, amount: &str) -> Result<u64> {
+    enforce_disclosure(allow)?;
+    amount.parse().context("Amount must be an unsigned integer")
+}
+
+// Proof bytes, approval records and openings are restricted even after opt-in.
+// Create the file with owner-only permissions, without following an existing link.
+fn write_new(path: &Path, contents: &[u8]) -> Result<()> {
+    let mut options = fs::OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options.mode(0o600);
+    }
+    let mut file = options
+        .open(path)
+        .with_context(|| format!("Cannot create {}", path.display()))?;
+    file.write_all(contents).context("Cannot write artifact")?;
+    file.sync_all().context("Cannot persist artifact")
 }
 
 fn read_text_input(path: &PathBuf, label: &str) -> Result<String> {

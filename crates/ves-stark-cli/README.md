@@ -69,10 +69,30 @@ requests. See the [refund pilot](../../docs/REFUND_PILOT.md) for complete comman
 JSON schemas, key trust, and provider idempotency requirements. None of these
 commands sends money to a payment provider.
 
+### Disclosure policy for legacy exports
+
+Legacy proof exports now require `--allow-amount-disclosure`. Without it, the
+CLI exits before reading input files, writing proofs or contacting the sequencer.
+Use the flag only when the recipient is authorized to see the amount and witness
+salt. It provides consent for the command and does not check recipient identity.
+
+| Command | Restricted destination |
+| --- | --- |
+| `prove` | Base64 or JSON on stdout or in a new output file |
+| `prove-submit` | The configured sequencer |
+| `batch-prove` | Batch JSON on stdout or in a new output file |
+| `sequencer --output-dir` | Simulation proof files |
+
+Proof files must use fresh paths. The CLI creates files with mode 0600 on Unix.
+Use an access-controlled directory on every platform. Treat terminal capture,
+redirected output and shell history as sensitive. Legacy `--amount` is visible
+in process arguments. Prefer the commerce command's protected file or stdin
+for amount intake. Synthetic simulation without file export needs no opt-in.
+
 ### `prove` — Generate a compliance proof
 
 ```bash
-ves-stark prove \
+ves-stark prove --allow-amount-disclosure \
   --amount 5000 \
   --policy aml.threshold \
   --limit 10000 \
@@ -92,7 +112,7 @@ ves-stark verify \
 ### `batch-prove` — Generate a batch proof for multiple events
 
 ```bash
-ves-stark batch-prove \
+VES_STARK_EXPERIMENTAL_BATCH=1 ves-stark batch-prove --allow-amount-disclosure \
   --events events.json
 ```
 
@@ -111,7 +131,7 @@ ves-stark gen-inputs --policy aml.threshold --limit 10000
 ### `sequencer` — Simulate event processing locally
 
 ```bash
-ves-stark sequencer --num-events 16 --batch-size 8
+VES_STARK_EXPERIMENTAL_BATCH=1 ves-stark sequencer --num-events 16 --batch-size 8
 ```
 
 ## Supported Policies
