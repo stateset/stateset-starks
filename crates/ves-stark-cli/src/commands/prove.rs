@@ -36,11 +36,7 @@ pub(crate) fn prove(
 
     if let Some(receipt) = authorization_receipt.as_ref() {
         if amount != receipt.amount {
-            anyhow::bail!(
-                "Amount ({}) must match authorization receipt amount ({})",
-                amount,
-                receipt.amount
-            );
+            anyhow::bail!("Amount must match authorization receipt amount");
         }
     }
     let mut intent_hash = intent_hash;
@@ -75,22 +71,14 @@ pub(crate) fn prove(
 
     if !policy.validate_amount(amount) {
         anyhow::bail!(
-            "Amount ({}) must be {} limit ({}) for {} policy",
-            amount,
+            "Amount must be {} the limit for {} policy",
             policy_type.comparison_desc(),
-            limit,
             policy_type.policy_id()
         );
     }
 
     eprintln!("Generating proof...");
     eprintln!("  Policy: {}", policy_type.policy_id());
-    eprintln!(
-        "  Amount: {} {} {}",
-        amount,
-        policy_type.comparison_desc(),
-        limit
-    );
     eprintln!("  Event ID: {}", public_inputs.event_id);
 
     let start = Instant::now();
@@ -133,8 +121,7 @@ pub(crate) fn prove(
         };
 
         if let Some(path) = output_path {
-            fs::write(&path, &json_str)
-                .with_context(|| format!("Failed to write output file: {}", path.display()))?;
+            write_new(&path, json_str.as_bytes())?;
             eprintln!("Proof written to: {}", path.display());
         } else {
             println!("{}", json_str);
@@ -143,8 +130,7 @@ pub(crate) fn prove(
         let proof_b64 = base64::engine::general_purpose::STANDARD.encode(&proof.proof_bytes);
 
         if let Some(path) = output_path {
-            fs::write(&path, &proof_b64)
-                .with_context(|| format!("Failed to write output file: {}", path.display()))?;
+            write_new(&path, proof_b64.as_bytes())?;
             eprintln!("Proof written to: {}", path.display());
         } else {
             println!("{}", proof_b64);
@@ -192,11 +178,7 @@ pub(crate) fn prove_submit(
             );
         }
         if amount != receipt.amount {
-            anyhow::bail!(
-                "Amount ({}) must match authorization receipt amount ({})",
-                amount,
-                receipt.amount
-            );
+            anyhow::bail!("Amount must match authorization receipt amount");
         }
     }
     let mut intent_hash = intent_hash;
@@ -215,10 +197,8 @@ pub(crate) fn prove_submit(
     let policy = policy_type.as_policy(limit, intent_hash.as_deref())?;
     if !policy.validate_amount(amount) {
         anyhow::bail!(
-            "Amount ({}) must be {} limit ({}) for {} policy",
-            amount,
+            "Amount must be {} the limit for {} policy",
             policy_type.comparison_desc(),
-            limit,
             policy_type.policy_id()
         );
     }
@@ -242,7 +222,6 @@ pub(crate) fn prove_submit(
             .map_err(|e| anyhow::anyhow!("failed to create sequencer client: {e}"))?;
 
         eprintln!("Fetching canonical public inputs from sequencer...");
-        eprintln!("  URL: {}", sequencer_url);
         eprintln!("  Event ID: {}", event_id);
         eprintln!("  Policy: {}", policy_id);
 
@@ -265,12 +244,6 @@ pub(crate) fn prove_submit(
         )?;
 
         eprintln!("Generating proof...");
-        eprintln!(
-            "  Amount: {} {} {}",
-            amount,
-            policy_type.comparison_desc(),
-            limit
-        );
         eprintln!("Submitting proof to sequencer...");
         let resp = if let Some(receipt) = authorization_receipt.as_ref() {
             let bundle = client

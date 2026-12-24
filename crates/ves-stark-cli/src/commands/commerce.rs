@@ -1,11 +1,12 @@
 //! Commerce CLI: bounded inputs, private amount intake, and independent approvals.
 
+use crate::{enforce_disclosure, write_new};
 use anyhow::{bail, Context, Result};
 use clap::{Subcommand, ValueEnum};
 use ed25519_dalek::SigningKey;
 use serde::de::DeserializeOwned;
-use std::fs::{self, File, OpenOptions};
-use std::io::{self, Read, Write};
+use std::fs::{self, File};
+use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 use uuid::Uuid;
 use ves_stark_commerce::approval::{ApprovalAuthority, ApprovalTerms, SignedApproval};
@@ -13,7 +14,7 @@ use ves_stark_commerce::ledger::{RefundCompensation, RefundLedger};
 use ves_stark_commerce::refund::{prove_refund_disclosed, RefundProof, RefundState};
 use ves_stark_commerce::transport::{MAX_CONTEXT_BYTES, MAX_PROOF_JSON_BYTES};
 use ves_stark_commerce::{
-    prepare_cap_proof_disclosed, CommerceApproval, CommerceProof, CommerceRequest, ProofPrivacy,
+    prepare_cap_proof_disclosed, CommerceApproval, CommerceProof, CommerceRequest,
 };
 use zeroize::Zeroizing;
 
@@ -543,18 +544,6 @@ fn unix_now() -> Result<u64> {
         .as_secs())
 }
 
-fn enforce_disclosure(allow: bool) -> Result<()> {
-    let privacy = if allow {
-        ProofPrivacy::AllowDisclosure
-    } else {
-        ProofPrivacy::Confidential
-    };
-    privacy
-        .enforce()
-        .context("--allow-amount-disclosure is required for this integrity-only backend")?;
-    Ok(())
-}
-
 fn read_amount(path: &Path) -> Result<Zeroizing<u64>> {
     let bytes = Zeroizing::new(if path == Path::new("-") {
         read_bounded(io::stdin().lock(), 64)?
@@ -597,17 +586,6 @@ fn parse_amount(bytes: &[u8]) -> Result<u64> {
         bail!("Amount must be an unsigned integer in the request's monetary units");
     }
     text.parse().context("Amount is outside the u64 range")
-}
-
-fn write_new(path: &Path, contents: &[u8]) -> Result<()> {
-    let mut file = OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .open(path)
-        .with_context(|| format!("Cannot create {}", path.display()))?;
-    file.write_all(contents)
-        .context("Cannot write commerce artifact")?;
-    file.sync_all().context("Cannot persist commerce artifact")
 }
 
 #[cfg(test)]

@@ -175,8 +175,7 @@ pub(crate) fn batch_prove(
         .map_err(|e| anyhow::anyhow!("Failed to serialize batch proof: {:?}", e))?;
 
     if let Some(path) = output_path {
-        fs::write(&path, &json_str)
-            .with_context(|| format!("Failed to write output file: {}", path.display()))?;
+        write_new(&path, json_str.as_bytes())?;
         println!();
         println!("Proof written to: {}", path.display());
     } else {
